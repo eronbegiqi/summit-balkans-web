@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { GUIDED_INCLUDED, GUIDED_NOT_INCLUDED, SELF_GUIDED_INCLUDED, SELF_GUIDED_NOT_INCLUDED } from "@/data/inclusions";
 import { PRICE_ON_REQUEST } from "@/lib/constants";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -128,6 +129,8 @@ export default async function TourDetailPage({ params }: { params: Promise<{ slu
 
   const { tour, stages, departures: deps, rating } = data;
   const isGuided = tour.tourType !== "SELF_GUIDED";
+  const includedList = isGuided ? GUIDED_INCLUDED : SELF_GUIDED_INCLUDED;
+  const notIncludedList = isGuided ? GUIDED_NOT_INCLUDED : SELF_GUIDED_NOT_INCLUDED;
   const price = isGuided
     ? Number(tour.pricePerPersonEur)
     : Number(tour.selfGuidedPriceEur ?? tour.pricePerPersonEur);
@@ -347,7 +350,7 @@ export default async function TourDetailPage({ params }: { params: Promise<{ slu
                 <Calendar className="w-8 h-8 text-ink/25 mx-auto mb-3" strokeWidth={1.5} />
                 <p className="text-ink/55 mb-4">No upcoming departures scheduled yet.</p>
                 <a
-                  href="https://wa.me/38348300120"
+                  href="https://wa.me/38348300155"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 border-2 border-divider text-ink px-5 py-2.5 rounded-lg text-sm font-medium no-underline hover:border-ink transition-colors"
@@ -367,15 +370,15 @@ export default async function TourDetailPage({ params }: { params: Promise<{ slu
           )}
 
           {/* Included / Not included */}
-          {(tour.includedItems?.length || tour.notIncludedItems?.length) ? (
+          {(includedList.length || notIncludedList.length) ? (
             <section>
               <SectionLabel>What&apos;s included</SectionLabel>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-4">
-                {tour.includedItems && tour.includedItems.length > 0 && (
+                {includedList.length > 0 && (
                   <div>
                     <h3 className="font-semibold mb-3 text-ink">Included</h3>
                     <ul className="space-y-2">
-                      {tour.includedItems.map((item) => (
+                      {includedList.map((item) => (
                         <li key={item} className="flex items-start gap-2 text-sm text-ink/70">
                           <CheckCircle2 className="w-4 h-4 text-brand mt-0.5 shrink-0" strokeWidth={1.5} />
                           {item}
@@ -384,11 +387,11 @@ export default async function TourDetailPage({ params }: { params: Promise<{ slu
                     </ul>
                   </div>
                 )}
-                {tour.notIncludedItems && tour.notIncludedItems.length > 0 && (
+                {notIncludedList.length > 0 && (
                   <div>
                     <h3 className="font-semibold mb-3 text-ink">Not included</h3>
                     <ul className="space-y-2">
-                      {tour.notIncludedItems.map((item) => (
+                      {notIncludedList.map((item) => (
                         <li key={item} className="flex items-start gap-2 text-sm text-ink/70">
                           <XCircle className="w-4 h-4 text-ink/30 mt-0.5 shrink-0" strokeWidth={1.5} />
                           {item}
