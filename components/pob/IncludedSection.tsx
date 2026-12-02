@@ -1,39 +1,10 @@
 import { Check, X } from "lucide-react";
 
-const included = [
-  "Local certified guide (3+ years experience)",
-  "Border permits — we handle all paperwork",
-  "All accommodations in family-run guesthouses",
-  "Daily breakfast and dinner at each guesthouse",
-  "Luggage transport on select stages",
-  "Trail snacks and emergency support",
-  "All national park entry fees",
-  "GPX tracks and offline trail maps",
-];
+import { GUIDED_INCLUDED, GUIDED_NOT_INCLUDED, SELF_GUIDED_INCLUDED, SELF_GUIDED_NOT_INCLUDED } from "@/data/inclusions";
 
-const notIncluded = [
-  "International flights to Pristina / Tirana",
-  "Travel insurance (strongly recommended)",
-  "Lunches and personal drinks on trail",
-  "Tips for guide (optional but appreciated)",
-  "Gear hire (available via our gear rental)",
-  "Pre/post accommodation in cities",
-];
-
-export function IncludedSection() {
+function Lists({ included, notIncluded }: { included: string[]; notIncluded: string[] }) {
   return (
-    <section className="py-20 md:py-28 bg-bone">
-      <div className="max-w-content mx-auto px-5 md:px-10">
-        <div className="mb-10">
-          <div className="text-[11px] font-medium tracking-[0.14em] uppercase text-terra mb-3">
-            What's Covered
-          </div>
-          <h2 className="font-fraunces text-[clamp(2rem,4vw,2.8rem)] font-bold tracking-tight">
-            Included & not included
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Included */}
           <div className="bg-white border-2 border-divider rounded-card-hero p-6 md:p-8">
             <div className="font-fraunces text-lg font-bold mb-5 flex items-center gap-2">
@@ -70,6 +41,26 @@ export function IncludedSection() {
             </ul>
           </div>
         </div>
+  );
+}
+
+export function IncludedSection() {
+  return (
+    <section className="py-20 md:py-28 bg-bone">
+      <div className="max-w-content mx-auto px-5 md:px-10">
+        <div className="mb-10">
+          <div className="text-[11px] font-medium tracking-[0.14em] uppercase text-terra mb-3">
+            What's Covered
+          </div>
+          <h2 className="font-fraunces text-[clamp(2rem,4vw,2.8rem)] font-bold tracking-tight">
+            Included & not included
+          </h2>
+        </div>
+
+        <h3 className="font-fraunces text-xl font-bold mb-4">Guided tours</h3>
+        <Lists included={GUIDED_INCLUDED} notIncluded={GUIDED_NOT_INCLUDED} />
+        <h3 className="font-fraunces text-xl font-bold mt-12 mb-4">Self-guided tours</h3>
+        <Lists included={SELF_GUIDED_INCLUDED} notIncluded={SELF_GUIDED_NOT_INCLUDED} />
       </div>
     </section>
   );
