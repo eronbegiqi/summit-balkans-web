@@ -150,8 +150,8 @@ export const departures = mysqlTable(
   {
     id: bigint('id', { mode: 'number' }).autoincrement().primaryKey(),
     tourId: bigint('tour_id', { mode: 'number' }).notNull(),
-    startDate: date('start_date').notNull(),
-    endDate: date('end_date').notNull(),
+    startDate: date('start_date', { mode: 'string' }).notNull(),
+    endDate: date('end_date', { mode: 'string' }).notNull(),
     capacity: int('capacity').notNull(),
     bookedCount: int('booked_count').default(0),
     pricePerPersonEur: decimal('price_per_person_eur', { precision: 10, scale: 2 }),
