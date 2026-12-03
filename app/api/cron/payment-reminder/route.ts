@@ -65,7 +65,7 @@ export async function GET(req: NextRequest) {
           notInArray(bookings.paymentStatus, ['PAID', 'REFUNDED', 'FAILED']),
           notInArray(bookings.status, ['CANCELLED', 'REFUNDED', 'COMPLETED']),
           or(
-            eq(departures.startDate, departureDateTarget),
+            eq(departures.startDate, departureDateTarget.toISOString().slice(0, 10)),
             and(
               isNull(bookings.departureId),
               eq(bookings.customStartDate, departureDateTarget),

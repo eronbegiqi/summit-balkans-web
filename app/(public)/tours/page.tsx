@@ -65,7 +65,7 @@ const VARIANT_LABELS: Record<string, string> = {
 const VARIANT_DESCRIPTIONS: Record<string, string> = {
   QUICK: "7 days",
   REGULAR: "11 days",
-  CLASSIC: "16 days",
+  CLASSIC: "15 days",
 };
 
 export default function ToursPage() {

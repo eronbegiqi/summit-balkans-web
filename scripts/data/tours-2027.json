@@ -1,0 +1,1066 @@
+{
+ "stages": {
+  "quick": [
+   {
+    "day": 1,
+    "title": "Theth → Valbona via Valbona Pass",
+    "description": "The journey begins in the remote and timeless village of Theth, where stone houses and mountain silence set the tone for the adventure ahead. The trail gradually ascends through dense forests and alpine meadows before reaching the legendary Valbona Pass. From here, the landscape opens dramatically, revealing one of the most iconic views in the Balkans — a sweeping panorama over jagged peaks and deep valleys. The descent into Valbona Valley is equally spectacular, offering a mix of forest paths, open slopes, and traditional alpine scenery.",
+    "from_": "Theth",
+    "to": "Valbona",
+    "distanceKm": 17.0,
+    "low": 746,
+    "high": 1795,
+    "gain": 1134,
+    "loss": 950,
+    "difficulty": "Moderate",
+    "terrain": null,
+    "highlights": [
+     "Theth village",
+     "Valbona Pass",
+     "panoramic views of the Albanian Alps"
+    ],
+    "accommodation": null
+   },
+   {
+    "day": 2,
+    "title": "Valbona → Çerem via Presllopi Pass",
+    "description": "Leaving Valbona behind, the trail leads into one of the more remote and less-traveled sections of the route. As you move toward Çerem, the landscape becomes wilder and more untouched, with fewer signs of civilization. This day offers a true sense of isolation, where nature dominates and silence is broken only by the sound of wind and wildlife. The trail passes through alpine pastures used by local shepherds, giving insight into traditional mountain life.",
+    "from_": "Valbona",
+    "to": "Çerem",
+    "distanceKm": 14.5,
+    "low": 923,
+    "high": 2039,
+    "gain": 1183,
+    "loss": 970,
+    "difficulty": "Moderate",
+    "terrain": null,
+    "highlights": [
+     "Remote alpine trails",
+     "shepherd huts",
+     "rugged terrain"
+    ],
+    "accommodation": null
+   },
+   {
+    "day": 3,
+    "title": "Çerem → Dobërdol",
+    "description": "This is one of the most rewarding and remote stages of the trek, leading toward the high summer pastures of Dobërdol. The route traverses alpine ridges and occasionally crosses into Montenegro, offering a unique transboundary hiking experience. The scenery is vast and open, with uninterrupted views of the Accursed Mountains. Dobërdol itself is a peaceful pastoral area where local families spend the summer months with their livestock.",
+    "from_": "Çerem",
+    "to": "Dobërdol",
+    "distanceKm": 15.5,
+    "low": 1158,
+    "high": 1917,
+    "gain": 1005,
+    "loss": 348,
+    "difficulty": "Moderate",
+    "terrain": null,
+    "highlights": [
+     "High alpine terrain",
+     "border crossings",
+     "Dobërdol summer pastures"
+    ],
+    "accommodation": null
+   },
+   {
+    "day": 4,
+    "title": "Dobërdol → Babino Polje via Hridsko Jezero",
+    "description": "Descending from Dobërdol, the trail leads toward the charming mountain village of Babino Polje. This section offers a beautiful mix of rugged alpine terrain and serene landscapes dotted with a glacial lake. As you cross into Montenegro, the cultural atmosphere subtly changes, reflected in the architecture, cuisine, and hospitality of the local guesthouses.",
+    "from_": "Dobërdol",
+    "to": "Babino Polje",
+    "distanceKm": 13.5,
+    "low": 1800,
+    "high": 2148,
+    "gain": 383,
+    "loss": 685,
+    "difficulty": "Moderate",
+    "terrain": null,
+    "highlights": [
+     "Lakes",
+     "remote valleys",
+     "cultural transition between Albania and Montenegro"
+    ],
+    "accommodation": null
+   },
+   {
+    "day": 5,
+    "title": "Plav → Vusanje via Grebaja Valley day hike",
+    "description": "The day is dedicated to exploring the breathtaking Grebaja Valley, one of the most visually striking landscapes in the Balkans. Surrounded by dramatic limestone peaks like the Karanfili massif, this valley is a paradise for hikers and photographers alike. Trails here offer multiple options, from easier walks to more demanding ascents, all delivering unforgettable alpine scenery.",
+    "from_": "Plav",
+    "to": "Vusanje",
+    "distanceKm": 11.0,
+    "low": 1142,
+    "high": 2057,
+    "gain": 962,
+    "loss": 962,
+    "difficulty": "Moderate",
+    "terrain": null,
+    "highlights": [
+     "Grebaja Valley",
+     "towering peaks",
+     "Mount Karanfili",
+     "dramatic cliffs"
+    ],
+    "accommodation": null
+   },
+   {
+    "day": 6,
+    "title": "Vusanje → Theth via Qafa e Pejës, transfer to Shkodër",
+    "description": "The final stage brings you from Vusanje (Vuthaj) back into Albania, completing the loop of the Peaks of the Balkans. The trail climbs toward the scenic mountain passes such as Qafa e Pejës before descending into Theth. This final day beautifully concludes the journey, combining high alpine scenery with cultural and natural highlights.",
+    "from_": "Vusanje",
+    "to": "Theth",
+    "distanceKm": 21.5,
+    "low": 746,
+    "high": 1742,
+    "gain": 950,
+    "loss": 1221,
+    "difficulty": "Moderate",
+    "terrain": null,
+    "highlights": [
+     "Qafa e Pejës",
+     "alpine lakes",
+     "return to Theth",
+     "Blue Eye (optional extension)"
+    ],
+    "accommodation": null
+   }
+  ],
+  "regular": [
+   {
+    "day": 1,
+    "title": "Theth → Valbona via Valbona Pass",
+    "description": "This is where the journey truly begins — not just a hike, but a rite of passage through the heart of the Albanian Alps. Leaving behind the storybook village of Theth, you ascend through dense forest where the air is crisp and alive with the sound of flowing water. As the trail climbs higher, the landscape gradually transforms, opening into alpine terrain and guiding you toward the legendary Valbona Pass.\nAt the top, the reward is immediate and unforgettable — sweeping panoramic views of jagged peaks and deep valley stretching in every direction. The descent into Valbona Valley is long and scenic, leading you into one of the most breathtaking alpine valleys in the Balkans.",
+    "from_": "Theth",
+    "to": "Valbona",
+    "distanceKm": 17.0,
+    "low": 746,
+    "high": 1795,
+    "gain": 1134,
+    "loss": 950,
+    "difficulty": "Moderate",
+    "terrain": null,
+    "highlights": [
+     "Theth village",
+     "Valbona Pass",
+     "panoramic views of the Albanian Alps"
+    ],
+    "accommodation": "Guesthouse in Valbona"
+   },
+   {
+    "day": 2,
+    "title": "Valbona → Çerem via Presllopi Pass",
+    "description": "Today you leave the more traveled trails behind and step into a quieter, wilder side of the mountains. The route takes you toward Presllopi Pass, a hidden crossing that reveals a completely different perspective of the region.\nThe climb moves through forest and open terrain, gradually opening to expansive views across the rocky terrain. At the pass, the sense of space and isolation is powerful — a moment where you truly feel far from everything. You will be able to see the Kollata massif surrounding the pass. The descent toward Cerem brings you into peaceful pastures where traditional mountain life continues untouched by time.",
+    "from_": "Valbona",
+    "to": "Çerem",
+    "distanceKm": 14.5,
+    "low": 923,
+    "high": 2039,
+    "gain": 1183,
+    "loss": 970,
+    "difficulty": "Moderate",
+    "terrain": null,
+    "highlights": [
+     "Remote alpine trails",
+     "shepherd huts",
+     "rugged terrain"
+    ],
+    "accommodation": "Guesthouse in Cerem"
+   },
+   {
+    "day": 3,
+    "title": "Çerem → Dobërdol",
+    "description": "This stage feels like walking through an open alpine dream. The trail flows across wide meadows filled with wildflowers, surrounded by distant peaks that seem to follow you every step of the way.\nDobërdol is one of the most remote and authentic places along the entire route — a high-altitude plateau where shepherd communities live seasonally. There are no roads here, only nature, silence, and vast open space.",
+    "from_": "Çerem",
+    "to": "Dobërdol",
+    "distanceKm": 15.5,
+    "low": 1158,
+    "high": 1917,
+    "gain": 1005,
+    "loss": 348,
+    "difficulty": "Moderate",
+    "terrain": null,
+    "highlights": [
+     "High alpine terrain",
+     "border crossings",
+     "Dobërdol summer pastures"
+    ],
+    "accommodation": "Shepherd huts / guesthouse in Dobërdol"
+   },
+   {
+    "day": 4,
+    "title": "Dobërdol → Gacafer via Gjeravica Summit",
+    "description": "Today is your summit day — bold, challenging, and deeply rewarding. The trail leads into rugged alpine terrain as you ascend toward Gjeravica, the highest peak in Kosovo.\nAlong the route, you pass the three glacial lakes of Gjeravica, whose crystal-clear waters reflect the surrounding peaks. Reaching the summit is a powerful moment — a 360° panorama stretching across three countries.\nThe descent toward Gacaferi accompanies you with another lake, and completes a day of achievement, raw energy, and unforgettable alpine beauty.",
+    "from_": "Dobërdol",
+    "to": "Gacafer",
+    "distanceKm": 18.5,
+    "low": 1760,
+    "high": 2656,
+    "gain": 1010,
+    "loss": 909,
+    "difficulty": "Moderate",
+    "terrain": "Alpine, rocky summit terrain",
+    "highlights": [
+     "Gjeravica summit",
+     "glacial lakes"
+    ],
+    "accommodation": "Gacafer"
+   },
+   {
+    "day": 5,
+    "title": "Gacafer → Milishevc (High Trail Route)",
+    "description": "Following the high route, you cross a series of passes — Bogiçe, Belegu, and Roshkodoli — each revealing new horizons.\nThe terrain is open and wild, keeping you high above the valleys for most of the day. This is the Peaks of the Balkans at its most dramatic — continuous ridgelines, vast views, and pure mountain immersion.",
+    "from_": "Gacafer",
+    "to": "Milishevc",
+    "distanceKm": 15.2,
+    "low": 1560,
+    "high": 2250,
+    "gain": 593,
+    "loss": 767,
+    "difficulty": "Moderate",
+    "terrain": "Alpine, rugged terrain",
+    "highlights": [
+     "High trail route",
+     "multiple passes",
+     "continuous ridge walking"
+    ],
+    "accommodation": "Milishevc"
+   },
+   {
+    "day": 6,
+    "title": "Milishevc → Babino Polje",
+    "description": "A true expedition day that highlights the scale of the mountains. The trail passes through Pusi i Plavës before climbing to Zavoje Pass, where views open dramatically.\nFrom here, Marijashi Peak dominates the skyline, and you can even look back at sections of the trail from the previous day — a powerful reflection of your journey.\nThis immersive stage ends in the peaceful setting of Babino Polje.",
+    "from_": "Milishevc",
+    "to": "Babino Polje",
+    "distanceKm": 13.8,
+    "low": 1504,
+    "high": 2153,
+    "gain": 490,
+    "loss": 653,
+    "difficulty": "Moderate",
+    "terrain": "Alpine, forest terrain",
+    "highlights": [
+     "Zavoje Pass",
+     "Marijashi Peak",
+     "expansive alpine views"
+    ],
+    "accommodation": "Babino Polje"
+   },
+   {
+    "day": 7,
+    "title": "Babino Polje → Plav via Hridsko Jezero",
+    "description": "This day shifts the rhythm of the journey. The trail leads through forests toward one of the most pristine alpine lakes in the region — Hridsko Jezero.\nHidden in silence, the lake feels untouched by time. Its crystal-clear waters reflect the surrounding forest, creating a peaceful and almost mystical atmosphere.\nContinuing toward Plav, the landscape opens into wider valleys, offering a softer and refreshing hiking experience.",
+    "from_": "Babino Polje",
+    "to": "Plav",
+    "distanceKm": 21.0,
+    "low": 950,
+    "high": 2050,
+    "gain": 587,
+    "loss": 1141,
+    "difficulty": "Moderate",
+    "terrain": "Alpine, rocky terrain",
+    "highlights": [
+     "Hridsko Lake",
+     "peaceful forest hiking",
+     "alpine scenery"
+    ],
+    "accommodation": "Plav"
+   },
+   {
+    "day": 8,
+    "title": "Plav → Vusanje via Grebaja Valley loop",
+    "description": "Today is dedicated to the spectacular Grebaja Valley. The loop hike allows you to explore this dramatic landscape from multiple angles.\nThe towering Karanfili Massif dominates the skyline, while views toward Tajlanka Peak add depth to the scenery. At certain points, you walk along the border between Montenegro and Albania — a unique and memorable experience.",
+    "from_": "Plav",
+    "to": "Vusanje",
+    "distanceKm": 11.0,
+    "low": 1142,
+    "high": 2057,
+    "gain": 962,
+    "loss": 962,
+    "difficulty": "Moderate",
+    "terrain": "Alpine, rugged terrain, forest trail",
+    "highlights": [
+     "Grebaja Valley",
+     "towering peaks",
+     "Mount Karanfili",
+     "dramatic cliffs"
+    ],
+    "accommodation": "Grebaja Valley"
+   },
+   {
+    "day": 9,
+    "title": "Vusanje → Theth via Qafa e Pejës",
+    "description": "This stage takes you through the beautiful Ropojana Valley before climbing toward the pass that leads back into Albania. The landscape is open and powerful, surrounded by high peaks.\nAs you descend toward Theth, there is a strong sense of completion — closing the loop of an unforgettable journey across three countries.",
+    "from_": "Vusanje",
+    "to": "Theth",
+    "distanceKm": 21.5,
+    "low": 746,
+    "high": 1742,
+    "gain": 950,
+    "loss": 1221,
+    "difficulty": "Moderate",
+    "terrain": "Alpine, rugged terrain",
+    "highlights": [
+     "Ropojana Lake",
+     "Runica Field",
+     "Old Bunkers",
+     "Qafa e Pejës"
+    ],
+    "accommodation": "Theth"
+   },
+   {
+    "day": 10,
+    "title": "Theth → Shkodër via Ndërlysaj and the Blue Eye",
+    "description": "The final day is dedicated to exploring the cultural and natural highlights of Theth. You visit the historic Church of Theth and the famous Lock Tower, both symbols of the region’s heritage.\nThe trail continues to Grunas Waterfall, the natural pools known as the Bath Tubs (Vaskat), and finally the magical Blue Eye — a crystal-clear spring surrounded by lush greenery.\nThis is the perfect ending to an extraordinary journey.",
+    "from_": "Theth",
+    "to": "Shkodër",
+    "distanceKm": 10.5,
+    "low": 492,
+    "high": 841,
+    "gain": 354,
+    "loss": 482,
+    "difficulty": "Moderate",
+    "terrain": "Alpine, rugged terrain",
+    "highlights": [
+     "Church of Theth",
+     "Isolation Tower",
+     "Grunas Waterfall",
+     "Water tubs",
+     "Blue Eye"
+    ],
+    "accommodation": null
+   }
+  ],
+  "classic": [
+   {
+    "day": 1,
+    "title": "Theth → Valbona via Valbona Pass",
+    "description": "The journey begins in the legendary village of Theth, a place deeply rooted in Albanian mountain culture, surrounded by dramatic limestone peaks and centuries-old traditions. The trail immediately immerses you in nature as you ascend through dense beech and pine forests, where the air is fresh and filled with the sound of running water.\nAs the climb progresses, the forest gradually gives way to alpine terrain, revealing expansive views of the surrounding mountains. The approach to Valbona Pass is both physically and visually rewarding, as the landscape opens dramatically, offering one of the most iconic viewpoints in the entire region. From the top, both Theth and Valbona valleys lie beneath you, framed by sharp ridgelines and towering peaks.\nThe descent into Valbona is equally breathtaking, with wide-open alpine views accompanying you all the way down. This day sets the tone for the entire journey — a perfect combination of challenge, beauty, and immersion into the wild heart of the Albanian Alps.",
+    "from_": "Theth",
+    "to": "Valbona",
+    "distanceKm": 17.0,
+    "low": 746,
+    "high": 1795,
+    "gain": 1134,
+    "loss": 950,
+    "difficulty": "Moderate",
+    "terrain": null,
+    "highlights": [
+     "Theth village",
+     "Valbona Pass",
+     "panoramic views of the Albanian Alps"
+    ],
+    "accommodation": null
+   },
+   {
+    "day": 2,
+    "title": "Valbona → Çerem via Presllopi Pass",
+    "description": "Leaving Valbona, the trail quickly transitions into a more remote and less-traveled environment. This stage takes you deep into the wilderness, following ancient paths used by shepherds for generations. The sense of isolation becomes more pronounced as you move further from settlements and deeper into untouched landscapes.\nThe ascent toward Presllopi Pass is steady, passing through forests and open mountain terrain. Upon reaching the pass, you are rewarded with sweeping views across both Albania and Montenegro. The surrounding silence, broken only by wind and nature, emphasizes the remoteness of this route.\nThe descent into Çerem introduces you to one of the most authentic and quiet villages along the trail. Life here moves at a slow and traditional pace, offering a genuine cultural experience far removed from modern tourism.",
+    "from_": "Valbona",
+    "to": "Çerem",
+    "distanceKm": 14.5,
+    "low": 923,
+    "high": 2039,
+    "gain": 1183,
+    "loss": 970,
+    "difficulty": "Moderate",
+    "terrain": null,
+    "highlights": [
+     "Remote alpine trails",
+     "shepherd huts",
+     "rugged terrain"
+    ],
+    "accommodation": null
+   },
+   {
+    "day": 3,
+    "title": "Çerem → Dobërdol",
+    "description": "This stage leads you into one of the most remote and pristine diverse trails in the entire Balkans. The trail climbs gradually through vast open pastures, where traditional shepherd life is still preserved. Scattered huts and grazing livestock are the only signs of human presence in this otherwise untouched environment.\nDobërdol is a hidden alpine basin surrounded by towering peaks, accessible only by foot. There are no roads, no noise, and no modern infrastructure — only nature in its purest form. The silence here is profound, creating a rare sense of peace and disconnection from the outside world.\nThis day is not only about hiking, but about experiencing a way of life that has remained unchanged for generations.",
+    "from_": "Çerem",
+    "to": "Dobërdol",
+    "distanceKm": 15.5,
+    "low": 1158,
+    "high": 1917,
+    "gain": 1005,
+    "loss": 348,
+    "difficulty": "Moderate",
+    "terrain": null,
+    "highlights": [
+     "High alpine terrain",
+     "border crossings",
+     "Dobërdol summer pastures"
+    ],
+    "accommodation": null
+   },
+   {
+    "day": 4,
+    "title": "Dobërdol → Tofaj via Gjeravica Summit",
+    "description": "One of the most demanding and rewarding days of the entire route, this stage takes you toward Mount Gjeravica, the highest peak in Kosovo. The ascent involves navigating rugged alpine terrain, where the landscape becomes increasingly dramatic as you gain elevation.\nReaching the summit is a major milestone, offering breathtaking 360-degree views across Kosovo, Albania, and Montenegro. The surrounding peaks, glacial lakes, and vast alpine scenery create a powerful and unforgettable experience.\nThe descent toward Gacafer continues through remote and wild landscapes, maintaining the sense of adventure while gradually bringing you back toward lower elevations.",
+    "from_": "Dobërdol",
+    "to": "Tofaj",
+    "distanceKm": 18.5,
+    "low": 1760,
+    "high": 2656,
+    "gain": 1010,
+    "loss": 909,
+    "difficulty": "Moderate",
+    "terrain": "Alpine, rocky summit terrain",
+    "highlights": null,
+    "accommodation": null
+   },
+   {
+    "day": 5,
+    "title": "Tofaj → Milishevc (High Trail Route)",
+    "description": "This stage transitions into gentler terrain, with rolling alpine meadows and scenic mountain paths. The hike offers a more relaxed pace, allowing you to fully appreciate the surrounding landscapes.\nMilishevc is a traditional mountain village where hospitality plays a central role. Guests are welcomed into local homes, offering an authentic cultural experience with homemade food and a warm atmosphere.",
+    "from_": "Tofaj",
+    "to": "Milishevc",
+    "distanceKm": 15.2,
+    "low": 1560,
+    "high": 2250,
+    "gain": 593,
+    "loss": 767,
+    "difficulty": "Moderate",
+    "terrain": "Alpine, forest terrain",
+    "highlights": null,
+    "accommodation": null
+   },
+   {
+    "day": 6,
+    "title": "Milishevc → Reka e Allagës",
+    "description": "The trail descends through lush forests and scenic valleys, entering the heart of Rugova. This area is known for its rich vegetation, abundant water sources, and peaceful atmosphere.\nReka e Allagës is surrounded by nature, with fresh mountain air and flowing streams creating a refreshing environment. It is an ideal place to rest and recharge.",
+    "from_": "Milishevc",
+    "to": "Reka e Allagës",
+    "distanceKm": 14.9,
+    "low": 900,
+    "high": 2130,
+    "gain": 820,
+    "loss": 1245,
+    "difficulty": "Moderate",
+    "terrain": "Forests, alpine paths",
+    "highlights": null,
+    "accommodation": null
+   },
+   {
+    "day": 7,
+    "title": "Reka e Allagës → Drelaj",
+    "description": "This stage offers a peaceful journey through forests and along scenic ridges overlooking the dramatic Rugova Gorge. The combination of dense vegetation and open viewpoints creates a varied and enjoyable hiking experience.\nDrelaj is a traditional village where you can experience local life in a quiet and authentic setting.",
+    "from_": "Reka e Allagës",
+    "to": "Drelaj",
+    "distanceKm": 9.7,
+    "low": 1115,
+    "high": 1815,
+    "gain": 516,
+    "loss": 700,
+    "difficulty": "Moderate",
+    "terrain": "Forests, alpine paths",
+    "highlights": null,
+    "accommodation": null
+   },
+   {
+    "day": 8,
+    "title": "Kuqishtë → Babino Polje via Liqenat Lake",
+    "description": "A long and challenging stage crossing into Montenegro, this day is defined by rugged alpine terrain and exposed ridgelines. The sense of remoteness is strong, and the landscapes are wild and dramatic. Along the way, you will be able to see the two lakes of Liqenat and later on top of the ridge Pusi i Plaves. This brings you close with wild blueberries and other berries of the season.\nBabino Polje offers a quiet and welcoming place to rest after a demanding day in the mountains.",
+    "from_": "Kuqishtë",
+    "to": "Babino Polje",
+    "distanceKm": 16.0,
+    "low": 1474,
+    "high": 2260,
+    "gain": 985,
+    "loss": 986,
+    "difficulty": "Moderate",
+    "terrain": "Forests, alpine paths",
+    "highlights": null,
+    "accommodation": null
+   },
+   {
+    "day": 9,
+    "title": "Babino Polje → Plav via Hridsko Jezero",
+    "description": "This day shifts the rhythm of the journey. The trail leads through forests toward one of the most pristine alpine lakes in the region — Hridsko Jezero.\nHidden in silence, the lake feels untouched by time. Its crystal-clear waters reflect the surrounding forest, creating a peaceful and almost mystical atmosphere.\nContinuing toward Plav, the landscape opens into wider valleys, offering a softer and refreshing hiking experience.",
+    "from_": "Babino Polje",
+    "to": "Plav",
+    "distanceKm": 21.0,
+    "low": 950,
+    "high": 2050,
+    "gain": 587,
+    "loss": 1141,
+    "difficulty": "Moderate",
+    "terrain": "Alpine, rugged terrain",
+    "highlights": null,
+    "accommodation": null
+   },
+   {
+    "day": 10,
+    "title": "Rest day at Lake Plav",
+    "description": "A well-deserved rest day. Enjoy Lake Plav, explore the town, or simply relax and recover. The peaceful setting provides the perfect break before continuing the journey.",
+    "from_": "Plav",
+    "to": "Plav",
+    "distanceKm": null,
+    "low": null,
+    "high": null,
+    "gain": null,
+    "loss": null,
+    "difficulty": "Easy",
+    "terrain": null,
+    "highlights": null,
+    "accommodation": null
+   },
+   {
+    "day": 11,
+    "title": "Plav → Vusanje",
+    "description": "A short and scenic hike leads to Vuthaj, a traditional village known for its natural springs and waterfalls. The area is rich in natural beauty and cultural heritage.",
+    "from_": "Plav",
+    "to": "Vusanje",
+    "distanceKm": 22.6,
+    "low": 943,
+    "high": 2090,
+    "gain": 1165,
+    "loss": 1090,
+    "difficulty": "Moderate",
+    "terrain": "Alpine, rugged terrain",
+    "highlights": null,
+    "accommodation": null
+   },
+   {
+    "day": 12,
+    "title": "Grebaja Valley exploration",
+    "description": "Grebaja Valley is one of the most spectacular highlights of the entire route, surrounded by dramatic peaks such as Karanfili Massig. This is a day dedicated to exploration in one of the most visually striking alpine environments in the Balkans.",
+    "from_": "Vusanje",
+    "to": "Vusanje",
+    "distanceKm": 11.0,
+    "low": 1142,
+    "high": 2057,
+    "gain": 962,
+    "loss": 962,
+    "difficulty": "Moderate",
+    "terrain": null,
+    "highlights": [
+     "Grebaja Valley",
+     "towering peaks",
+     "Mount Karanfili",
+     "dramatic cliffs"
+    ],
+    "accommodation": null
+   },
+   {
+    "day": 13,
+    "title": "Vusanje → Theth",
+    "description": "The final cross-border stage takes you back into Albania. This long and rewarding hike traverses remote mountain terrain before descending into the familiar valley of Theth, bringing the journey full circle.",
+    "from_": "Vusanje",
+    "to": "Theth",
+    "distanceKm": 21.5,
+    "low": 746,
+    "high": 1742,
+    "gain": 950,
+    "loss": 1221,
+    "difficulty": "Moderate",
+    "terrain": "Alpine, rugged terrain",
+    "highlights": [
+     "Ropojana Lake",
+     "Runica Field",
+     "Old Bunkers",
+     "Qafa e Pejës"
+    ],
+    "accommodation": null
+   },
+   {
+    "day": 14,
+    "title": "Theth → Shkodër (Theth exploration and transfer)",
+    "description": "The final day is dedicated to exploring the cultural and natural highlights of Theth. You visit the historic Church of Theth and the famous Lock Tower, both symbols of the region’s heritage.\nThe trail continues to Grunas Waterfall, the natural pools known as the Bath Tubs (Vaskat), and finally the magical Blue Eye — a crystal-clear spring surrounded by lush greenery.\nThis is the perfect ending to an extraordinary journey.",
+    "from_": "Theth",
+    "to": "Shkodër",
+    "distanceKm": 10.5,
+    "low": 492,
+    "high": 841,
+    "gain": 354,
+    "loss": 482,
+    "difficulty": "Moderate",
+    "terrain": "Alpine, rugged terrain",
+    "highlights": [
+     "Church of Theth",
+     "Isolation Tower",
+     "Grunas Waterfall",
+     "Water tubs",
+     "Blue Eye"
+    ],
+    "accommodation": null
+   }
+  ],
+  "best": [
+   {
+    "day": 1,
+    "title": "Theth → Valbona via Valbona Pass",
+    "description": "This is where the journey truly begins — not just a hike, but a rite of passage through the heart of the Albanian Alps. Leaving behind the storybook village of Theth, you ascend through dense forest where the air is crisp and alive with the sound of flowing water. As the trail climbs higher, the landscape gradually transforms, opening into alpine terrain and guiding you toward the legendary Valbona Pass.\nAt the top, the reward is immediate and unforgettable — sweeping panoramic views of jagged peaks and deep valley stretching in every direction. The descent into Valbona Valley is long and scenic, leading you into one of the most breathtaking alpine valleys in the Balkans.",
+    "from_": "Theth",
+    "to": "Valbona",
+    "distanceKm": 17.0,
+    "low": 746,
+    "high": 1795,
+    "gain": 1134,
+    "loss": 950,
+    "difficulty": "Moderate",
+    "terrain": null,
+    "highlights": [
+     "Theth village",
+     "Valbona Pass",
+     "panoramic views of the Albanian Alps"
+    ],
+    "accommodation": "Guesthouse in Valbona"
+   },
+   {
+    "day": 2,
+    "title": "Valbona → Çerem via Presllopi Pass",
+    "description": "Today you leave the more traveled trails behind and step into a quieter, wilder side of the mountains. The route takes you toward Presllopi Pass, a hidden crossing that reveals a completely different perspective of the region.\nThe climb moves through forest and open terrain, gradually opening to expansive views across the rocky terrain. At the pass, the sense of space and isolation is powerful — a moment where you truly feel far from everything. You will be able to see the Kollata massif surrounding the pass. The descent toward Cerem brings you into peaceful pastures where traditional mountain life continues untouched by time.",
+    "from_": "Valbona",
+    "to": "Çerem",
+    "distanceKm": 14.5,
+    "low": 923,
+    "high": 2039,
+    "gain": 1183,
+    "loss": 970,
+    "difficulty": "Moderate",
+    "terrain": null,
+    "highlights": [
+     "Remote alpine trails",
+     "shepherd huts",
+     "rugged terrain"
+    ],
+    "accommodation": "Guesthouse in Cerem"
+   },
+   {
+    "day": 3,
+    "title": "Çerem → Dobërdol",
+    "description": "This stage feels like walking through an open alpine dream. The trail flows across wide meadows filled with wildflowers, surrounded by distant peaks that seem to follow you every step of the way.\nDobërdol is one of the most remote and authentic places along the entire route — a high-altitude plateau where shepherd communities live seasonally. There are no roads here, only nature, silence, and vast open space.",
+    "from_": "Çerem",
+    "to": "Dobërdol",
+    "distanceKm": 15.5,
+    "low": 1158,
+    "high": 1917,
+    "gain": 1005,
+    "loss": 348,
+    "difficulty": "Moderate",
+    "terrain": null,
+    "highlights": [
+     "High alpine terrain",
+     "border crossings",
+     "Dobërdol summer pastures"
+    ],
+    "accommodation": "Shepherd huts / guesthouse in Dobërdol"
+   },
+   {
+    "day": 4,
+    "title": "Dobërdol → Milishevc via Three Border Peak",
+    "description": "Following the high route, you summit the Legendary Three Border Peak and then cross a series of passes — Bogiçe, Belegu, and Roshkodoli — each revealing new horizons.\nThe terrain is open and wild, keeping you high above the valleys for most of the day. The trail gradually descends into the peaceful Roshkodol Valley, where traditional shepherd settlements, alpine meadows and mountain streams reveal the authentic character of this remote region.\nThe final section leads us through forested slopes and traditional highland landscapes before arriving in Milishevc, a charming mountain village in Kosovo. Here, we enjoy the warm hospitality of the local mountain community and a well-deserved rest after one of the most rewarding stages of the Peaks of the Balkans.\n This is the Peaks of the Balkans at its most dramatic — continuous ridgelines, vast views, and pure mountain immersion.",
+    "from_": "Dobërdol",
+    "to": "Milishevc",
+    "distanceKm": 19.2,
+    "low": 1560,
+    "high": 2366,
+    "gain": 996,
+    "loss": 1066,
+    "difficulty": "Moderate",
+    "terrain": "Alpine, rugged terrain",
+    "highlights": [
+     "High trail route",
+     "multiple passes",
+     "continuous ridge walking"
+    ],
+    "accommodation": "Milishevc"
+   },
+   {
+    "day": 5,
+    "title": "Milishevc → Babino Polje",
+    "description": "A true expedition day that highlights the scale of the mountains. The trail passes through Pusi i Plavës before climbing to Zavoje Pass, where views open dramatically.\nFrom here, Marijashi Peak dominates the skyline, and you can even look back at sections of the trail from the previous day — a powerful reflection of your journey.\nThis immersive stage ends in the peaceful setting of Babino Polje.",
+    "from_": "Milishevc",
+    "to": "Babino Polje",
+    "distanceKm": 13.8,
+    "low": 1504,
+    "high": 2153,
+    "gain": 490,
+    "loss": 653,
+    "difficulty": "Moderate",
+    "terrain": "Alpine, forest terrain",
+    "highlights": [
+     "Zavoje Pass",
+     "Marijashi Peak",
+     "expansive alpine views"
+    ],
+    "accommodation": "Babino Polje"
+   },
+   {
+    "day": 6,
+    "title": "Plav → Vusanje via Grebaja Valley loop",
+    "description": "Today is dedicated to the spectacular Grebaja Valley. The loop hike allows you to explore this dramatic landscape from multiple angles.\nThe towering Karanfili Massif dominates the skyline, while views toward Tajlanka Peak add depth to the scenery. At certain points, you walk along the border between Montenegro and Albania — a unique and memorable experience.",
+    "from_": "Plav",
+    "to": "Vusanje",
+    "distanceKm": 11.0,
+    "low": 1142,
+    "high": 2057,
+    "gain": 962,
+    "loss": 962,
+    "difficulty": "Moderate",
+    "terrain": "Alpine, rugged terrain, forest trail",
+    "highlights": [
+     "Grebaja Valley",
+     "towering peaks",
+     "Mount Karanfili",
+     "dramatic cliffs"
+    ],
+    "accommodation": "Grebaja Valley"
+   },
+   {
+    "day": 7,
+    "title": "Vusanje → Theth via Qafa e Pejës",
+    "description": "This stage takes you through the beautiful Ropojana Valley before climbing toward the pass that leads back into Albania. The landscape is open and powerful, surrounded by high peaks.\nAs you descend toward Theth, there is a strong sense of completion — closing the loop of an unforgettable journey across three countries.",
+    "from_": "Vusanje",
+    "to": "Theth",
+    "distanceKm": 21.5,
+    "low": 746,
+    "high": 1742,
+    "gain": 950,
+    "loss": 1221,
+    "difficulty": "Moderate",
+    "terrain": "Alpine, rugged terrain",
+    "highlights": [
+     "Ropojana Lake",
+     "Runica Field",
+     "Old Bunkers",
+     "Qafa e Pejës"
+    ],
+    "accommodation": "Theth"
+   }
+  ],
+  "zagoria": [
+   {
+    "day": 1,
+    "title": "Arrival in Tirana – transfer to Peshtan",
+    "description": "Arrive in Tirana, transfer south to the trailhead village of Peshtan. Evening orientation and dinner.",
+    "from_": null,
+    "to": null,
+    "distanceKm": null,
+    "low": null,
+    "high": null,
+    "gain": null,
+    "loss": null,
+    "difficulty": null,
+    "terrain": null,
+    "highlights": null,
+    "accommodation": null
+   },
+   {
+    "day": 2,
+    "title": "Hike: Peshtan → Limar",
+    "description": "Walk through quiet oak forests and stone bridges over the Suha River, ending at a local homestay in Limar.",
+    "from_": null,
+    "to": null,
+    "distanceKm": null,
+    "low": null,
+    "high": null,
+    "gain": null,
+    "loss": null,
+    "difficulty": null,
+    "terrain": null,
+    "highlights": null,
+    "accommodation": null
+   },
+   {
+    "day": 3,
+    "title": "Hike: Limar → Hoshtevë, transfer to Sheper",
+    "description": "Pass traditional Ottoman stone architecture, visit local village sites at Leskaj and Dushnicë, visit The Holy Apostles' Church in Hoshtevë, and transfer to Sheper.",
+    "from_": null,
+    "to": null,
+    "distanceKm": null,
+    "low": null,
+    "high": null,
+    "gain": null,
+    "loss": null,
+    "difficulty": null,
+    "terrain": null,
+    "highlights": null,
+    "accommodation": null
+   },
+   {
+    "day": 4,
+    "title": "Hike: Sheper → Përmet (via Dhëmbeli Pass)",
+    "description": "Rise to ~1,468m for panoramic views over the Nëmërçka Range and the Rose City of Përmet before descending. Visit St. Mary's Church in Leusë.",
+    "from_": null,
+    "to": null,
+    "distanceKm": null,
+    "low": null,
+    "high": 1468,
+    "gain": null,
+    "loss": null,
+    "difficulty": null,
+    "terrain": null,
+    "highlights": null,
+    "accommodation": null
+   },
+   {
+    "day": 5,
+    "title": "Rafting Day: Vjosa River National Park",
+    "description": "Whitewater rafting on the Vjosa River (Class II–III rapids) with local expert river guides out of Përmet. Swim at the river. Relaxed evening in town, sleep in Përmet.",
+    "from_": null,
+    "to": null,
+    "distanceKm": null,
+    "low": null,
+    "high": null,
+    "gain": null,
+    "loss": null,
+    "difficulty": null,
+    "terrain": null,
+    "highlights": null,
+    "accommodation": null
+   },
+   {
+    "day": 6,
+    "title": "Langarica Canyon & Thermal Baths, transfer to Labovë e Kryqit",
+    "description": "Hike through the narrow gorge of Langarica Canyon, soak in the warm sulfur waters of the Llixhat e Bënjës thermal baths, then visit the historic Church of the Nativity of the Theotokos in Labovë e Kryqit.",
+    "from_": null,
+    "to": null,
+    "distanceKm": null,
+    "low": null,
+    "high": null,
+    "gain": null,
+    "loss": null,
+    "difficulty": null,
+    "terrain": null,
+    "highlights": null,
+    "accommodation": null
+   },
+   {
+    "day": 7,
+    "title": "Hike: Maja e Arkovolës, transfer to Gjirokastër",
+    "description": "Ascend Mount Bureto to reach its highest summit, Maja e Arkovolës (1,763 m), for dramatic 360-degree views of the Dropull and Drino valleys, visit the old bunkers and military base, then return to Gjirokastër.",
+    "from_": null,
+    "to": null,
+    "distanceKm": null,
+    "low": null,
+    "high": 1763,
+    "gain": null,
+    "loss": null,
+    "difficulty": null,
+    "terrain": null,
+    "highlights": null,
+    "accommodation": null
+   },
+   {
+    "day": 8,
+    "title": "Gjirokastër exploration, transfer to Berat",
+    "description": "Full day exploring the UNESCO City of Stone, including Gjirokastër Castle, the Ottoman Old Bazaar, Zekate House, Skenduli House and local traditional culinary spots.",
+    "from_": null,
+    "to": null,
+    "distanceKm": null,
+    "low": null,
+    "high": null,
+    "gain": null,
+    "loss": null,
+    "difficulty": null,
+    "terrain": null,
+    "highlights": null,
+    "accommodation": null
+   },
+   {
+    "day": 9,
+    "title": "Berat exploration, transfer to Tirana",
+    "description": "Scenic transfer to the UNESCO City of a Thousand Windows. Explore Berat Castle (Kala), the historic Mangalem and Gorica quarters, and the Onufri Museum.",
+    "from_": null,
+    "to": null,
+    "distanceKm": null,
+    "low": null,
+    "high": null,
+    "gain": null,
+    "loss": null,
+    "difficulty": null,
+    "terrain": null,
+    "highlights": null,
+    "accommodation": null
+   },
+   {
+    "day": 10,
+    "title": "Return to Tirana Airport",
+    "description": "Drive back to Tirana Airport for departure flights.",
+    "from_": null,
+    "to": null,
+    "distanceKm": null,
+    "low": null,
+    "high": null,
+    "gain": null,
+    "loss": null,
+    "difficulty": null,
+    "terrain": null,
+    "highlights": null,
+    "accommodation": null
+   }
+  ]
+ },
+ "departures": {
+  "quick": [
+   [
+    "2027-05-07",
+    "2027-05-13"
+   ],
+   [
+    "2027-05-21",
+    "2027-05-27"
+   ],
+   [
+    "2027-06-04",
+    "2027-06-10"
+   ],
+   [
+    "2027-06-18",
+    "2027-06-24"
+   ],
+   [
+    "2027-07-09",
+    "2027-07-15"
+   ],
+   [
+    "2027-07-23",
+    "2027-07-29"
+   ],
+   [
+    "2027-08-06",
+    "2027-08-12"
+   ],
+   [
+    "2027-08-20",
+    "2027-08-26"
+   ],
+   [
+    "2027-09-03",
+    "2027-09-09"
+   ],
+   [
+    "2027-09-10",
+    "2027-09-16"
+   ],
+   [
+    "2027-09-17",
+    "2027-09-23"
+   ],
+   [
+    "2027-09-24",
+    "2027-09-30"
+   ],
+   [
+    "2027-10-01",
+    "2027-10-07"
+   ],
+   [
+    "2027-10-08",
+    "2027-10-14"
+   ]
+  ],
+  "regular": [
+   [
+    "2027-05-07",
+    "2027-05-17"
+   ],
+   [
+    "2027-05-21",
+    "2027-05-31"
+   ],
+   [
+    "2027-06-04",
+    "2027-06-14"
+   ],
+   [
+    "2027-06-18",
+    "2027-06-28"
+   ],
+   [
+    "2027-07-09",
+    "2027-07-19"
+   ],
+   [
+    "2027-07-23",
+    "2027-08-02"
+   ],
+   [
+    "2027-08-06",
+    "2027-08-16"
+   ],
+   [
+    "2027-08-20",
+    "2027-08-30"
+   ],
+   [
+    "2027-09-03",
+    "2027-09-13"
+   ],
+   [
+    "2027-09-17",
+    "2027-09-27"
+   ],
+   [
+    "2027-10-01",
+    "2027-10-11"
+   ]
+  ],
+  "classic": [
+   [
+    "2027-05-14",
+    "2027-05-28"
+   ],
+   [
+    "2027-06-11",
+    "2027-06-25"
+   ],
+   [
+    "2027-07-16",
+    "2027-07-30"
+   ],
+   [
+    "2027-09-10",
+    "2027-09-24"
+   ]
+  ],
+  "best": [
+   [
+    "2027-05-14",
+    "2027-05-21"
+   ],
+   [
+    "2027-05-21",
+    "2027-05-28"
+   ],
+   [
+    "2027-06-11",
+    "2027-06-18"
+   ],
+   [
+    "2027-07-09",
+    "2027-07-16"
+   ],
+   [
+    "2027-07-23",
+    "2027-07-30"
+   ],
+   [
+    "2027-08-06",
+    "2027-08-13"
+   ],
+   [
+    "2027-08-20",
+    "2027-08-27"
+   ],
+   [
+    "2027-09-03",
+    "2027-09-10"
+   ],
+   [
+    "2027-09-10",
+    "2027-09-17"
+   ],
+   [
+    "2027-09-24",
+    "2027-10-01"
+   ]
+  ],
+  "zagoria": []
+ },
+ "held": [
+  "Best Selling: 25 Jun – 02 (sheet says Aug; probably 02 Jul)",
+  "Best Selling: 02–15 Oct (14 days for an 8-day tour)",
+  "Classic: 13–28 Aug (16 days for a 15-day tour)",
+  "Classic: 07–15 Oct (9 days for a 15-day tour)"
+ ]
+}
