@@ -109,7 +109,7 @@ style={{ backgroundImage: "url('/images/about-hero.webp')" }}        />
         <div className="relative z-10 max-w-content mx-auto px-6 pt-[72px] w-full">
           <div className="text-[11px] text-gold tracking-[0.14em] uppercase mb-4">Who We Are</div>
           <h1
-            className="font-fraunces font-bold text-white tracking-tight leading-[1.0] max-w-[760px] mb-6"
+            className="font-fraunces font-bold text-white tracking-tight leading-none max-w-[760px] mb-6"
             style={{ fontSize: "clamp(42px, 5.5vw, 80px)", fontVariationSettings: "'opsz' 72" }}
           >
             Summit Balkans
@@ -307,14 +307,14 @@ style={{ backgroundImage: "url('/images/about-hero.webp')" }}        />
                   {g.languages && g.languages.length > 0 && (
                     <div className="flex gap-1.5 flex-wrap mb-3">
                       {g.languages.map((l) => (
-                        <span key={l} className="text-[10px] px-2 py-0.5 rounded border border-divider text-ink/50">{l}</span>
+                        <span key={l} className="text-[10px] px-2 py-0.5 rounded-sm border border-divider text-ink/50">{l}</span>
                       ))}
                     </div>
                   )}
                   {g.certifications && g.certifications.length > 0 && (
                     <div className="flex gap-1.5 flex-wrap mb-4">
                       {g.certifications.map((c) => (
-                        <span key={c} className="text-[10px] px-2 py-0.5 rounded bg-forest/10 text-forest font-medium">{c}</span>
+                        <span key={c} className="text-[10px] px-2 py-0.5 rounded-sm bg-forest/10 text-forest font-medium">{c}</span>
                       ))}
                     </div>
                   )}

@@ -22,7 +22,7 @@ export function NotesEditor({ bookingId, initialNotes }: { bookingId: number; in
         onChange={(e) => setNotes(e.target.value)}
         rows={5}
         placeholder="Internal notes visible only to admins…"
-        className="w-full rounded-lg border border-gray-200 px-3.5 py-3 text-sm text-gray-700 outline-none focus:ring-2 focus:ring-emerald-500 resize-none"
+        className="w-full rounded-lg border border-gray-200 px-3.5 py-3 text-sm text-gray-700 outline-hidden focus:ring-2 focus:ring-emerald-500 resize-none"
       />
       <button
         onClick={save}

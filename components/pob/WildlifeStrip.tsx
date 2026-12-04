@@ -57,7 +57,7 @@ export function WildlifeStrip() {
             >
               <div className="text-3xl mb-3">{s.icon}</div>
               <h3 className="font-fraunces text-lg font-bold mb-1">{s.name}</h3>
-              <div className={`text-[10px] uppercase tracking-[0.1em] mb-3 ${s.statusColor}`}>
+              <div className={`text-[10px] uppercase tracking-widest mb-3 ${s.statusColor}`}>
                 {s.status}
               </div>
               <p className="text-[13px] leading-[1.65] text-ink/55">{s.desc}</p>
@@ -76,7 +76,7 @@ export function WildlifeStrip() {
                 key={name}
                 className="flex items-center gap-3 bg-white border-2 border-divider rounded-card px-4 py-3"
               >
-                <div className="w-2 h-2 rounded-full bg-brand flex-shrink-0" />
+                <div className="w-2 h-2 rounded-full bg-brand shrink-0" />
                 <div>
                   <div className="text-sm font-semibold text-ink">{name}</div>
                   <div className="text-[10px] text-ink/40 uppercase tracking-wider">{country}</div>

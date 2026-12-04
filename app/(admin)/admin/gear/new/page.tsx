@@ -11,7 +11,7 @@ export const revalidate = 0;
 const CATEGORIES = ['Shelter', 'Sleep System', 'Clothing', 'Navigation', 'Cooking', 'Lighting', 'Safety', 'Other'] as const;
 
 export default async function GearItemNewPage() {
-  const inputCls = 'w-full rounded-lg border border-gray-200 px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-emerald-500';
+  const inputCls = 'w-full rounded-lg border border-gray-200 px-3.5 py-2.5 text-sm outline-hidden focus:ring-2 focus:ring-emerald-500';
   const labelCls = 'mb-1.5 block text-sm font-medium text-gray-700';
 
   return (
@@ -91,7 +91,7 @@ export default async function GearItemNewPage() {
           <div className="rounded-xl border border-gray-200 bg-white p-5">
             <h3 className="mb-3 text-sm font-semibold text-gray-900">Visibility</h3>
             <label className="flex items-center gap-3 cursor-pointer">
-              <input type="checkbox" name="published" className="rounded" />
+              <input type="checkbox" name="published" className="rounded-sm" />
               <span className="text-sm text-gray-700">Publish immediately</span>
             </label>
           </div>

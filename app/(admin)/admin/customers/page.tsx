@@ -35,7 +35,7 @@ export default async function CustomersPage({ searchParams }: Props) {
           name="search"
           defaultValue={search}
           placeholder="Search by name or email…"
-          className="w-72 rounded-lg border border-gray-200 px-3.5 py-2 text-sm outline-none focus:ring-2 focus:ring-emerald-500"
+          className="w-72 rounded-lg border border-gray-200 px-3.5 py-2 text-sm outline-hidden focus:ring-2 focus:ring-emerald-500"
         />
         <button type="submit" className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700">Search</button>
         {search && <Link href="/admin/customers" className="rounded-lg border border-gray-200 px-4 py-2 text-sm text-gray-600 hover:bg-gray-50">Clear</Link>}

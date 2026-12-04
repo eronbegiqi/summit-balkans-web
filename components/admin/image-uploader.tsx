@@ -85,7 +85,7 @@ export function ImageUploader({ value, onChange, folder = 'general', className }
         <button
           type="button"
           onClick={() => onChange?.(null)}
-          className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-red-600 shadow-sm transition-colors hover:bg-white"
+          className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-red-600 shadow-xs transition-colors hover:bg-white"
         >
           <Trash2 className="h-4 w-4" />
         </button>

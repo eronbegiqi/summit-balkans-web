@@ -25,16 +25,16 @@ export function ItineraryAccordion({ days }: ItineraryAccordionProps) {
               onClick={() => setOpen(isOpen ? -1 : day.day)}
               className={cn(
                 "w-full flex items-center gap-5 px-6 py-5 cursor-pointer text-left bg-transparent border-none transition-colors duration-150",
-                "hover:bg-ink/[0.02]"
+                "hover:bg-ink/2"
               )}
             >
-              <span className="font-mono text-xs font-medium bg-white text-ink border-2 border-ink px-2.5 py-1 rounded-md flex-shrink-0">
+              <span className="font-mono text-xs font-medium bg-white text-ink border-2 border-ink px-2.5 py-1 rounded-md shrink-0">
                 Day {day.day}
               </span>
               <span className="font-fraunces text-lg font-semibold flex-1 tracking-tight">
                 {day.title}
               </span>
-              <div className="flex gap-4 flex-shrink-0">
+              <div className="flex gap-4 shrink-0">
                 {day.distance > 0 && (
                   <span className="font-mono text-[11px] text-ink/40 flex items-center gap-1">
                     <Route className="w-3 h-3" strokeWidth={1.5} aria-hidden="true" />
@@ -49,7 +49,7 @@ export function ItineraryAccordion({ days }: ItineraryAccordionProps) {
                 )}
               </div>
               <ChevronDown
-                className={cn("w-[18px] h-[18px] text-ink/35 flex-shrink-0 transition-transform duration-200", isOpen && "rotate-180")}
+                className={cn("w-[18px] h-[18px] text-ink/35 shrink-0 transition-transform duration-200", isOpen && "rotate-180")}
                 strokeWidth={1.5}
               />
             </button>

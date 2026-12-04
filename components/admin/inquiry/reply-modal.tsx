@@ -82,7 +82,7 @@ export function InquiryControls({ inquiryId, customerEmail, currentStatus }: Pro
               onChange={(e) => setReplyBody(e.target.value)}
               rows={8}
               placeholder="Write your reply…"
-              className="w-full rounded-lg border border-gray-200 px-3.5 py-3 text-sm outline-none focus:ring-2 focus:ring-emerald-500 resize-none"
+              className="w-full rounded-lg border border-gray-200 px-3.5 py-3 text-sm outline-hidden focus:ring-2 focus:ring-emerald-500 resize-none"
             />
             <button
               onClick={sendReply}

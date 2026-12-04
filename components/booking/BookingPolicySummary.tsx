@@ -25,7 +25,7 @@ export function BookingPolicySummary() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
         {items.map(({ icon: Icon, title, desc }) => (
           <div key={title} className="flex items-start gap-3">
-            <div className="w-8 h-8 rounded-lg bg-brand/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+            <div className="w-8 h-8 rounded-lg bg-brand/10 flex items-center justify-center shrink-0 mt-0.5">
               <Icon className="w-4 h-4 text-brand" strokeWidth={1.5} />
             </div>
             <div>

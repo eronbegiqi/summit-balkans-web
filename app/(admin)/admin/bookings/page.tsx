@@ -41,12 +41,12 @@ export default async function BookingsPage({ searchParams }: Props) {
             name="q"
             defaultValue={search}
             placeholder="Search reference, email, name…"
-            className="rounded-lg border border-gray-200 px-3.5 py-2 text-sm outline-none focus:ring-2 focus:ring-emerald-500 w-64"
+            className="rounded-lg border border-gray-200 px-3.5 py-2 text-sm outline-hidden focus:ring-2 focus:ring-emerald-500 w-64"
           />
           <select
             name="status"
             defaultValue={status ?? ''}
-            className="rounded-lg border border-gray-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-emerald-500"
+            className="rounded-lg border border-gray-200 px-3 py-2 text-sm outline-hidden focus:ring-2 focus:ring-emerald-500"
           >
             <option value="">All statuses</option>
             {BOOKING_STATUSES.map((s) => (
@@ -56,7 +56,7 @@ export default async function BookingsPage({ searchParams }: Props) {
           <select
             name="payment"
             defaultValue={payment ?? ''}
-            className="rounded-lg border border-gray-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-emerald-500"
+            className="rounded-lg border border-gray-200 px-3 py-2 text-sm outline-hidden focus:ring-2 focus:ring-emerald-500"
           >
             <option value="">All payments</option>
             {PAYMENT_STATUSES.map((s) => (

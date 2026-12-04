@@ -61,7 +61,7 @@ export function Lightbox({ images, startIndex, onClose }: Props) {
       role="dialog"
       aria-modal="true"
       aria-label={current?.title ?? "Photo"}
-      className="fixed inset-0 z-[600] flex flex-col bg-ink/95 backdrop-blur-sm transition-opacity duration-300"
+      className="fixed inset-0 z-600 flex flex-col bg-ink/95 backdrop-blur-xs transition-opacity duration-300"
       style={{ opacity: visible ? 1 : 0 }}
       onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
     >

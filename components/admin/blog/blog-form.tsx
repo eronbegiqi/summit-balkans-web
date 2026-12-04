@@ -43,7 +43,7 @@ export function BlogForm({ post }: Props) {
     setTagInput('');
   }
 
-  const inputCls = 'w-full rounded-lg border border-gray-200 px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-emerald-500';
+  const inputCls = 'w-full rounded-lg border border-gray-200 px-3.5 py-2.5 text-sm outline-hidden focus:ring-2 focus:ring-emerald-500';
   const labelCls = 'mb-1.5 block text-sm font-medium text-gray-700';
 
   function save() {
@@ -159,7 +159,7 @@ export function BlogForm({ post }: Props) {
               </div>
             </div>
             <label className="flex items-center gap-3 cursor-pointer">
-              <input type="checkbox" checked={published} onChange={(e) => setPublished(e.target.checked)} className="rounded" />
+              <input type="checkbox" checked={published} onChange={(e) => setPublished(e.target.checked)} className="rounded-sm" />
               <span className="text-sm text-gray-700">{published ? 'Published' : 'Draft'}</span>
             </label>
           </div>

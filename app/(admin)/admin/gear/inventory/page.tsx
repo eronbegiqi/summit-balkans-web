@@ -67,7 +67,7 @@ export default async function GearInventoryPage({ searchParams }: Props) {
             key={key}
             href={`/admin/gear/inventory?view=${key}`}
             className={`rounded-lg px-4 py-1.5 text-sm font-medium transition-colors ${
-              view === key ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-500 hover:text-gray-700'
+              view === key ? 'bg-white text-gray-900 shadow-xs' : 'text-gray-500 hover:text-gray-700'
             }`}
           >
             {label}

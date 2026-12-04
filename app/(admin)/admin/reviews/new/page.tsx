@@ -9,7 +9,7 @@ export const revalidate = 0;
 
 export default async function NewReviewPage() {
   const tours = await getTours();
-  const inputCls = 'w-full rounded-lg border border-gray-200 px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-emerald-500';
+  const inputCls = 'w-full rounded-lg border border-gray-200 px-3.5 py-2.5 text-sm outline-hidden focus:ring-2 focus:ring-emerald-500';
   const labelCls = 'mb-1.5 block text-sm font-medium text-gray-700';
 
   return (
@@ -48,7 +48,7 @@ export default async function NewReviewPage() {
           <div><label className={labelCls}>Tour</label><select name="tourId" className={inputCls}><option value="">None</option>{tours.map((t) => <option key={t.id} value={t.id}>{t.title}</option>)}</select></div>
           <div><label className={labelCls}>Short quote *</label><textarea name="quote" rows={2} required className={`${inputCls} resize-none`} /></div>
           <div><label className={labelCls}>Full review</label><textarea name="fullReview" rows={4} className={`${inputCls} resize-none`} /></div>
-          <label className="flex items-center gap-3"><input type="checkbox" name="verified" className="rounded" /><span className="text-sm text-gray-700">Verified booking</span></label>
+          <label className="flex items-center gap-3"><input type="checkbox" name="verified" className="rounded-sm" /><span className="text-sm text-gray-700">Verified booking</span></label>
         </div>
         <div><button type="submit" className="w-full rounded-lg py-3 text-sm font-semibold text-white" style={{ backgroundColor: '#2e8a57' }}>Add review</button></div>
       </form>

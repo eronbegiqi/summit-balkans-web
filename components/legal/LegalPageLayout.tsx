@@ -21,7 +21,7 @@ export function LegalPageLayout({ title, lastUpdated, headings, children }: Prop
             Legal
           </div>
           <div className="flex items-start justify-between gap-4 flex-wrap">
-            <h1 className="font-fraunces text-4xl md:text-5xl font-bold tracking-tight leading-[1.05]">
+            <h1 className="font-fraunces text-4xl md:text-5xl font-bold tracking-tight leading-[1.05] md:leading-none">
               {title}
             </h1>
             <PrintButton />

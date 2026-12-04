@@ -21,7 +21,7 @@ export default async function GearItemEditPage({ params }: Props) {
   const [unitCountRow] = await db.select({ count: sql<number>`count(*)` }).from(gearUnits).where(eq(gearUnits.gearItemId, item.id));
   const currentUnitCount = Number(unitCountRow?.count ?? 0);
 
-  const inputCls = 'w-full rounded-lg border border-gray-200 px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-emerald-500';
+  const inputCls = 'w-full rounded-lg border border-gray-200 px-3.5 py-2.5 text-sm outline-hidden focus:ring-2 focus:ring-emerald-500';
   const labelCls = 'mb-1.5 block text-sm font-medium text-gray-700';
 
   return (
@@ -102,7 +102,7 @@ export default async function GearItemEditPage({ params }: Props) {
           <div className="rounded-xl border border-gray-200 bg-white p-5">
             <h3 className="mb-3 text-sm font-semibold text-gray-900">Visibility</h3>
             <label className="flex items-center gap-3 cursor-pointer">
-              <input type="checkbox" name="published" defaultChecked={item.published ?? false} className="rounded" />
+              <input type="checkbox" name="published" defaultChecked={item.published ?? false} className="rounded-sm" />
               <span className="text-sm text-gray-700">{item.published ? 'Published (live)' : 'Draft (hidden)'}</span>
             </label>
           </div>

@@ -40,7 +40,7 @@ const eras = [
 
 function EraCard({ era, index }: { era: typeof eras[0]; index: number }) {
   return (
-    <div className="flex-shrink-0 w-[min(calc(100vw-40px),340px)] md:w-[520px] bg-white/[0.05] border border-white/10 rounded-card-hero overflow-hidden">
+    <div className="shrink-0 w-[min(calc(100vw-40px),340px)] md:w-[520px] bg-white/5 border border-white/10 rounded-card-hero overflow-hidden">
       <div className="relative h-52 overflow-hidden">
         <Image
           src={era.image}
@@ -49,7 +49,7 @@ function EraCard({ era, index }: { era: typeof eras[0]; index: number }) {
           sizes="(min-width: 768px) 520px, 100vw"
           className="object-cover opacity-60"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink/80 to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-t from-ink/80 to-transparent" />
         <div className="absolute bottom-4 left-6">
           <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/50">
             {String(index + 1).padStart(2, "0")} / {String(eras.length).padStart(2, "0")}
@@ -67,7 +67,7 @@ function EraCard({ era, index }: { era: typeof eras[0]; index: number }) {
         <ul className="space-y-2">
           {era.details.map((d) => (
             <li key={d} className="flex items-start gap-2.5 text-[13px] text-white/45">
-              <span className="text-terra mt-0.5 flex-shrink-0">—</span>
+              <span className="text-terra mt-0.5 shrink-0">—</span>
               {d}
             </li>
           ))}
@@ -141,7 +141,7 @@ export function HistoricalTimeline() {
           {eras.map((era, i) => (
             <EraCard key={era.period} era={era} index={i} />
           ))}
-          <div className="flex-shrink-0 w-20" />
+          <div className="shrink-0 w-20" />
         </div>
 
         <div className="flex items-center gap-2 px-10 mt-2">

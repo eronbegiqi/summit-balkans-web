@@ -106,7 +106,7 @@ export default function BeforeYouVisitPage() {
             </div>
             {/* Jump links */}
             <nav className="border-2 border-divider rounded-card bg-white p-6 self-start">
-              <div className="text-[11px] text-ink/40 tracking-[0.1em] uppercase mb-4">On this page</div>
+              <div className="text-[11px] text-ink/40 tracking-widest uppercase mb-4">On this page</div>
               {[
                 ["#difficulty", "01 Fitness & Difficulty"],
                 ["#pack", "02 What to Pack"],
@@ -134,11 +134,11 @@ export default function BeforeYouVisitPage() {
             {difficultyLevels.map((d) => (
               <div key={d.level} className="border-2 border-divider rounded-card bg-white p-6 flex items-start gap-8">
                 <div
-                  className="w-1.5 self-stretch rounded-full flex-shrink-0"
+                  className="w-1.5 self-stretch rounded-full shrink-0"
                   style={{ background: `hsl(${100 - d.level * 18}, 55%, ${50 - d.level * 3}%)` }}
                 />
                 <div className="flex min-w-0 flex-1 flex-col gap-4 md:flex-row md:items-start">
-                  <div className="flex gap-1 flex-shrink-0 mt-1 md:mt-0">
+                  <div className="flex gap-1 shrink-0 mt-1 md:mt-0">
                     {Array.from({ length: 5 }).map((_, i) => (
                       <span key={i} className={`w-2.5 h-2.5 rounded-full ${i < d.level ? "bg-forest" : "bg-divider"}`} />
                     ))}
@@ -173,7 +173,7 @@ export default function BeforeYouVisitPage() {
                 <ul className="list-none flex flex-col gap-2">
                   {cat.items.map((item) => (
                     <li key={item} className="flex items-start gap-2 text-sm text-ink/70">
-                      <span className="w-1.5 h-1.5 rounded-full bg-forest flex-shrink-0 mt-1.5" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-forest shrink-0 mt-1.5" />
                       {item}
                     </li>
                   ))}
@@ -229,7 +229,7 @@ export default function BeforeYouVisitPage() {
           <div className="flex gap-6 mt-4">
             {Object.entries(seasonLabels).map(([key, label]) => (
               <div key={key} className="flex items-center gap-2 text-xs">
-                <span className={`w-3 h-3 rounded ${seasonColors[key]}`} />
+                <span className={`w-3 h-3 rounded-sm ${seasonColors[key]}`} />
                 {label}
               </div>
             ))}

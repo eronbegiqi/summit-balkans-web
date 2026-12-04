@@ -70,14 +70,14 @@ export function RepeaterField<T extends Record<string, string>>({
                         onChange={(e) => update(index, key, e.target.value)}
                         placeholder={placeholder}
                         rows={3}
-                        className="w-full resize-none rounded-lg border border-gray-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-emerald-500"
+                        className="w-full resize-none rounded-lg border border-gray-200 px-3 py-2 text-sm outline-hidden focus:ring-2 focus:ring-emerald-500"
                       />
                     ) : (
                       <input
                         value={item[key] ?? ''}
                         onChange={(e) => update(index, key, e.target.value)}
                         placeholder={placeholder}
-                        className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-emerald-500"
+                        className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm outline-hidden focus:ring-2 focus:ring-emerald-500"
                       />
                     )}
                   </div>
@@ -125,7 +125,7 @@ export function StringListField({
                 value={item}
                 onChange={(e) => onChange(value.map((v, j) => (j === i ? e.target.value : v)))}
                 placeholder={placeholder}
-                className="flex-1 rounded-lg border border-gray-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-emerald-500"
+                className="flex-1 rounded-lg border border-gray-200 px-3 py-2 text-sm outline-hidden focus:ring-2 focus:ring-emerald-500"
               />
               <button
                 type="button"

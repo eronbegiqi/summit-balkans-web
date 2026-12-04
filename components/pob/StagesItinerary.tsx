@@ -23,7 +23,7 @@ export function StagesItinerary({ days, heading }: { days: PoBStage[]; heading: 
           </div>
           <button
             onClick={() => setAllOpen((v) => !v)}
-            className="text-[12px] uppercase tracking-[0.1em] text-ink/50 hover:text-ink border-2 border-divider hover:border-ink/40 px-4 py-2 rounded-lg transition-all bg-transparent cursor-pointer whitespace-nowrap"
+            className="text-[12px] uppercase tracking-widest text-ink/50 hover:text-ink border-2 border-divider hover:border-ink/40 px-4 py-2 rounded-lg transition-all bg-transparent cursor-pointer whitespace-nowrap"
           >
             {allOpen ? "Close All" : "Open All"}
           </button>
@@ -65,13 +65,13 @@ function PoBItineraryAccordion({ forceOpen, itinerary }: { forceOpen: boolean; i
             className="border-2 border-divider rounded-card overflow-hidden mb-2.5 bg-white"
           >
             <div className="w-full flex items-center gap-5 px-6 py-5">
-              <span className="font-mono text-xs font-medium bg-ink text-white px-2.5 py-1 rounded-md flex-shrink-0">
+              <span className="font-mono text-xs font-medium bg-ink text-white px-2.5 py-1 rounded-md shrink-0">
                 Day {day.day}
               </span>
               <span className="font-fraunces text-lg font-semibold flex-1 tracking-tight">
                 {day.title}
               </span>
-              <div className="flex gap-4 flex-shrink-0">
+              <div className="flex gap-4 shrink-0">
                 {day.distance > 0 && (
                   <span className="font-mono text-[11px] text-ink/40">{day.distance} km</span>
                 )}

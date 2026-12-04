@@ -101,7 +101,7 @@ export function MegaMenuPanel({ data, visible }: MegaMenuPanelProps) {
                   />
                 </div>
                 <div className="p-3 bg-white">
-                  <div className="text-[10px] uppercase tracking-[0.1em] text-terra mb-1">
+                  <div className="text-[10px] uppercase tracking-widest text-terra mb-1">
                     Featured
                   </div>
                   <div className="font-fraunces text-base font-bold text-ink group-hover:text-brand transition-colors leading-tight">

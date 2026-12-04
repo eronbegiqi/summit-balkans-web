@@ -30,7 +30,7 @@ export function Footer() {
         {/* <img
           src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=70"
           alt=""
-          className="w-full h-[300px] object-cover block -mt-[50px] brightness-50"
+          className="w-full h-[300px] object-cover block mt-[-50px] brightness-50"
           loading="lazy"
           aria-hidden="true"
         /> */}
@@ -84,7 +84,7 @@ export function Footer() {
                       target="_blank"
                       rel="noopener noreferrer"
                       href="https://www.tripadvisor.com/Attraction_Review-g774868-d34446142-Reviews-Summit_Balkans-Mitrovica.html"
-                      className="inline-flex items-center rounded-xl bg-white px-4 py-2.5 shadow-sm transition-opacity hover:opacity-90"
+                      className="inline-flex items-center rounded-xl bg-white px-4 py-2.5 shadow-xs transition-opacity hover:opacity-90"
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
@@ -135,15 +135,15 @@ export function Footer() {
               <div className="text-[11px] tracking-[0.12em] uppercase text-white/30 mb-5">Get in Touch</div>
               <div className="flex flex-col gap-3.5 mb-5">
                 <div className="flex items-start gap-2.5">
-                  <MapPin className="w-4 h-4 text-white/30 mt-0.5 flex-shrink-0" strokeWidth={1.5} />
+                  <MapPin className="w-4 h-4 text-white/30 mt-0.5 shrink-0" strokeWidth={1.5} />
                   <span className="text-sm text-white/55 leading-relaxed">{CONTACT.address}</span>
                 </div>
                 <a href={CONTACT.phoneLink} className="flex items-center gap-2.5 text-sm text-white/55 no-underline hover:text-white transition-colors">
-                  <Phone className="w-4 h-4 text-white/30 flex-shrink-0" strokeWidth={1.5} />
+                  <Phone className="w-4 h-4 text-white/30 shrink-0" strokeWidth={1.5} />
                   {CONTACT.phone}
                 </a>
                 <a href={CONTACT.emailLink} className="flex items-center gap-2.5 text-sm text-white/55 no-underline hover:text-white transition-colors">
-                  <Mail className="w-4 h-4 text-white/30 flex-shrink-0" strokeWidth={1.5} />
+                  <Mail className="w-4 h-4 text-white/30 shrink-0" strokeWidth={1.5} />
                   {CONTACT.email}
                 </a>
               </div>

@@ -46,7 +46,7 @@ export function GalleryTile({ image, index, onOpen, className }: Props) {
         className="object-cover transition-transform duration-500 group-hover:scale-[1.05]"
         loading="lazy"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-ink/50 via-transparent to-transparent opacity-0 transition-opacity duration-200 group-hover:opacity-100" />
+      <div className="absolute inset-0 bg-linear-to-t from-ink/50 via-transparent to-transparent opacity-0 transition-opacity duration-200 group-hover:opacity-100" />
       {image.title && (
         <span className="absolute bottom-3 left-3 right-3 text-sm font-medium text-white opacity-0 translate-y-1 transition-[opacity,transform] duration-200 group-hover:opacity-100 group-hover:translate-y-0">
           {image.title}

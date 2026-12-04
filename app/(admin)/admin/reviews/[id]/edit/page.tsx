@@ -15,7 +15,7 @@ export default async function ReviewEditPage({ params }: Props) {
   const [review, tours] = await Promise.all([getReviewById(parseInt(id)), getTours()]);
   if (!review) notFound();
 
-  const inputCls = 'w-full rounded-lg border border-gray-200 px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-emerald-500';
+  const inputCls = 'w-full rounded-lg border border-gray-200 px-3.5 py-2.5 text-sm outline-hidden focus:ring-2 focus:ring-emerald-500';
   const labelCls = 'mb-1.5 block text-sm font-medium text-gray-700';
 
   return (
@@ -76,7 +76,7 @@ export default async function ReviewEditPage({ params }: Props) {
           <div><label className={labelCls}>Short quote (shown publicly)</label><textarea name="quote" defaultValue={review.quote} rows={2} required className={`${inputCls} resize-none`} /></div>
           <div><label className={labelCls}>Full review (optional)</label><textarea name="fullReview" defaultValue={review.fullReview ?? ''} rows={4} className={`${inputCls} resize-none`} /></div>
           <label className="flex items-center gap-3 cursor-pointer">
-            <input type="checkbox" name="verified" defaultChecked={review.verified ?? false} className="rounded" />
+            <input type="checkbox" name="verified" defaultChecked={review.verified ?? false} className="rounded-sm" />
             <span className="text-sm text-gray-700">Verified booking</span>
           </label>
         </div>

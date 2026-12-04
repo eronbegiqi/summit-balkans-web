@@ -136,10 +136,10 @@ export function StagesAccordion({ stages }: { stages: Stage[] }) {
                         </span>
                       )}
                       {stage.terrain && (
-                        <span className="text-xs bg-ink/5 px-2 py-1 rounded">{stage.terrain}</span>
+                        <span className="text-xs bg-ink/5 px-2 py-1 rounded-sm">{stage.terrain}</span>
                       )}
                       {stage.difficulty && (
-                        <span className="text-xs bg-brand/10 text-brand px-2 py-1 rounded">{stage.difficulty}</span>
+                        <span className="text-xs bg-brand/10 text-brand px-2 py-1 rounded-sm">{stage.difficulty}</span>
                       )}
                     </div>
                   )}

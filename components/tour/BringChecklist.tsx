@@ -133,7 +133,7 @@ export function BringChecklist() {
                     key={item}
                     className="flex items-center gap-2.5 py-2 border-b border-divider last:border-0 text-sm text-ink/70"
                   >
-                    <span className="w-4 h-4 flex-shrink-0 rounded bg-forest/15 flex items-center justify-center">
+                    <span className="w-4 h-4 shrink-0 rounded-sm bg-forest/15 flex items-center justify-center">
                       <Check className="w-2.5 h-2.5 text-forest" strokeWidth={2.5} />
                     </span>
                     {item}
@@ -151,7 +151,7 @@ export function BringChecklist() {
                     type="checkbox"
                     checked={!!checked[item]}
                     onChange={() => toggle(item)}
-                    className="w-4 h-4 flex-shrink-0 accent-forest cursor-pointer"
+                    className="w-4 h-4 shrink-0 accent-forest cursor-pointer"
                   />
                   {item}
                 </label>

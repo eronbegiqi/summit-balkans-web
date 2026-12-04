@@ -54,7 +54,7 @@ export function DataTable<T>({
           placeholder={searchPlaceholder}
           value={(table.getColumn(searchColumn)?.getFilterValue() as string) ?? ''}
           onChange={(e) => table.getColumn(searchColumn)?.setFilterValue(e.target.value)}
-          className="w-full max-w-xs rounded-lg border border-gray-200 px-3.5 py-2 text-sm outline-none focus:ring-2 focus:ring-emerald-500"
+          className="w-full max-w-xs rounded-lg border border-gray-200 px-3.5 py-2 text-sm outline-hidden focus:ring-2 focus:ring-emerald-500"
         />
       )}
 

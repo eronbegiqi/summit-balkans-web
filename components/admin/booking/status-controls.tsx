@@ -192,7 +192,7 @@ export function BookingStatusControls({
 
       {/* Manual payment modal */}
       {paymentOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs">
           <div className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-xl">
             <h3 className="mb-4 text-base font-semibold text-gray-900">Record Manual Payment</h3>
             <div className="space-y-3">
@@ -203,7 +203,7 @@ export function BookingStatusControls({
                   value={payAmount}
                   onChange={(e) => setPayAmount(e.target.value)}
                   placeholder={String(remainingEur)}
-                  className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-emerald-500"
+                  className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm outline-hidden focus:ring-2 focus:ring-emerald-500"
                 />
               </div>
               <div>
@@ -211,7 +211,7 @@ export function BookingStatusControls({
                 <select
                   value={payMethod}
                   onChange={(e) => setPayMethod(e.target.value as typeof payMethod)}
-                  className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-emerald-500"
+                  className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm outline-hidden focus:ring-2 focus:ring-emerald-500"
                 >
                   <option value="BANK_TRANSFER">Bank Transfer</option>
                   <option value="CASH">Cash</option>
@@ -223,7 +223,7 @@ export function BookingStatusControls({
                 <input
                   value={payRef}
                   onChange={(e) => setPayRef(e.target.value)}
-                  className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-emerald-500"
+                  className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm outline-hidden focus:ring-2 focus:ring-emerald-500"
                   placeholder="Transaction ID, bank ref…"
                 />
               </div>

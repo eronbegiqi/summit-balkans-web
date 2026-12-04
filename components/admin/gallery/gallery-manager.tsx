@@ -119,13 +119,13 @@ export function GalleryManager({ images: initialImages }: Props) {
                       defaultValue={img.title ?? ''}
                       placeholder="Title (optional)"
                       onBlur={(e) => handleFieldBlur(img.id, 'title', e.target.value)}
-                      className="w-full rounded-lg border border-gray-200 px-2.5 py-1.5 text-sm text-gray-900 focus:border-emerald-400 focus:outline-none"
+                      className="w-full rounded-lg border border-gray-200 px-2.5 py-1.5 text-sm text-gray-900 focus:border-emerald-400 focus:outline-hidden"
                     />
                     <input
                       defaultValue={img.altText ?? ''}
                       placeholder="Alt text (for accessibility & SEO)"
                       onBlur={(e) => handleFieldBlur(img.id, 'altText', e.target.value)}
-                      className="w-full rounded-lg border border-gray-200 px-2.5 py-1.5 text-xs text-gray-500 focus:border-emerald-400 focus:outline-none"
+                      className="w-full rounded-lg border border-gray-200 px-2.5 py-1.5 text-xs text-gray-500 focus:border-emerald-400 focus:outline-hidden"
                     />
 
                     <PublishToggle
@@ -180,13 +180,13 @@ export function GalleryManager({ images: initialImages }: Props) {
                       defaultValue={img.title ?? ''}
                       placeholder="Title (optional)"
                       onBlur={(e) => handleFieldBlur(img.id, 'title', e.target.value)}
-                      className="w-full rounded-lg border border-gray-200 px-2.5 py-1.5 text-sm text-gray-900 focus:border-emerald-400 focus:outline-none"
+                      className="w-full rounded-lg border border-gray-200 px-2.5 py-1.5 text-sm text-gray-900 focus:border-emerald-400 focus:outline-hidden"
                     />
                     <input
                       defaultValue={img.altText ?? ''}
                       placeholder="Alt text (for accessibility & SEO)"
                       onBlur={(e) => handleFieldBlur(img.id, 'altText', e.target.value)}
-                      className="w-full rounded-lg border border-gray-200 px-2.5 py-1.5 text-xs text-gray-500 focus:border-emerald-400 focus:outline-none"
+                      className="w-full rounded-lg border border-gray-200 px-2.5 py-1.5 text-xs text-gray-500 focus:border-emerald-400 focus:outline-hidden"
                     />
                   </div>
 

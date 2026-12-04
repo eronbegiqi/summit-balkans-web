@@ -46,7 +46,7 @@ export function DeleteBlogPostButton({ postId, title, redirectTo }: Props) {
 
       {open && (
         <div
-          className="fixed inset-0 z-[300] flex items-center justify-center bg-gray-950/45 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-300 flex items-center justify-center bg-gray-950/45 p-4 backdrop-blur-xs"
           onClick={(event) => {
             if (event.target === event.currentTarget && !pending) setOpen(false);
           }}
