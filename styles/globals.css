@@ -47,6 +47,17 @@
     --text-color-kumo-brand: #2e8a57;
     --color-kumo-focus: #2e8a57;
     --text-color-kumo-link: #1f6741;
+    /* Page canvas: a soft green-grey so white cards stand out */
+    --color-kumo-recessed: #e3e8e4;
+  }
+
+  /* Deep forest-green sidebar (dark mode is set on the element itself) */
+  .admin-sidebar {
+    --sidebar-bg: #12301f;
+    --sidebar-active-bg: rgb(46 138 87 / 0.45);
+    --color-kumo-tint: rgb(255 255 255 / 0.07);
+    --color-kumo-line: rgb(255 255 255 / 0.08);
+    --color-kumo-hairline: rgb(255 255 255 / 0.08);
   }
 }
 

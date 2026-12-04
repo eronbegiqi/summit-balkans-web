@@ -79,7 +79,7 @@ export default async function DashboardPage() {
       </div>
 
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
-        <LayerCard className="xl:col-span-2">
+        <LayerCard className="self-start xl:col-span-2">
           <CardHeader title="Recent bookings" href="/admin/bookings" />
           <LayerCardPrimary className="overflow-x-auto p-0">
             {recentBookings.length === 0 ? (

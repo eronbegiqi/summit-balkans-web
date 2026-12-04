@@ -82,10 +82,11 @@ export function AdminSidebar({ newBookingsCount, newInquiriesCount }: Props) {
     pathname === href || (href !== '/admin/dashboard' && pathname.startsWith(`${href}/`));
 
   return (
-    <Sidebar>
+    // Dark mode is scoped to the sidebar only: Kumo tokens flip under data-mode="dark".
+    <Sidebar data-mode="dark" className="admin-sidebar lg:sticky lg:top-0 lg:h-svh lg:self-start">
       <Sidebar.Header>
         <a href="/admin/dashboard" className="flex h-10 items-center px-2" aria-label="Summit Balkans admin home">
-          <img src="/logo.svg" alt="Summit Balkans" className="h-7 w-auto group-data-[state=collapsed]/sidebar-wrapper:hidden" />
+          <img src="/logo-white.svg" alt="Summit Balkans" className="h-7 w-auto group-data-[state=collapsed]/sidebar-wrapper:hidden" />
         </a>
       </Sidebar.Header>
       <Sidebar.Content>

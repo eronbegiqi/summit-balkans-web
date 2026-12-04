@@ -16,7 +16,7 @@ export async function AdminTopbar() {
     .slice(0, 2);
 
   return (
-    <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-kumo-line bg-kumo-base/90 px-4 backdrop-blur lg:px-6">
+    <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-black/5 bg-kumo-recessed/85 px-4 backdrop-blur lg:px-6">
       <SidebarTrigger />
       <AdminBreadcrumbs />
 
