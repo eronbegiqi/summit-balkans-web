@@ -133,7 +133,7 @@ export function BookingStatusControls({
               key={s}
               className="flex-1 h-1.5 rounded-full"
               style={{
-                backgroundColor: i <= currentIndex ? '#2e8a57' : '#e5e7eb',
+                backgroundColor: i <= currentIndex ? 'var(--color-kumo-brand)' : '#e5e7eb',
               }}
             />
           ))}
@@ -146,7 +146,7 @@ export function BookingStatusControls({
             onClick={advance}
             disabled={pending}
             className="w-full rounded-lg py-2.5 text-sm font-semibold text-white disabled:opacity-60"
-            style={{ backgroundColor: '#2e8a57' }}
+            style={{ backgroundColor: 'var(--color-kumo-brand)' }}
           >
             {pending ? 'Updating…' : `Mark as ${nextStatus.replace('_', ' ')}`}
           </button>
@@ -239,7 +239,7 @@ export function BookingStatusControls({
                 onClick={handleManualPayment}
                 disabled={pending}
                 className="flex-1 rounded-lg py-2 text-sm font-semibold text-white disabled:opacity-60"
-                style={{ backgroundColor: '#2e8a57' }}
+                style={{ backgroundColor: 'var(--color-kumo-brand)' }}
               >
                 {pending ? 'Saving…' : 'Record'}
               </button>

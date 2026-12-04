@@ -14,7 +14,7 @@ export default async function DestinationsPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-bold tracking-tight text-gray-900">Destinations</h1>
-        <Link href="/admin/destinations/new" className="flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold text-white" style={{ backgroundColor: '#2e8a57' }}>
+        <Link href="/admin/destinations/new" className="flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold text-white" style={{ backgroundColor: 'var(--color-kumo-brand)' }}>
           <PlusIcon className="h-4 w-4" /> New destination
         </Link>
       </div>

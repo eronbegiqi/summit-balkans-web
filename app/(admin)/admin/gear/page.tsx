@@ -20,7 +20,7 @@ export default async function GearCatalogPage() {
           <Link href="/admin/gear/inventory" className="rounded-lg border border-gray-200 px-4 py-2 text-sm font-medium text-gray-600 hover:bg-gray-50">
             Inventory view
           </Link>
-          <Link href="/admin/gear/new" className="flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold text-white" style={{ backgroundColor: '#2e8a57' }}>
+          <Link href="/admin/gear/new" className="flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold text-white" style={{ backgroundColor: 'var(--color-kumo-brand)' }}>
             <PlusIcon className="h-4 w-4" /> New item
           </Link>
         </div>

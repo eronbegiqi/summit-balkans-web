@@ -95,7 +95,7 @@ export default async function GearItemNewPage() {
               <span className="text-sm text-gray-700">Publish immediately</span>
             </label>
           </div>
-          <button type="submit" className="w-full rounded-lg py-3 text-sm font-semibold text-white" style={{ backgroundColor: '#2e8a57' }}>Create item</button>
+          <button type="submit" className="w-full rounded-lg py-3 text-sm font-semibold text-white" style={{ backgroundColor: 'var(--color-kumo-brand)' }}>Create item</button>
         </div>
       </form>
     </div>

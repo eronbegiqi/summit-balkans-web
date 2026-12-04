@@ -73,7 +73,7 @@ export function BlogForm({ post }: Props) {
           )}
           <h1 className="text-2xl font-bold tracking-tight text-gray-900">{post ? `Edit: ${post.title}` : 'New Post'}</h1>
         </div>
-        <button onClick={save} disabled={pending} className="rounded-lg px-5 py-2 text-sm font-semibold text-white disabled:opacity-60" style={{ backgroundColor: '#2e8a57' }}>
+        <button onClick={save} disabled={pending} className="rounded-lg px-5 py-2 text-sm font-semibold text-white disabled:opacity-60" style={{ backgroundColor: 'var(--color-kumo-brand)' }}>
           {pending ? 'Saving…' : 'Save post'}
         </button>
       </div>
@@ -171,7 +171,7 @@ export function BlogForm({ post }: Props) {
               folder="blog"
             />
           </div>
-          <button onClick={save} disabled={pending} className="w-full rounded-lg py-3 text-sm font-semibold text-white disabled:opacity-60" style={{ backgroundColor: '#2e8a57' }}>
+          <button onClick={save} disabled={pending} className="w-full rounded-lg py-3 text-sm font-semibold text-white disabled:opacity-60" style={{ backgroundColor: 'var(--color-kumo-brand)' }}>
             {pending ? 'Saving…' : 'Save post'}
           </button>
           {post && (

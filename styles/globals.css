@@ -41,14 +41,41 @@
     --text-lg: 16px;
     --text-lg--line-height: 24px;
     --default-transition-duration: 100ms;
-    /* Summit Balkans green as Kumo's brand colour */
-    --color-kumo-brand: #2e8a57;
+    /* Summit Balkans green as Kumo's brand colour, one step darker than the
+       public site's #2e8a57 so white text on it passes WCAG AA (5.3:1). */
+    --color-kumo-brand: #267a4c;
     --color-kumo-brand-hover: #1f6741;
-    --text-color-kumo-brand: #2e8a57;
+    --text-color-kumo-brand: #1f6741;
     --color-kumo-focus: #2e8a57;
     --text-color-kumo-link: #1f6741;
     /* Page canvas: a soft green-grey so white cards stand out */
     --color-kumo-recessed: #e3e8e4;
+
+    /* Contrast (WCAG AA, 4.5:1 for body text) on white, striped rows and the canvas.
+       Kumo's defaults for these sit at 2.6–4.5:1. Dark values are Kumo's, for the sidebar. */
+    --text-color-kumo-subtle: light-dark(oklch(47% 0 0), oklch(78% 0 0));
+    --text-color-kumo-placeholder: light-dark(oklch(52% 0 0), oklch(70.8% 0 0));
+    --text-color-kumo-warning: light-dark(oklch(50% 0.14 50), oklch(75% 0.183 55.9));
+    --color-kumo-badge-green: oklch(50.8% 0.118 165.6);
+    --color-kumo-success: light-dark(oklch(50.8% 0.118 165.6), oklch(76.5% 0.177 163.2));
+
+    /* Pages not yet moved to Kumo use Tailwind greys/greens that fail contrast
+       on the tinted canvas; shift each one step darker inside the admin only. */
+    --color-gray-400: oklch(0.5 0.027 264.364);
+    --color-gray-500: oklch(0.446 0.03 256.802);
+    --color-emerald-600: oklch(0.508 0.118 165.612);
+    --color-emerald-700: oklch(0.432 0.095 166.913);
+    --color-yellow-600: oklch(0.554 0.135 66.442);
+    --color-amber-600: oklch(0.555 0.163 48.998);
+    --color-red-600: oklch(0.505 0.213 27.518);
+    --color-orange-600: oklch(0.553 0.195 38.402);
+  }
+
+  /* Tailwind v4 makes form controls transparent; give admin fields a solid
+     surface so they never blend into the canvas. :where() keeps this overridable. */
+  .kumo-admin
+    :where(input:not([type=checkbox], [type=radio], [type=range], [type=color], [type=file]), select, textarea) {
+    background-color: var(--color-kumo-base, #fff);
   }
 
   /* Deep forest-green sidebar (dark mode is set on the element itself) */
@@ -56,8 +83,8 @@
     --sidebar-bg: #12301f;
     --sidebar-active-bg: rgb(46 138 87 / 0.45);
     --color-kumo-tint: rgb(255 255 255 / 0.07);
-    --color-kumo-line: rgb(255 255 255 / 0.08);
-    --color-kumo-hairline: rgb(255 255 255 / 0.08);
+    --color-kumo-line: rgb(255 255 255 / 0.14);
+    --color-kumo-hairline: rgb(255 255 255 / 0.14);
   }
 }
 

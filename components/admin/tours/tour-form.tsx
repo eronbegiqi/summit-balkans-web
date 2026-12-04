@@ -159,7 +159,7 @@ export function TourForm({ tour, guides }: Props) {
             onClick={save}
             disabled={pending}
             className="rounded-lg px-5 py-2 text-sm font-semibold text-white disabled:opacity-60"
-            style={{ backgroundColor: '#2e8a57' }}
+            style={{ backgroundColor: 'var(--color-kumo-brand)' }}
           >
             {pending ? 'Saving…' : 'Save tour'}
           </button>
@@ -406,7 +406,7 @@ export function TourForm({ tour, guides }: Props) {
             onClick={save}
             disabled={pending}
             className="w-full rounded-lg py-3 text-sm font-semibold text-white disabled:opacity-60"
-            style={{ backgroundColor: '#2e8a57' }}
+            style={{ backgroundColor: 'var(--color-kumo-brand)' }}
           >
             {pending ? 'Saving…' : 'Save tour'}
           </button>

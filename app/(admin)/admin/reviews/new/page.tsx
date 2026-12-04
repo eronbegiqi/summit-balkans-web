@@ -50,7 +50,7 @@ export default async function NewReviewPage() {
           <div><label className={labelCls}>Full review</label><textarea name="fullReview" rows={4} className={`${inputCls} resize-none`} /></div>
           <label className="flex items-center gap-3"><input type="checkbox" name="verified" className="rounded-sm" /><span className="text-sm text-gray-700">Verified booking</span></label>
         </div>
-        <div><button type="submit" className="w-full rounded-lg py-3 text-sm font-semibold text-white" style={{ backgroundColor: '#2e8a57' }}>Add review</button></div>
+        <div><button type="submit" className="w-full rounded-lg py-3 text-sm font-semibold text-white" style={{ backgroundColor: 'var(--color-kumo-brand)' }}>Add review</button></div>
       </form>
     </div>
   );

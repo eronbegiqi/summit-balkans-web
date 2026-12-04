@@ -96,7 +96,7 @@ export default async function DestinationEditPage({ params }: Props) {
             published={destination.published ?? false}
             onToggle={async (p) => { 'use server'; await toggleDestinationPublished(destination.id, p); }}
           />
-          <button type="submit" className="w-full rounded-lg py-3 text-sm font-semibold text-white" style={{ backgroundColor: '#2e8a57' }}>
+          <button type="submit" className="w-full rounded-lg py-3 text-sm font-semibold text-white" style={{ backgroundColor: 'var(--color-kumo-brand)' }}>
             Save destination
           </button>
         </div>

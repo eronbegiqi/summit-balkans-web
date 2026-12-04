@@ -81,7 +81,7 @@ export default async function ReviewEditPage({ params }: Props) {
           </label>
         </div>
         <div>
-          <button type="submit" className="w-full rounded-lg py-3 text-sm font-semibold text-white" style={{ backgroundColor: '#2e8a57' }}>Save review</button>
+          <button type="submit" className="w-full rounded-lg py-3 text-sm font-semibold text-white" style={{ backgroundColor: 'var(--color-kumo-brand)' }}>Save review</button>
         </div>
       </form>
     </div>

@@ -29,7 +29,7 @@ export default function AdminError({
       <button
         onClick={reset}
         className="rounded-lg px-4 py-2 text-sm font-medium text-white"
-        style={{ backgroundColor: '#2e8a57' }}
+        style={{ backgroundColor: 'var(--color-kumo-brand)' }}
       >
         Try again
       </button>

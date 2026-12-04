@@ -202,7 +202,7 @@ export function GuideForm({ guide }: Props) {
           onClick={save}
           disabled={pending}
           className="w-full rounded-lg py-3 text-sm font-semibold text-white disabled:opacity-60"
-          style={{ backgroundColor: '#2e8a57' }}
+          style={{ backgroundColor: 'var(--color-kumo-brand)' }}
         >
           {pending ? 'Saving…' : guide ? 'Save guide' : 'Create guide'}
         </button>

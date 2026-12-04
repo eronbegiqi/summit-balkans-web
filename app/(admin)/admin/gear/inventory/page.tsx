@@ -126,7 +126,7 @@ export default async function GearInventoryPage({ searchParams }: Props) {
                           className="h-full rounded-full transition-all"
                           style={{
                             width: `${Math.min(pct, 100)}%`,
-                            backgroundColor: pct >= 90 ? '#ef4444' : pct >= 60 ? '#f59e0b' : '#2e8a57',
+                            backgroundColor: pct >= 90 ? '#ef4444' : pct >= 60 ? '#f59e0b' : 'var(--color-kumo-brand)',
                           }}
                         />
                       </div>

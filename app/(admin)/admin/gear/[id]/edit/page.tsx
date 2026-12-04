@@ -106,7 +106,7 @@ export default async function GearItemEditPage({ params }: Props) {
               <span className="text-sm text-gray-700">{item.published ? 'Published (live)' : 'Draft (hidden)'}</span>
             </label>
           </div>
-          <button type="submit" className="w-full rounded-lg py-3 text-sm font-semibold text-white" style={{ backgroundColor: '#2e8a57' }}>Save item</button>
+          <button type="submit" className="w-full rounded-lg py-3 text-sm font-semibold text-white" style={{ backgroundColor: 'var(--color-kumo-brand)' }}>Save item</button>
           <Link href={`/admin/gear/inventory?view=units&item=${item.id}`} className="block w-full rounded-lg border border-gray-200 py-2.5 text-center text-sm text-gray-600 hover:bg-gray-50">
             Manage {currentUnitCount} units <ArrowRightIcon className="inline h-3 w-3 align-[-1px]" />
           </Link>

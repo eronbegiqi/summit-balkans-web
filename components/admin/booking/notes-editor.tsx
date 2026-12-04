@@ -28,7 +28,7 @@ export function NotesEditor({ bookingId, initialNotes }: { bookingId: number; in
         onClick={save}
         disabled={pending}
         className="mt-2 rounded-lg px-4 py-2 text-sm font-medium text-white disabled:opacity-60"
-        style={{ backgroundColor: '#2e8a57' }}
+        style={{ backgroundColor: 'var(--color-kumo-brand)' }}
       >
         {pending ? 'Saving…' : 'Save notes'}
       </button>
