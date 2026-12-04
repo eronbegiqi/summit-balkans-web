@@ -105,7 +105,7 @@ export function FilterSelect({
       value={known ? value : ''}
       onValueChange={(v) => onChange(String(v ?? ''))}
       items={items}
-      className={cn('min-w-36', className)}
+      className={cn('w-full min-w-0 sm:w-auto sm:min-w-36', className)}
     >
       {items.map((o) => (
         <Select.Option key={o.value || '__all'} value={o.value}>
@@ -128,10 +128,10 @@ export function ListToolbar({
   onClear: () => void;
 }) {
   return (
-    <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
+    <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
       {children}
       {activeFilters > 0 && (
-        <Button variant="ghost" size="sm" icon={<XIcon />} onClick={onClear} className="sm:ml-1">
+        <Button variant="ghost" size="sm" icon={<XIcon />} onClick={onClear} className="col-span-2 justify-self-start sm:ml-1">
           Clear filters ({activeFilters})
         </Button>
       )}
@@ -163,7 +163,7 @@ export function SortableHead({
   return (
     <Table.Head
       aria-sort={active ? (dir === 'asc' ? 'ascending' : 'descending') : 'none'}
-      className={cn(align === 'right' && 'text-right', className)}
+      className={cn('whitespace-nowrap', align === 'right' && 'text-right', className)}
     >
       <button
         type="button"
@@ -242,13 +242,13 @@ export function StatCard({
     neutral: 'bg-kumo-tint text-kumo-subtle',
   } as const;
   return (
-    <div className="flex items-start justify-between gap-3 rounded-xl border border-kumo-line bg-kumo-base p-4">
+    <div className="flex items-start justify-between gap-3 rounded-xl border border-kumo-line bg-kumo-base p-3 sm:p-4">
       <div className="min-w-0">
         <p className="text-sm text-kumo-subtle">{label}</p>
-        <p className="mt-1 text-2xl font-semibold tracking-tight text-kumo-strong tabular-nums">{value}</p>
+        <p className="mt-1 text-xl font-semibold sm:text-2xl tracking-tight text-kumo-strong tabular-nums">{value}</p>
         {hint && <p className="mt-1 truncate text-xs text-kumo-subtle">{hint}</p>}
       </div>
-      <div className={cn('flex h-9 w-9 shrink-0 items-center justify-center rounded-lg [&_svg]:h-5 [&_svg]:w-5', tones[tone])}>
+      <div className={cn('hidden h-9 w-9 shrink-0 sm:flex items-center justify-center rounded-lg [&_svg]:h-5 [&_svg]:w-5', tones[tone])}>
         {icon}
       </div>
     </div>

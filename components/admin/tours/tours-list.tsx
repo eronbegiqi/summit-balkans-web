@@ -1,9 +1,10 @@
 'use client';
 
+import NextLink from 'next/link';
 import { useCallback, useMemo, useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
-import { Badge, Button, DropdownMenu, Empty, LayerCard, Link, Switch, Table, Tooltip, cn } from '@cloudflare/kumo';
+import { Badge, Button, DropdownMenu, Empty, LayerCard, Switch, Table, Tooltip, cn } from '@cloudflare/kumo';
 import {
   ArrowSquareOutIcon,
   CalendarDotsIcon,
@@ -15,7 +16,6 @@ import {
   PencilSimpleIcon,
   StarIcon,
   TrashIcon,
-  NotePencilIcon,
 } from '@phosphor-icons/react';
 import { deleteTour, toggleTourPublished } from '@/lib/actions/tours';
 import { ConfirmDialog } from '@/components/admin/confirm-dialog';
@@ -114,23 +114,27 @@ export function ToursList({ rows: initialRows }: { rows: TourRow[] }) {
     [rows]
   );
 
+  // Unknown values in the URL show as "All" in the dropdowns, so they must not filter either.
+  const difficulty = DIFFICULTY[Number(state.difficulty)] ? state.difficulty : '';
+  const type = state.type in TYPE_LABEL ? state.type : '';
+
   const filtered = useMemo(() => {
     const list = rows.filter((t) => {
       if (state.status === 'live' && !t.published) return false;
       if (state.status === 'draft' && t.published) return false;
       if (state.country && t.country !== state.country) return false;
-      if (state.difficulty && String(t.difficulty) !== state.difficulty) return false;
-      if (state.type && t.tourType !== state.type) return false;
+      if (difficulty && String(t.difficulty) !== difficulty) return false;
+      if (type && t.tourType !== type) return false;
       if (state.flagship === 'yes' && !t.isFlagship) return false;
       return matchesSearch(state.q, t.title, t.slug, t.country, t.guideName);
     });
     return sortRows(list, SORTERS[sortKey], dir);
-  }, [rows, state.status, state.country, state.difficulty, state.type, state.flagship, state.q, sortKey, dir]);
+  }, [rows, state.status, state.country, difficulty, type, state.flagship, state.q, sortKey, dir]);
 
   const page = clampPage(state.page, filtered.length, perPage);
   const pageRows = filtered.slice((page - 1) * perPage, page * perPage);
 
-  const activeFilters = [state.q, state.status, state.country, state.difficulty, state.type, state.flagship].filter(Boolean).length;
+  const activeFilters = [state.q, state.status, state.country, difficulty, type, state.flagship].filter(Boolean).length;
   const clearFilters = useCallback(
     () => setState({ q: '', status: '', country: '', difficulty: '', type: '', flagship: '' }),
     [setState]
@@ -194,7 +198,7 @@ export function ToursList({ rows: initialRows }: { rows: TourRow[] }) {
 
   return (
     <>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
         <StatCard label="Tours" value={stats.total} hint={`${stats.live} live · ${stats.drafts} drafts`} icon={<MountainsIcon />} />
         <StatCard label="Live on the site" value={stats.live} hint="Visible to visitors" icon={<EyeIcon />} tone="info" />
         <StatCard label="Upcoming departures" value={stats.upcoming} hint="Across all tours" icon={<CalendarDotsIcon />} tone="neutral" />
@@ -305,9 +309,9 @@ export function ToursList({ rows: initialRows }: { rows: TourRow[] }) {
                                   <StarIcon weight="fill" className="h-3.5 w-3.5 shrink-0 text-amber-400" aria-label="Flagship" />
                                 </Tooltip>
                               )}
-                              <Link href={`/admin/tours/${t.id}/edit`} variant="plain" className="truncate font-medium text-kumo-strong hover:underline">
+                              <NextLink href={`/admin/tours/${t.id}/edit`} className="truncate font-medium text-kumo-strong hover:underline">
                                 {t.title}
-                              </Link>
+                              </NextLink>
                             </div>
                             <div className="flex items-center gap-1.5 text-xs text-kumo-subtle">
                               <span className="truncate font-mono">/{t.slug}</span>
@@ -323,10 +327,10 @@ export function ToursList({ rows: initialRows }: { rows: TourRow[] }) {
                       </Table.Cell>
                       <Table.Cell className="text-right font-medium tabular-nums text-kumo-strong">{formatEur(t.priceEur)}</Table.Cell>
                       <Table.Cell className="text-right tabular-nums">
-                        <Link href={`/admin/departures?tour=${t.id}`} variant="plain" className={cn('hover:underline', t.published && t.upcomingDepartureCount === 0 && 'text-kumo-warning')}>
+                        <NextLink href={`/admin/departures?tour=${t.id}`} className={cn('hover:underline', t.published && t.upcomingDepartureCount === 0 && 'text-kumo-warning')}>
                           {t.upcomingDepartureCount}
                           <span className="text-kumo-subtle"> / {t.departureCount}</span>
-                        </Link>
+                        </NextLink>
                       </Table.Cell>
                       <Table.Cell>
                         <Switch
@@ -361,13 +365,13 @@ export function ToursList({ rows: initialRows }: { rows: TourRow[] }) {
                                 View on site
                               </DropdownMenu.Item>
                             ) : (
-                              <DropdownMenu.Item icon={NotePencilIcon} disabled>
+                              <DropdownMenu.Item icon={ArrowSquareOutIcon} disabled>
                                 Not on site (draft)
                               </DropdownMenu.Item>
                             )}
                             <DropdownMenu.Separator />
                             <DropdownMenu.Item icon={TrashIcon} variant="danger" disabled={blockDelete} onClick={() => setToDelete(t)}>
-                              {blockDelete ? 'Has departures or bookings' : 'Delete…'}
+                              {blockDelete ? 'Has departures — can’t delete' : 'Delete…'}
                             </DropdownMenu.Item>
                           </DropdownMenu.Content>
                         </DropdownMenu>

@@ -28,7 +28,7 @@ export function ConfirmDialog({
 }: Props) {
   return (
     <Dialog.Root role="alertdialog" open={open} onOpenChange={(next) => !loading && onOpenChange(next)}>
-      <Dialog size="sm" className="p-6">
+      <Dialog size="base" className="p-6">
         <div className="flex items-start gap-4">
           {variant === 'danger' && (
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-kumo-danger-tint">

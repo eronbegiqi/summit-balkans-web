@@ -44,11 +44,22 @@ function formatMonth(month: string) {
   });
 }
 
+/** The query only returns months that had bookings; show all six, with gaps as 0. */
+function lastSixMonths(data: MonthlyPoint[]): MonthlyPoint[] {
+  const byMonth = new Map(data.map((p) => [p.month, p.value]));
+  const now = new Date();
+  return Array.from({ length: 6 }, (_, i) => {
+    const d = new Date(now.getFullYear(), now.getMonth() - 5 + i, 1);
+    const month = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+    return { month, value: byMonth.get(month) ?? 0 };
+  });
+}
+
 export function BookingsBarChart({ data }: { data: MonthlyPoint[] }) {
   return (
     <ChartCard title="Bookings — last 6 months" empty={data.length === 0}>
       <ResponsiveContainer width="100%" height={200}>
-        <BarChart data={data} margin={{ top: 4, right: 4, left: -20, bottom: 0 }}>
+        <BarChart data={lastSixMonths(data)} margin={{ top: 4, right: 4, left: -20, bottom: 0 }}>
           <CartesianGrid strokeDasharray="3 3" stroke={GRID} vertical={false} />
           <XAxis dataKey="month" tickFormatter={formatMonth} tick={TICK} axisLine={false} tickLine={false} />
           <YAxis allowDecimals={false} tick={TICK} axisLine={false} tickLine={false} />
@@ -68,7 +79,7 @@ export function RevenueLineChart({ data }: { data: MonthlyPoint[] }) {
   return (
     <ChartCard title="Revenue (€) — last 6 months" empty={data.length === 0}>
       <ResponsiveContainer width="100%" height={200}>
-        <LineChart data={data} margin={{ top: 4, right: 8, left: -20, bottom: 0 }}>
+        <LineChart data={lastSixMonths(data)} margin={{ top: 4, right: 8, left: -20, bottom: 0 }}>
           <CartesianGrid strokeDasharray="3 3" stroke={GRID} vertical={false} />
           <XAxis dataKey="month" tickFormatter={formatMonth} tick={TICK} axisLine={false} tickLine={false} />
           <YAxis tick={TICK} axisLine={false} tickLine={false} tickFormatter={(v: number) => `€${v >= 1000 ? `${(v / 1000).toFixed(0)}k` : v}`} />

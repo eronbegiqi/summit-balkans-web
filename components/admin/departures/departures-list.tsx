@@ -1,9 +1,10 @@
 'use client';
 
+import NextLink from 'next/link';
 import { useCallback, useMemo, useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
-import { Badge, Button, DropdownMenu, Empty, LayerCard, Link, Meter, Table, Tabs, cn } from '@cloudflare/kumo';
+import { Badge, Button, DropdownMenu, Empty, LayerCard, Meter, Table, Tabs, cn } from '@cloudflare/kumo';
 import {
   ArrowSquareOutIcon,
   CalendarCheckIcon,
@@ -85,6 +86,8 @@ export function DeparturesList({ rows, today }: { rows: DepartureRow[]; today: s
   const dir: SortDir = state.dir === 'desc' ? 'desc' : 'asc';
   const sortKey = SORTERS[state.sort] ? state.sort : 'date';
   const perPage = [10, 25, 50].includes(state.size) ? state.size : 25;
+  // An unknown status in the URL shows as "Any status", so it must not filter either.
+  const status = STATUS_META[state.status] ? state.status : '';
 
   /* ── Filter options come from the data itself ── */
   const options = useMemo(() => {
@@ -121,18 +124,18 @@ export function DeparturesList({ rows, today }: { rows: DepartureRow[]; today: s
       if (view === 'upcoming' && d.expired) return false;
       if (view === 'past' && !d.expired) return false;
       if (state.tour && String(d.tourId) !== state.tour) return false;
-      if (state.status && effectiveStatus(d) !== state.status) return false;
+      if (status && effectiveStatus(d) !== status) return false;
       if (state.guide === 'none' ? d.guideId !== null : state.guide && String(d.guideId) !== state.guide) return false;
       if (state.month && !d.startDate.startsWith(state.month)) return false;
       return matchesSearch(state.q, d.tourTitle, d.guideName, d.language, `#${d.id}`);
     });
     return sortRows(list, SORTERS[sortKey], dir);
-  }, [rows, view, state.tour, state.status, state.guide, state.month, state.q, sortKey, dir]);
+  }, [rows, view, state.tour, status, state.guide, state.month, state.q, sortKey, dir]);
 
   const page = clampPage(state.page, filtered.length, perPage);
   const pageRows = filtered.slice((page - 1) * perPage, page * perPage);
 
-  const activeFilters = [state.q, state.tour, state.status, state.guide, state.month].filter(Boolean).length;
+  const activeFilters = [state.q, state.tour, status, state.guide, state.month].filter(Boolean).length;
   const clearFilters = useCallback(() => setState({ q: '', tour: '', status: '', guide: '', month: '' }), [setState]);
   const onSearch = useCallback((q: string) => setState({ q }), [setState]);
 
@@ -183,7 +186,7 @@ export function DeparturesList({ rows, today }: { rows: DepartureRow[]; today: s
 
   return (
     <>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
         <StatCard label="Upcoming departures" value={stats.count} hint="Not cancelled or completed" icon={<CalendarDotsIcon />} />
         <StatCard
           label="Seats booked"
@@ -273,9 +276,9 @@ export function DeparturesList({ rows, today }: { rows: DepartureRow[]; today: s
                   return (
                     <Table.Row key={d.id} className={cn((d.expired || d.status === 'CANCELLED') && 'text-kumo-subtle')}>
                       <Table.Cell className="max-w-72">
-                        <Link href={`/admin/departures/${d.id}`} variant="plain" className="block truncate font-medium text-kumo-strong hover:underline">
+                        <NextLink href={`/admin/departures/${d.id}`} className="block truncate font-medium text-kumo-strong hover:underline">
                           {d.tourTitle}
-                        </Link>
+                        </NextLink>
                         <span className="text-xs text-kumo-subtle">
                           #{d.id}
                           {d.language && d.language !== 'English' ? ` · ${d.language}` : ''}

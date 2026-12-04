@@ -1,4 +1,5 @@
-import { Banner, Sidebar } from '@cloudflare/kumo';
+import { Banner } from '@cloudflare/kumo';
+import { SidebarProvider } from '@/components/admin/kumo-parts';
 import { WifiSlashIcon } from '@phosphor-icons/react/ssr';
 import { AdminSidebar } from '@/components/admin/sidebar';
 import { AdminTopbar } from '@/components/admin/topbar';
@@ -22,7 +23,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   return (
     <div className="kumo-admin min-h-screen bg-kumo-recessed font-inter text-base text-kumo-default">
       <KumoProvider>
-        <Sidebar.Provider defaultOpen collapsible="icon" mobileBreakpoint={1024}>
+        <SidebarProvider defaultOpen collapsible="icon" mobileBreakpoint={1024}>
           <AdminSidebar newBookingsCount={newBookingsCount} newInquiriesCount={newInquiriesCount} />
           <div className="flex min-w-0 flex-1 flex-col">
             <AdminTopbar />
@@ -39,7 +40,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
               {children}
             </main>
           </div>
-        </Sidebar.Provider>
+        </SidebarProvider>
       </KumoProvider>
     </div>
   );

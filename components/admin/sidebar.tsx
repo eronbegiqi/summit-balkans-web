@@ -1,7 +1,8 @@
 'use client';
 
+import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
-import { Sidebar } from '@cloudflare/kumo';
+import { Sidebar, useSidebar } from '@cloudflare/kumo';
 import {
   BackpackIcon,
   CalendarBlankIcon,
@@ -30,6 +31,15 @@ type Props = {
 
 export function AdminSidebar({ newBookingsCount, newInquiriesCount }: Props) {
   const pathname = usePathname();
+  const { setOpenMobile } = useSidebar();
+
+  // The mobile sheet stays open across client navigations; close it once the new page is showing.
+  const lastPath = useRef(pathname);
+  useEffect(() => {
+    if (lastPath.current === pathname) return;
+    lastPath.current = pathname;
+    setOpenMobile(false);
+  }, [pathname, setOpenMobile]);
 
   const groups: NavGroup[] = [
     { items: [{ label: 'Dashboard', href: '/admin/dashboard', icon: GaugeIcon }] },
@@ -87,10 +97,10 @@ export function AdminSidebar({ newBookingsCount, newInquiriesCount }: Props) {
                 <Sidebar.MenuItem key={href}>
                   <Sidebar.MenuButton href={href} icon={icon} active={isActive(href)} tooltip={label}>
                     {label}
+                    {badge !== undefined && badge > 0 && (
+                      <Sidebar.MenuBadge className="ml-auto">{badge > 99 ? '99+' : badge}</Sidebar.MenuBadge>
+                    )}
                   </Sidebar.MenuButton>
-                  {badge !== undefined && badge > 0 && (
-                    <Sidebar.MenuBadge>{badge > 99 ? '99+' : badge}</Sidebar.MenuBadge>
-                  )}
                 </Sidebar.MenuItem>
               ))}
             </Sidebar.Menu>

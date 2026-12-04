@@ -1,5 +1,6 @@
 import { headers } from 'next/headers';
-import { Button, LinkButton, Sidebar } from '@cloudflare/kumo';
+import { Button, LinkButton } from '@cloudflare/kumo';
+import { SidebarTrigger } from '@/components/admin/kumo-parts';
 import { ArrowSquareOutIcon, SignOutIcon } from '@phosphor-icons/react/ssr';
 import { logout } from '@/lib/auth/actions';
 import { AdminBreadcrumbs } from './breadcrumbs';
@@ -16,7 +17,7 @@ export async function AdminTopbar() {
 
   return (
     <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-kumo-line bg-kumo-base/90 px-4 backdrop-blur lg:px-6">
-      <Sidebar.Trigger />
+      <SidebarTrigger />
       <AdminBreadcrumbs />
 
       <div className="ml-auto flex items-center gap-2">
