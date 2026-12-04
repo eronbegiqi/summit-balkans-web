@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
-import { AlertTriangle } from 'lucide-react';
+import { WarningIcon } from '@phosphor-icons/react';
 
 export default function AdminError({
   error,
@@ -17,7 +17,7 @@ export default function AdminError({
   return (
     <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 text-center">
       <div className="flex h-12 w-12 items-center justify-center rounded-full bg-red-100">
-        <AlertTriangle className="h-6 w-6 text-red-600" />
+        <WarningIcon className="h-6 w-6 text-red-600" />
       </div>
       <div>
         <h2 className="text-lg font-semibold text-gray-900">Something went wrong</h2>

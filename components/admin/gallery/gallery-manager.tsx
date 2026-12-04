@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
-import { ArrowDown, ArrowUp, ImageIcon, LayoutGrid, List, Trash2 } from 'lucide-react';
+import { ArrowDownIcon, ArrowUpIcon, ImageIcon, SquaresFourIcon, ListBulletsIcon, TrashIcon } from '@phosphor-icons/react';
 import { toast } from 'sonner';
 import { GalleryUploader } from '@/components/admin/gallery/gallery-uploader';
 import { ConfirmDialog } from '@/components/admin/confirm-dialog';
@@ -94,7 +94,7 @@ export function GalleryManager({ images: initialImages }: Props) {
               aria-pressed={viewMode === 'grid'}
               className={`flex h-8 w-8 items-center justify-center rounded-md ${viewMode === 'grid' ? 'bg-emerald-50 text-emerald-700' : 'text-gray-400 hover:bg-gray-50'}`}
             >
-              <LayoutGrid className="h-4 w-4" />
+              <SquaresFourIcon className="h-4 w-4" />
             </button>
             <button
               type="button"
@@ -103,7 +103,7 @@ export function GalleryManager({ images: initialImages }: Props) {
               aria-pressed={viewMode === 'list'}
               className={`flex h-8 w-8 items-center justify-center rounded-md ${viewMode === 'list' ? 'bg-emerald-50 text-emerald-700' : 'text-gray-400 hover:bg-gray-50'}`}
             >
-              <List className="h-4 w-4" />
+              <ListBulletsIcon className="h-4 w-4" />
             </button>
           </div>
 
@@ -143,7 +143,7 @@ export function GalleryManager({ images: initialImages }: Props) {
                           aria-label="Move earlier"
                           className="flex h-8 w-8 items-center justify-center rounded-lg border border-gray-200 text-gray-500 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-30"
                         >
-                          <ArrowUp className="h-4 w-4" />
+                          <ArrowUpIcon className="h-4 w-4" />
                         </button>
                         <button
                           type="button"
@@ -152,7 +152,7 @@ export function GalleryManager({ images: initialImages }: Props) {
                           aria-label="Move later"
                           className="flex h-8 w-8 items-center justify-center rounded-lg border border-gray-200 text-gray-500 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-30"
                         >
-                          <ArrowDown className="h-4 w-4" />
+                          <ArrowDownIcon className="h-4 w-4" />
                         </button>
                       </div>
                       <button
@@ -161,7 +161,7 @@ export function GalleryManager({ images: initialImages }: Props) {
                         className="flex h-8 w-8 items-center justify-center rounded-lg border border-red-200 text-red-600 hover:bg-red-50"
                         aria-label="Delete image"
                       >
-                        <Trash2 className="h-4 w-4" />
+                        <TrashIcon className="h-4 w-4" />
                       </button>
                     </div>
                   </div>
@@ -204,7 +204,7 @@ export function GalleryManager({ images: initialImages }: Props) {
                       aria-label="Move earlier"
                       className="flex h-8 w-8 items-center justify-center rounded-lg border border-gray-200 text-gray-500 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-30"
                     >
-                      <ArrowUp className="h-4 w-4" />
+                      <ArrowUpIcon className="h-4 w-4" />
                     </button>
                     <button
                       type="button"
@@ -213,7 +213,7 @@ export function GalleryManager({ images: initialImages }: Props) {
                       aria-label="Move later"
                       className="flex h-8 w-8 items-center justify-center rounded-lg border border-gray-200 text-gray-500 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-30"
                     >
-                      <ArrowDown className="h-4 w-4" />
+                      <ArrowDownIcon className="h-4 w-4" />
                     </button>
                     <button
                       type="button"
@@ -221,7 +221,7 @@ export function GalleryManager({ images: initialImages }: Props) {
                       className="flex h-8 w-8 items-center justify-center rounded-lg border border-red-200 text-red-600 hover:bg-red-50"
                       aria-label="Delete image"
                     >
-                      <Trash2 className="h-4 w-4" />
+                      <TrashIcon className="h-4 w-4" />
                     </button>
                   </div>
                 </div>

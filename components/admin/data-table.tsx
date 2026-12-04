@@ -11,7 +11,7 @@ import {
   getSortedRowModel,
   useReactTable,
 } from '@tanstack/react-table';
-import { ChevronDown, ChevronLeft, ChevronRight, ChevronsUpDown, ChevronUp } from 'lucide-react';
+import { CaretDownIcon, CaretLeftIcon, CaretRightIcon, CaretUpDownIcon, CaretUpIcon } from '@phosphor-icons/react';
 import { useState } from 'react';
 import { EmptyState } from './empty-state';
 
@@ -75,9 +75,9 @@ export function DataTable<T>({
                       <span className="flex items-center gap-1">
                         {flexRender(header.column.columnDef.header, header.getContext())}
                         {canSort && (
-                          sorted === 'asc' ? <ChevronUp className="h-3 w-3" />
-                          : sorted === 'desc' ? <ChevronDown className="h-3 w-3" />
-                          : <ChevronsUpDown className="h-3 w-3 opacity-40" />
+                          sorted === 'asc' ? <CaretUpIcon className="h-3 w-3" />
+                          : sorted === 'desc' ? <CaretDownIcon className="h-3 w-3" />
+                          : <CaretUpDownIcon className="h-3 w-3 opacity-40" />
                         )}
                       </span>
                     </th>
@@ -124,14 +124,14 @@ export function DataTable<T>({
               disabled={!table.getCanPreviousPage()}
               className="rounded-lg border border-gray-200 p-1.5 transition-colors hover:bg-gray-100 disabled:opacity-40"
             >
-              <ChevronLeft className="h-4 w-4" />
+              <CaretLeftIcon className="h-4 w-4" />
             </button>
             <button
               onClick={() => table.nextPage()}
               disabled={!table.getCanNextPage()}
               className="rounded-lg border border-gray-200 p-1.5 transition-colors hover:bg-gray-100 disabled:opacity-40"
             >
-              <ChevronRight className="h-4 w-4" />
+              <CaretRightIcon className="h-4 w-4" />
             </button>
           </div>
         </div>

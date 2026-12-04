@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { getBookings } from '@/lib/db/queries/bookings';
 import { StatusBadge } from '@/components/admin/status-badge';
 import { EmptyState } from '@/components/admin/empty-state';
-import { Calendar } from 'lucide-react';
+import { CalendarBlankIcon, ArrowRightIcon, ArrowLeftIcon } from '@phosphor-icons/react/ssr';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -81,7 +81,7 @@ export default async function BookingsPage({ searchParams }: Props) {
       {/* Table */}
       <div className="overflow-hidden rounded-xl border border-gray-200 bg-white">
         {items.length === 0 ? (
-          <EmptyState icon={Calendar} title="No bookings found" description="Try adjusting your filters." />
+          <EmptyState icon={CalendarBlankIcon} title="No bookings found" description="Try adjusting your filters." />
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
@@ -116,7 +116,7 @@ export default async function BookingsPage({ searchParams }: Props) {
                         href={`/admin/bookings/${b.id}`}
                         className="text-xs font-medium text-emerald-600 hover:underline"
                       >
-                        View →
+                        View <ArrowRightIcon className="inline h-3 w-3 align-[-1px]" />
                       </Link>
                     </td>
                   </tr>
@@ -137,7 +137,7 @@ export default async function BookingsPage({ searchParams }: Props) {
                 href={`?${new URLSearchParams({ ...(status ? { status } : {}), ...(payment ? { payment } : {}), ...(search ? { q: search } : {}), page: String(currentPage - 1) })}`}
                 className="rounded-lg border border-gray-200 px-3 py-1.5 hover:bg-gray-50"
               >
-                ← Prev
+                <ArrowLeftIcon className="inline h-3 w-3 align-[-1px]" /> Prev
               </Link>
             )}
             {currentPage < totalPages && (
@@ -145,7 +145,7 @@ export default async function BookingsPage({ searchParams }: Props) {
                 href={`?${new URLSearchParams({ ...(status ? { status } : {}), ...(payment ? { payment } : {}), ...(search ? { q: search } : {}), page: String(currentPage + 1) })}`}
                 className="rounded-lg border border-gray-200 px-3 py-1.5 hover:bg-gray-50"
               >
-                Next →
+                Next <ArrowRightIcon className="inline h-3 w-3 align-[-1px]" />
               </Link>
             )}
           </div>

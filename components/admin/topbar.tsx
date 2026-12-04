@@ -1,6 +1,6 @@
 import { headers } from 'next/headers';
 import { logout } from '@/lib/auth/actions';
-import { LogOut } from 'lucide-react';
+import { SignOutIcon } from '@phosphor-icons/react/ssr';
 
 type Props = {
   breadcrumbs?: { label: string; href?: string }[];
@@ -49,7 +49,7 @@ export async function AdminTopbar({ breadcrumbs = [] }: Props) {
             type="submit"
             className="flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-800"
           >
-            <LogOut className="h-3.5 w-3.5" />
+            <SignOutIcon className="h-3.5 w-3.5" />
             Sign out
           </button>
         </form>

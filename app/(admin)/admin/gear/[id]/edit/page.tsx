@@ -4,7 +4,7 @@ import { gearItems, gearUnits } from '@/lib/db/schema';
 import { eq, sql } from 'drizzle-orm';
 import { saveGearItem } from '@/lib/actions/content';
 import Link from 'next/link';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeftIcon, ArrowRightIcon } from '@phosphor-icons/react/ssr';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -28,7 +28,7 @@ export default async function GearItemEditPage({ params }: Props) {
     <div className="space-y-6">
       <div>
         <Link href="/admin/gear" className="mb-4 inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-gray-700">
-          <ArrowLeft className="h-3.5 w-3.5" /> Gear Catalog
+          <ArrowLeftIcon className="h-3.5 w-3.5" /> Gear Catalog
         </Link>
         <h1 className="text-2xl font-bold tracking-tight text-gray-900">Edit: {item.name}</h1>
         <p className="text-sm text-gray-500">{currentUnitCount} physical units exist</p>
@@ -108,7 +108,7 @@ export default async function GearItemEditPage({ params }: Props) {
           </div>
           <button type="submit" className="w-full rounded-lg py-3 text-sm font-semibold text-white" style={{ backgroundColor: '#2e8a57' }}>Save item</button>
           <Link href={`/admin/gear/inventory?view=units&item=${item.id}`} className="block w-full rounded-lg border border-gray-200 py-2.5 text-center text-sm text-gray-600 hover:bg-gray-50">
-            Manage {currentUnitCount} units →
+            Manage {currentUnitCount} units <ArrowRightIcon className="inline h-3 w-3 align-[-1px]" />
           </Link>
         </div>
       </form>

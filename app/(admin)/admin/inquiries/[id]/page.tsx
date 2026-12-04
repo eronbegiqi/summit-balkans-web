@@ -4,7 +4,7 @@ import { getInquiryById } from '@/lib/db/queries/inquiries';
 import { StatusBadge } from '@/components/admin/status-badge';
 import { InquiryControls } from '@/components/admin/inquiry/reply-modal';
 import { DeleteInquiryButton } from '@/components/admin/inquiry/delete-inquiry-button';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeftIcon } from '@phosphor-icons/react/ssr';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -58,7 +58,7 @@ export default async function InquiryDetailPage({ params }: Props) {
     <div className="space-y-6">
       <div>
         <Link href="/admin/inquiries" className="mb-4 inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-gray-700">
-          <ArrowLeft className="h-3.5 w-3.5" /> Back to inquiries
+          <ArrowLeftIcon className="h-3.5 w-3.5" /> Back to inquiries
         </Link>
         <div className="flex items-start justify-between gap-4">
           <div>

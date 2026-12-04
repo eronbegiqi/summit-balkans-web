@@ -1,6 +1,6 @@
 'use client';
 
-import { Plus, Trash2, GripVertical } from 'lucide-react';
+import { PlusIcon, TrashIcon, DotsSixVerticalIcon } from '@phosphor-icons/react';
 
 type RepeaterFieldProps<T extends Record<string, string>> = {
   label: string;
@@ -40,7 +40,7 @@ export function RepeaterField<T extends Record<string, string>>({
           onClick={add}
           className="flex items-center gap-1.5 rounded-lg border border-dashed border-gray-300 px-3 py-1.5 text-xs font-medium text-gray-500 transition-colors hover:border-gray-400 hover:text-gray-700"
         >
-          <Plus className="h-3.5 w-3.5" /> {addLabel}
+          <PlusIcon className="h-3.5 w-3.5" /> {addLabel}
         </button>
       </div>
 
@@ -57,7 +57,7 @@ export function RepeaterField<T extends Record<string, string>>({
                 onClick={() => remove(index)}
                 className="absolute right-3 top-3 hidden rounded-lg p-1 text-gray-400 transition-colors hover:bg-red-50 hover:text-red-500 group-hover:flex"
               >
-                <Trash2 className="h-3.5 w-3.5" />
+                <TrashIcon className="h-3.5 w-3.5" />
               </button>
 
               <div className="grid gap-3" style={{ gridTemplateColumns: fields.length > 1 ? '1fr 1fr' : '1fr' }}>
@@ -112,7 +112,7 @@ export function StringListField({
           onClick={() => onChange([...value, ''])}
           className="flex items-center gap-1.5 rounded-lg border border-dashed border-gray-300 px-3 py-1.5 text-xs font-medium text-gray-500 hover:border-gray-400"
         >
-          <Plus className="h-3.5 w-3.5" /> Add
+          <PlusIcon className="h-3.5 w-3.5" /> Add
         </button>
       </div>
       {value.length === 0 ? (
@@ -132,7 +132,7 @@ export function StringListField({
                 onClick={() => onChange(value.filter((_, j) => j !== i))}
                 className="rounded-lg p-2 text-gray-400 hover:bg-red-50 hover:text-red-500"
               >
-                <Trash2 className="h-3.5 w-3.5" />
+                <TrashIcon className="h-3.5 w-3.5" />
               </button>
             </div>
           ))}

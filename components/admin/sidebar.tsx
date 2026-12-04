@@ -3,24 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import {
-  Activity,
-  Backpack,
-  CalendarDays,
-  Calendar,
-  FileText,
-  Globe,
-  Image as ImageIcon,
-  Inbox,
-  LayoutDashboard,
-  Menu,
-  Mountain,
-  Settings,
-  Star,
-  UserCircle,
-  Users,
-  X,
-} from 'lucide-react';
+import { PulseIcon, BackpackIcon, CalendarDotsIcon, CalendarBlankIcon, FileTextIcon, GlobeHemisphereWestIcon, ImageIcon, TrayIcon, GaugeIcon, ListIcon, MountainsIcon, GearSixIcon, StarIcon, UserCircleIcon, UsersIcon, XIcon } from '@phosphor-icons/react';
 import { cn } from '@/lib/utils';
 
 type NavItem = {
@@ -45,38 +28,38 @@ export function AdminSidebar({ newBookingsCount, newInquiriesCount }: Props) {
   useEffect(() => setOpen(false), [pathname]);
 
   const groups: NavGroup[] = [
-    { items: [{ label: 'Dashboard', href: '/admin/dashboard', icon: LayoutDashboard }] },
+    { items: [{ label: 'Dashboard', href: '/admin/dashboard', icon: GaugeIcon }] },
     {
       title: 'Sales',
       items: [
-        { label: 'Bookings', href: '/admin/bookings', icon: Calendar, badge: newBookingsCount },
-        { label: 'Inquiries', href: '/admin/inquiries', icon: Inbox, badge: newInquiriesCount },
-        { label: 'Customers', href: '/admin/customers', icon: UserCircle },
+        { label: 'Bookings', href: '/admin/bookings', icon: CalendarBlankIcon, badge: newBookingsCount },
+        { label: 'Inquiries', href: '/admin/inquiries', icon: TrayIcon, badge: newInquiriesCount },
+        { label: 'Customers', href: '/admin/customers', icon: UserCircleIcon },
       ],
     },
     {
       title: 'Trips',
       items: [
-        { label: 'Tours', href: '/admin/tours', icon: Mountain },
-        { label: 'Departures', href: '/admin/departures', icon: CalendarDays },
-        { label: 'Destinations', href: '/admin/destinations', icon: Globe },
-        { label: 'Guides', href: '/admin/guides', icon: Users },
-        { label: 'Gear & Inventory', href: '/admin/gear', icon: Backpack },
+        { label: 'Tours', href: '/admin/tours', icon: MountainsIcon },
+        { label: 'Departures', href: '/admin/departures', icon: CalendarDotsIcon },
+        { label: 'Destinations', href: '/admin/destinations', icon: GlobeHemisphereWestIcon },
+        { label: 'Guides', href: '/admin/guides', icon: UsersIcon },
+        { label: 'Gear & Inventory', href: '/admin/gear', icon: BackpackIcon },
       ],
     },
     {
       title: 'Website',
       items: [
-        { label: 'Blog', href: '/admin/blog', icon: FileText },
+        { label: 'Blog', href: '/admin/blog', icon: FileTextIcon },
         { label: 'Gallery', href: '/admin/gallery', icon: ImageIcon },
-        { label: 'Reviews', href: '/admin/reviews', icon: Star },
+        { label: 'Reviews', href: '/admin/reviews', icon: StarIcon },
       ],
     },
     {
       title: 'Admin',
       items: [
-        { label: 'Activity Log', href: '/admin/activity', icon: Activity },
-        { label: 'Settings', href: '/admin/settings', icon: Settings },
+        { label: 'Activity Log', href: '/admin/activity', icon: PulseIcon },
+        { label: 'Settings', href: '/admin/settings', icon: GearSixIcon },
       ],
     },
   ];
@@ -90,7 +73,7 @@ export function AdminSidebar({ newBookingsCount, newInquiriesCount }: Props) {
         aria-label="Open menu"
         className="fixed left-3 top-[10px] z-40 flex h-10 w-10 items-center justify-center rounded-lg text-gray-600 hover:bg-gray-100 lg:hidden"
       >
-        <Menu className="h-5 w-5" />
+        <ListIcon className="h-5 w-5" />
       </button>
 
       {/* Mobile backdrop */}
@@ -112,7 +95,7 @@ export function AdminSidebar({ newBookingsCount, newInquiriesCount }: Props) {
             aria-label="Close menu"
             className="rounded-lg p-2 text-white/60 hover:text-white lg:hidden"
           >
-            <X className="h-5 w-5" />
+            <XIcon className="h-5 w-5" />
           </button>
         </div>
 

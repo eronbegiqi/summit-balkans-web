@@ -9,7 +9,7 @@ import { StatusBadge } from '@/components/admin/status-badge';
 import { EmptyState } from '@/components/admin/empty-state';
 import { UnitStatusSelect } from '@/components/admin/inventory/unit-status-select';
 import { GearCalendarView } from '@/components/admin/inventory/calendar-view';
-import { Backpack, AlertTriangle } from 'lucide-react';
+import { BackpackIcon, WarningIcon, ArrowRightIcon } from '@phosphor-icons/react/ssr';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -42,7 +42,7 @@ export default async function GearInventoryPage({ searchParams }: Props) {
       {/* Late returns alert */}
       {lateRentals.length > 0 && (
         <div className="flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4">
-          <AlertTriangle className="h-5 w-5 shrink-0 text-red-500 mt-0.5" />
+          <WarningIcon className="h-5 w-5 shrink-0 text-red-500 mt-0.5" />
           <div className="flex-1">
             <p className="text-sm font-semibold text-red-800">{lateRentals.length} late return{lateRentals.length !== 1 ? 's' : ''}</p>
             <ul className="mt-1 space-y-0.5 text-xs text-red-700">
@@ -79,7 +79,7 @@ export default async function GearInventoryPage({ searchParams }: Props) {
       {view === 'items' && (
         <>
           {items.length === 0 ? (
-            <EmptyState icon={Backpack} title="No gear items" description="Add items to the catalog first." />
+            <EmptyState icon={BackpackIcon} title="No gear items" description="Add items to the catalog first." />
           ) : (
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
               {items.map((item) => {
@@ -92,7 +92,7 @@ export default async function GearInventoryPage({ searchParams }: Props) {
                         <img src={item.photoUrl} alt={item.name} className="h-14 w-14 rounded-lg object-cover shrink-0" />
                       ) : (
                         <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-gray-100">
-                          <Backpack className="h-6 w-6 text-gray-400" />
+                          <BackpackIcon className="h-6 w-6 text-gray-400" />
                         </div>
                       )}
                       <div className="min-w-0 flex-1">
@@ -136,7 +136,7 @@ export default async function GearInventoryPage({ searchParams }: Props) {
                       href={`/admin/gear/inventory?view=units&item=${item.id}`}
                       className="mt-4 block text-center text-xs font-medium text-emerald-600 hover:underline"
                     >
-                      View {item.totalUnitsCount} units →
+                      View {item.totalUnitsCount} units <ArrowRightIcon className="inline h-3 w-3 align-[-1px]" />
                     </Link>
                   </div>
                 );
@@ -150,7 +150,7 @@ export default async function GearInventoryPage({ searchParams }: Props) {
       {view === 'units' && (
         <div className="overflow-hidden rounded-xl border border-gray-200 bg-white">
           {units.length === 0 ? (
-            <EmptyState icon={Backpack} title="No units" description="Units are auto-generated when you set total_units on an item." />
+            <EmptyState icon={BackpackIcon} title="No units" description="Units are auto-generated when you set total_units on an item." />
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
@@ -184,7 +184,7 @@ export default async function GearInventoryPage({ searchParams }: Props) {
                       </td>
                       <td className="px-4 py-3">
                         <Link href={`/admin/gear/units/${unit.id}`} className="text-xs font-medium text-emerald-600 hover:underline">
-                          Detail →
+                          Detail <ArrowRightIcon className="inline h-3 w-3 align-[-1px]" />
                         </Link>
                       </td>
                     </tr>

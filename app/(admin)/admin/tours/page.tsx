@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { getTours } from '@/lib/db/queries/tours';
 import { toggleTourPublished, deleteTour } from '@/lib/actions/tours';
 import { EmptyState } from '@/components/admin/empty-state';
-import { Mountain, Plus, Star } from 'lucide-react';
+import { MountainsIcon, PlusIcon, StarIcon, ArrowRightIcon } from '@phosphor-icons/react/ssr';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -25,13 +25,13 @@ export default async function ToursPage() {
           className="flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold text-white"
           style={{ backgroundColor: '#2e8a57' }}
         >
-          <Plus className="h-4 w-4" /> New tour
+          <PlusIcon className="h-4 w-4" /> New tour
         </Link>
       </div>
 
       {tours.length === 0 ? (
         <EmptyState
-          icon={Mountain}
+          icon={MountainsIcon}
           title="No tours yet"
           description="Create your first tour to get started."
           action={<Link href="/admin/tours/new" className="rounded-lg px-4 py-2 text-sm font-semibold text-white" style={{ backgroundColor: '#2e8a57' }}>New tour</Link>}
@@ -51,7 +51,7 @@ export default async function ToursPage() {
                 <tr key={tour.id} className="hover:bg-gray-50">
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-2">
-                      {tour.isFlagship && <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />}
+                      {tour.isFlagship && <StarIcon className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />}
                       <span className="font-medium text-gray-900">{tour.title}</span>
                     </div>
                     <p className="text-xs text-gray-400 font-mono">{tour.slug}</p>
@@ -79,7 +79,7 @@ export default async function ToursPage() {
                   </td>
                   <td className="px-4 py-3">
                     <Link href={`/admin/tours/${tour.id}/edit`} className="text-xs font-medium text-emerald-600 hover:underline">
-                      Edit →
+                      Edit <ArrowRightIcon className="inline h-3 w-3 align-[-1px]" />
                     </Link>
                   </td>
                 </tr>

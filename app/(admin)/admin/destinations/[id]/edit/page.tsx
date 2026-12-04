@@ -4,7 +4,7 @@ import { saveDestination, toggleDestinationPublished } from '@/lib/actions/conte
 import { ImageUploader } from '@/components/admin/image-uploader';
 import { PublishToggle } from '@/components/admin/publish-toggle';
 import Link from 'next/link';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeftIcon } from '@phosphor-icons/react/ssr';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -23,7 +23,7 @@ export default async function DestinationEditPage({ params }: Props) {
     <div className="space-y-6">
       <div>
         <Link href="/admin/destinations" className="mb-4 inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-gray-700">
-          <ArrowLeft className="h-3.5 w-3.5" /> Destinations
+          <ArrowLeftIcon className="h-3.5 w-3.5" /> Destinations
         </Link>
         <h1 className="text-2xl font-bold tracking-tight text-gray-900">Edit: {destination.name}</h1>
       </div>

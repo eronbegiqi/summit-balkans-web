@@ -1,7 +1,7 @@
 import { getTours } from '@/lib/db/queries/tours';
 import { saveReview } from '@/lib/actions/content';
 import Link from 'next/link';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeftIcon } from '@phosphor-icons/react/ssr';
 import { redirect } from 'next/navigation';
 
 export const dynamic = 'force-dynamic';
@@ -15,7 +15,7 @@ export default async function NewReviewPage() {
   return (
     <div className="space-y-6">
       <div>
-        <Link href="/admin/reviews" className="mb-4 inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-gray-700"><ArrowLeft className="h-3.5 w-3.5" /> Reviews</Link>
+        <Link href="/admin/reviews" className="mb-4 inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-gray-700"><ArrowLeftIcon className="h-3.5 w-3.5" /> Reviews</Link>
         <h1 className="text-2xl font-bold tracking-tight text-gray-900">Add Review</h1>
       </div>
       <form action={async (fd: FormData) => {
@@ -41,7 +41,7 @@ export default async function NewReviewPage() {
             <div><label className={labelCls}>Country</label><input name="guestCountry" className={inputCls} /></div>
           </div>
           <div className="grid grid-cols-3 gap-4">
-            <div><label className={labelCls}>Rating</label><select name="rating" className={inputCls}>{[5,4,3,2,1].map((r) => <option key={r} value={r}>{'★'.repeat(r)}</option>)}</select></div>
+            <div><label className={labelCls}>Rating</label><select name="rating" className={inputCls}>{[5,4,3,2,1].map((r) => <option key={r} value={r}>{r} {r === 1 ? 'star' : 'stars'}</option>)}</select></div>
             <div><label className={labelCls}>Date</label><input type="date" name="date" required className={inputCls} /></div>
             <div><label className={labelCls}>Source</label><select name="source" className={inputCls}>{['DIRECT','GOOGLE','TRIPADVISOR','VIATOR','OTHER'].map((s) => <option key={s}>{s}</option>)}</select></div>
           </div>

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Calendar, DollarSign, Inbox, TrendingUp } from 'lucide-react';
+import { CalendarBlankIcon, CurrencyEurIcon, TrayIcon, TrendUpIcon, ArrowRightIcon } from '@phosphor-icons/react/ssr';
 import {
   getDashboardStats,
   getBookingsChartData,
@@ -29,28 +29,28 @@ export default async function DashboardPage() {
     {
       label: 'Pending Bookings',
       value: stats.pendingBookings,
-      icon: Calendar,
+      icon: CalendarBlankIcon,
       href: '/admin/bookings?status=NEW',
       color: '#3b82f6',
     },
     {
       label: 'Revenue This Month',
       value: `€${stats.revenueThisMonth.toLocaleString()}`,
-      icon: DollarSign,
+      icon: CurrencyEurIcon,
       href: '/admin/bookings',
       color: '#2e8a57',
     },
     {
       label: 'Upcoming Departures',
       value: stats.upcomingDepartures,
-      icon: TrendingUp,
+      icon: TrendUpIcon,
       href: '/admin/departures',
       color: '#8b5cf6',
     },
     {
       label: 'Open Inquiries',
       value: stats.openInquiries,
-      icon: Inbox,
+      icon: TrayIcon,
       href: '/admin/inquiries',
       color: '#f59e0b',
     },
@@ -100,7 +100,7 @@ export default async function DashboardPage() {
           <div className="flex items-center justify-between border-b border-gray-100 px-6 py-4">
             <h2 className="text-sm font-semibold text-gray-900">Recent Bookings</h2>
             <Link href="/admin/bookings" className="text-xs font-medium text-emerald-600 hover:underline">
-              View all →
+              View all <ArrowRightIcon className="inline h-3 w-3 align-[-1px]" />
             </Link>
           </div>
           <div className="overflow-x-auto">
@@ -145,7 +145,7 @@ export default async function DashboardPage() {
             <div className="flex items-center justify-between border-b border-gray-100 px-5 py-4">
               <h2 className="text-sm font-semibold text-gray-900">Recent Inquiries</h2>
               <Link href="/admin/inquiries" className="text-xs font-medium text-emerald-600 hover:underline">
-                View all →
+                View all <ArrowRightIcon className="inline h-3 w-3 align-[-1px]" />
               </Link>
             </div>
             {recentInquiries.length === 0 ? (
@@ -172,7 +172,7 @@ export default async function DashboardPage() {
             <div className="flex items-center justify-between border-b border-gray-100 px-5 py-4">
               <h2 className="text-sm font-semibold text-gray-900">Upcoming Departures</h2>
               <Link href="/admin/departures" className="text-xs font-medium text-emerald-600 hover:underline">
-                View all →
+                View all <ArrowRightIcon className="inline h-3 w-3 align-[-1px]" />
               </Link>
             </div>
             {upcomingDepartures.length === 0 ? (

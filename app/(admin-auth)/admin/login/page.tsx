@@ -3,7 +3,7 @@
 import { useActionState, useState } from 'react';
 import { login } from '@/lib/auth/actions';
 import Image from 'next/image';
-import { Eye, EyeOff } from 'lucide-react';
+import { EyeIcon, EyeSlashIcon } from '@phosphor-icons/react';
 
 export default function LoginPage() {
   const [state, action, pending] = useActionState(
@@ -65,7 +65,7 @@ export default function LoginPage() {
                   aria-pressed={showPassword}
                   className="absolute inset-y-0 right-0 flex w-10 items-center justify-center text-gray-400 hover:text-gray-600"
                 >
-                  {showPassword ? <EyeOff className="h-4 w-4" strokeWidth={1.5} /> : <Eye className="h-4 w-4" strokeWidth={1.5} />}
+                  {showPassword ? <EyeSlashIcon className="h-4 w-4" /> : <EyeIcon className="h-4 w-4" />}
                 </button>
               </div>
             </div>

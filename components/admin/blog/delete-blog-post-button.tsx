@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
-import { Trash2, X } from 'lucide-react';
+import { TrashIcon, XIcon } from '@phosphor-icons/react';
 import { toast } from 'sonner';
 import { deleteBlogPost } from '@/lib/actions/content';
 
@@ -40,7 +40,7 @@ export function DeleteBlogPostButton({ postId, title, redirectTo }: Props) {
         onClick={() => setOpen(true)}
         className="inline-flex items-center gap-1 text-xs font-medium text-red-600 hover:text-red-700"
       >
-        <Trash2 className="h-3.5 w-3.5" />
+        <TrashIcon className="h-3.5 w-3.5" />
         Delete
       </button>
 
@@ -60,7 +60,7 @@ export function DeleteBlogPostButton({ postId, title, redirectTo }: Props) {
                 disabled={pending}
                 className="flex h-8 w-8 items-center justify-center rounded-lg text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-700 disabled:opacity-50"
               >
-                <X className="h-4 w-4" />
+                <XIcon className="h-4 w-4" />
               </button>
             </div>
 

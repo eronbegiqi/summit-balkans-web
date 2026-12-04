@@ -169,7 +169,7 @@
 }
 
 @utility icon-sm {
-  /* Lucide icon sizing */
+  /* Icon sizing */
   @apply w-4 h-4;
 }
 

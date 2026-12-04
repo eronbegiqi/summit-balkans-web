@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { getGearItemsWithStats } from '@/lib/db/queries/inventory';
 import { EmptyState } from '@/components/admin/empty-state';
-import { Backpack, Plus } from 'lucide-react';
+import { BackpackIcon, PlusIcon, ArrowRightIcon } from '@phosphor-icons/react/ssr';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -21,13 +21,13 @@ export default async function GearCatalogPage() {
             Inventory view
           </Link>
           <Link href="/admin/gear/new" className="flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold text-white" style={{ backgroundColor: '#2e8a57' }}>
-            <Plus className="h-4 w-4" /> New item
+            <PlusIcon className="h-4 w-4" /> New item
           </Link>
         </div>
       </div>
 
       {items.length === 0 ? (
-        <EmptyState icon={Backpack} title="No gear items" description="Add rental equipment to your catalog." />
+        <EmptyState icon={BackpackIcon} title="No gear items" description="Add rental equipment to your catalog." />
       ) : (
         <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white">
           <table className="w-full min-w-[640px] text-sm">
@@ -48,7 +48,7 @@ export default async function GearCatalogPage() {
                         <img src={item.photoUrl} alt={item.name} className="h-10 w-10 rounded-lg object-cover shrink-0" />
                       ) : (
                         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gray-100">
-                          <Backpack className="h-4 w-4 text-gray-400" />
+                          <BackpackIcon className="h-4 w-4 text-gray-400" />
                         </div>
                       )}
                       <div>
@@ -68,7 +68,7 @@ export default async function GearCatalogPage() {
                     </span>
                   </td>
                   <td className="px-4 py-3">
-                    <Link href={`/admin/gear/${item.id}/edit`} className="text-xs font-medium text-emerald-600 hover:underline">Edit →</Link>
+                    <Link href={`/admin/gear/${item.id}/edit`} className="text-xs font-medium text-emerald-600 hover:underline">Edit <ArrowRightIcon className="inline h-3 w-3 align-[-1px]" /></Link>
                   </td>
                 </tr>
               ))}

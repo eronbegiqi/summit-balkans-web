@@ -1,7 +1,7 @@
 'use client';
 
 import * as Dialog from '@radix-ui/react-dialog';
-import { AlertTriangle } from 'lucide-react';
+import { WarningIcon } from '@phosphor-icons/react';
 
 type Props = {
   open: boolean;
@@ -34,7 +34,7 @@ export function ConfirmDialog({
           <div className="flex items-start gap-4">
             {variant === 'danger' && (
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-red-100">
-                <AlertTriangle className="h-5 w-5 text-red-600" />
+                <WarningIcon className="h-5 w-5 text-red-600" />
               </div>
             )}
             <div className="flex-1">

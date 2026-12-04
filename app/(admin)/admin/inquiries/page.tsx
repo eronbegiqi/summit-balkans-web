@@ -3,7 +3,7 @@ import { getInquiries, getInquiryCountsByType } from '@/lib/db/queries/inquiries
 import { StatusBadge } from '@/components/admin/status-badge';
 import { EmptyState } from '@/components/admin/empty-state';
 import { DeleteInquiryButton } from '@/components/admin/inquiry/delete-inquiry-button';
-import { Inbox } from 'lucide-react';
+import { TrayIcon, ArrowRightIcon, ArrowLeftIcon } from '@phosphor-icons/react/ssr';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -75,7 +75,7 @@ export default async function InquiriesPage({ searchParams }: Props) {
       {/* Table */}
       <div className="overflow-hidden rounded-xl border border-gray-200 bg-white">
         {items.length === 0 ? (
-          <EmptyState icon={Inbox} title="No inquiries" description="Inquiries will appear here once submitted." />
+          <EmptyState icon={TrayIcon} title="No inquiries" description="Inquiries will appear here once submitted." />
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
@@ -102,7 +102,7 @@ export default async function InquiriesPage({ searchParams }: Props) {
                     <td className="px-4 py-3">
                       <div className="flex items-center justify-end gap-3">
                         <Link href={`/admin/inquiries/${inq.id}`} className="text-xs font-medium text-emerald-600 hover:underline">
-                          View →
+                          View <ArrowRightIcon className="inline h-3 w-3 align-[-1px]" />
                         </Link>
                         <DeleteInquiryButton inquiryId={inq.id} title={inq.subject ?? inq.name} redirectTo="/admin/inquiries" className="px-2 py-1 text-xs" />
                       </div>
@@ -120,10 +120,10 @@ export default async function InquiriesPage({ searchParams }: Props) {
           <span>Page {currentPage} of {totalPages}</span>
           <div className="flex gap-2">
             {currentPage > 1 && (
-              <Link href={`?${new URLSearchParams({ ...(type ? { type } : {}), page: String(currentPage - 1) })}`} className="rounded-lg border border-gray-200 px-3 py-1.5 hover:bg-gray-50">← Prev</Link>
+              <Link href={`?${new URLSearchParams({ ...(type ? { type } : {}), page: String(currentPage - 1) })}`} className="rounded-lg border border-gray-200 px-3 py-1.5 hover:bg-gray-50"><ArrowLeftIcon className="inline h-3 w-3 align-[-1px]" /> Prev</Link>
             )}
             {currentPage < totalPages && (
-              <Link href={`?${new URLSearchParams({ ...(type ? { type } : {}), page: String(currentPage + 1) })}`} className="rounded-lg border border-gray-200 px-3 py-1.5 hover:bg-gray-50">Next →</Link>
+              <Link href={`?${new URLSearchParams({ ...(type ? { type } : {}), page: String(currentPage + 1) })}`} className="rounded-lg border border-gray-200 px-3 py-1.5 hover:bg-gray-50">Next <ArrowRightIcon className="inline h-3 w-3 align-[-1px]" /></Link>
             )}
           </div>
         </div>

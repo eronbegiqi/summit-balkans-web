@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { getDestinations } from '@/lib/db/queries/destinations';
 import { toggleDestinationPublished } from '@/lib/actions/content';
 import { EmptyState } from '@/components/admin/empty-state';
-import { Globe, Plus } from 'lucide-react';
+import { GlobeHemisphereWestIcon, PlusIcon, ArrowRightIcon } from '@phosphor-icons/react/ssr';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -15,12 +15,12 @@ export default async function DestinationsPage() {
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-bold tracking-tight text-gray-900">Destinations</h1>
         <Link href="/admin/destinations/new" className="flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold text-white" style={{ backgroundColor: '#2e8a57' }}>
-          <Plus className="h-4 w-4" /> New destination
+          <PlusIcon className="h-4 w-4" /> New destination
         </Link>
       </div>
 
       {destinations.length === 0 ? (
-        <EmptyState icon={Globe} title="No destinations" description="Add destinations to show on the public site." />
+        <EmptyState icon={GlobeHemisphereWestIcon} title="No destinations" description="Add destinations to show on the public site." />
       ) : (
         <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white">
           <table className="w-full min-w-[640px] text-sm">
@@ -45,7 +45,7 @@ export default async function DestinationsPage() {
                     </form>
                   </td>
                   <td className="px-4 py-3">
-                    <Link href={`/admin/destinations/${d.id}/edit`} className="text-xs font-medium text-emerald-600 hover:underline">Edit →</Link>
+                    <Link href={`/admin/destinations/${d.id}/edit`} className="text-xs font-medium text-emerald-600 hover:underline">Edit <ArrowRightIcon className="inline h-3 w-3 align-[-1px]" /></Link>
                   </td>
                 </tr>
               ))}

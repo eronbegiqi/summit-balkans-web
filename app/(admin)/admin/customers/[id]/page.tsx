@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { getCustomerById } from '@/lib/db/queries/customers';
 import { StatusBadge } from '@/components/admin/status-badge';
-import { ArrowLeft, Mail, Phone } from 'lucide-react';
+import { ArrowLeftIcon, EnvelopeSimpleIcon, PhoneIcon } from '@phosphor-icons/react/ssr';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -20,7 +20,7 @@ export default async function CustomerDetailPage({ params }: Props) {
     <div className="space-y-6">
       <div>
         <Link href="/admin/customers" className="mb-4 inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-gray-700">
-          <ArrowLeft className="h-3.5 w-3.5" /> Customers
+          <ArrowLeftIcon className="h-3.5 w-3.5" /> Customers
         </Link>
         <h1 className="text-2xl font-bold tracking-tight text-gray-900">
           {customer.firstName} {customer.lastName}
@@ -36,14 +36,14 @@ export default async function CustomerDetailPage({ params }: Props) {
               <div>
                 <p className="text-xs uppercase tracking-wide text-gray-400 mb-1">Email</p>
                 <a href={`mailto:${customer.email}`} className="flex items-center gap-1.5 text-emerald-700 hover:underline">
-                  <Mail className="h-3.5 w-3.5" /> {customer.email}
+                  <EnvelopeSimpleIcon className="h-3.5 w-3.5" /> {customer.email}
                 </a>
               </div>
               {customer.phone && (
                 <div>
                   <p className="text-xs uppercase tracking-wide text-gray-400 mb-1">Phone</p>
                   <a href={`tel:${customer.phone}`} className="flex items-center gap-1.5 text-gray-700">
-                    <Phone className="h-3.5 w-3.5" /> {customer.phone}
+                    <PhoneIcon className="h-3.5 w-3.5" /> {customer.phone}
                   </a>
                 </div>
               )}

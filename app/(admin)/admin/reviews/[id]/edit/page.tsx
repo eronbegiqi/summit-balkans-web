@@ -3,7 +3,7 @@ import { getReviewById } from '@/lib/db/queries/reviews';
 import { getTours } from '@/lib/db/queries/tours';
 import { saveReview } from '@/lib/actions/content';
 import Link from 'next/link';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeftIcon } from '@phosphor-icons/react/ssr';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -22,7 +22,7 @@ export default async function ReviewEditPage({ params }: Props) {
     <div className="space-y-6">
       <div>
         <Link href="/admin/reviews" className="mb-4 inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-gray-700">
-          <ArrowLeft className="h-3.5 w-3.5" /> Reviews
+          <ArrowLeftIcon className="h-3.5 w-3.5" /> Reviews
         </Link>
         <h1 className="text-2xl font-bold tracking-tight text-gray-900">Edit Review</h1>
       </div>
@@ -52,7 +52,7 @@ export default async function ReviewEditPage({ params }: Props) {
             <div>
               <label className={labelCls}>Rating</label>
               <select name="rating" defaultValue={review.rating} className={inputCls}>
-                {[5,4,3,2,1].map((r) => <option key={r} value={r}>{'★'.repeat(r)} ({r})</option>)}
+                {[5,4,3,2,1].map((r) => <option key={r} value={r}>{r} {r === 1 ? 'star' : 'stars'}</option>)}
               </select>
             </div>
             <div>

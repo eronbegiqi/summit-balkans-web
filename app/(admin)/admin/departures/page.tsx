@@ -3,7 +3,7 @@ import { getDepartures } from '@/lib/db/queries/departures';
 import { StatusBadge } from '@/components/admin/status-badge';
 import { EmptyState } from '@/components/admin/empty-state';
 import { toDateInputValue } from '@/lib/db/utils';
-import { CalendarDays, Plus } from 'lucide-react';
+import { CalendarDotsIcon, PlusIcon, ArrowRightIcon } from '@phosphor-icons/react/ssr';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -21,12 +21,12 @@ export default async function DeparturesPage() {
           <p className="mt-1 text-sm text-gray-500">{upcoming.length} active departures</p>
         </div>
         <Link href="/admin/departures/new" className="flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold text-white" style={{ backgroundColor: '#2e8a57' }}>
-          <Plus className="h-4 w-4" /> New departure
+          <PlusIcon className="h-4 w-4" /> New departure
         </Link>
       </div>
 
       {departures.length === 0 ? (
-        <EmptyState icon={CalendarDays} title="No departures" description="Schedule your first tour departure." />
+        <EmptyState icon={CalendarDotsIcon} title="No departures" description="Schedule your first tour departure." />
       ) : (
         <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white">
           <table className="w-full min-w-[640px] text-sm">
@@ -59,7 +59,7 @@ export default async function DeparturesPage() {
                       <StatusBadge status={expired ? 'EXPIRED' : (d.status ?? 'AVAILABLE')} />
                     </td>
                     <td className="px-4 py-3">
-                      <Link href={`/admin/departures/${d.id}`} className="text-xs font-medium text-emerald-600 hover:underline">Edit →</Link>
+                      <Link href={`/admin/departures/${d.id}`} className="text-xs font-medium text-emerald-600 hover:underline">Edit <ArrowRightIcon className="inline h-3 w-3 align-[-1px]" /></Link>
                     </td>
                   </tr>
                 );

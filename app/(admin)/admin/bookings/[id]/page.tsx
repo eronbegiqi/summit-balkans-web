@@ -5,7 +5,7 @@ import { parseJsonField } from '@/lib/db/utils';
 import { StatusBadge } from '@/components/admin/status-badge';
 import { BookingStatusControls } from '@/components/admin/booking/status-controls';
 import { NotesEditor } from '@/components/admin/booking/notes-editor';
-import { ArrowLeft, Mail, Phone, User } from 'lucide-react';
+import { ArrowLeftIcon, EnvelopeSimpleIcon, PhoneIcon, UserIcon } from '@phosphor-icons/react/ssr';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -31,7 +31,7 @@ export default async function BookingDetailPage({ params }: Props) {
       {/* Header */}
       <div>
         <Link href="/admin/bookings" className="mb-4 inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-gray-700">
-          <ArrowLeft className="h-3.5 w-3.5" /> Back to bookings
+          <ArrowLeftIcon className="h-3.5 w-3.5" /> Back to bookings
         </Link>
         <div className="flex items-start justify-between">
           <div>
@@ -53,7 +53,7 @@ export default async function BookingDetailPage({ params }: Props) {
           {/* Customer */}
           <div className="rounded-xl border border-gray-200 bg-white p-5">
             <h2 className="mb-4 flex items-center gap-2 text-sm font-semibold text-gray-900">
-              <User className="h-4 w-4 text-gray-400" /> Customer
+              <UserIcon className="h-4 w-4 text-gray-400" /> Customer
             </h2>
             <div className="flex items-start justify-between">
               <div>
@@ -63,7 +63,7 @@ export default async function BookingDetailPage({ params }: Props) {
                 {customer.country && <p className="text-sm text-gray-400">{customer.country}</p>}
               </div>
               <Link href={`mailto:${customer.email}`} className="flex items-center gap-1.5 rounded-lg border border-gray-200 px-3 py-1.5 text-xs text-gray-600 hover:bg-gray-50">
-                <Mail className="h-3.5 w-3.5" /> Email
+                <EnvelopeSimpleIcon className="h-3.5 w-3.5" /> Email
               </Link>
             </div>
             {customer.emergencyContactName && (

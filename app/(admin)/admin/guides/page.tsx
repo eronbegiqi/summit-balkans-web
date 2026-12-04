@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { getGuides } from '@/lib/db/queries/guides';
 import { toggleGuidePublished } from '@/lib/actions/content';
 import { EmptyState } from '@/components/admin/empty-state';
-import { Users, Plus } from 'lucide-react';
+import { UsersIcon, PlusIcon, ArrowRightIcon } from '@phosphor-icons/react/ssr';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -15,12 +15,12 @@ export default async function GuidesPage() {
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-bold tracking-tight text-gray-900">Guides</h1>
         <Link href="/admin/guides/new" className="flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold text-white" style={{ backgroundColor: '#2e8a57' }}>
-          <Plus className="h-4 w-4" /> New guide
+          <PlusIcon className="h-4 w-4" /> New guide
         </Link>
       </div>
 
       {guides.length === 0 ? (
-        <EmptyState icon={Users} title="No guides" description="Add your team of mountain guides." />
+        <EmptyState icon={UsersIcon} title="No guides" description="Add your team of mountain guides." />
       ) : (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {guides.map((g) => (
@@ -43,7 +43,7 @@ export default async function GuidesPage() {
                   </form>
                 </div>
                 <p className="text-xs text-gray-400">{g.country} · {g.yearsExperience ?? 0}y exp</p>
-                <Link href={`/admin/guides/${g.id}/edit`} className="mt-2 inline-block text-xs font-medium text-emerald-600 hover:underline">Edit →</Link>
+                <Link href={`/admin/guides/${g.id}/edit`} className="mt-2 inline-block text-xs font-medium text-emerald-600 hover:underline">Edit <ArrowRightIcon className="inline h-3 w-3 align-[-1px]" /></Link>
               </div>
             </div>
           ))}
