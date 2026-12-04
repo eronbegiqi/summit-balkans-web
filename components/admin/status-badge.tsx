@@ -1,3 +1,4 @@
+import { Badge, type BadgeVariant } from '@cloudflare/kumo';
 import { cn } from '@/lib/utils';
 
 type Variant = 'blue' | 'green' | 'yellow' | 'red' | 'gray' | 'purple' | 'orange';
@@ -39,14 +40,15 @@ const statusMap: Record<string, Variant> = {
   LOST: 'red',
 };
 
-const variantStyles: Record<Variant, string> = {
-  blue: 'bg-blue-50 text-blue-700 ring-blue-200',
-  green: 'bg-emerald-50 text-emerald-700 ring-emerald-200',
-  yellow: 'bg-yellow-50 text-yellow-700 ring-yellow-200',
-  red: 'bg-red-50 text-red-700 ring-red-200',
-  gray: 'bg-gray-100 text-gray-600 ring-gray-200',
-  purple: 'bg-purple-50 text-purple-700 ring-purple-200',
-  orange: 'bg-orange-50 text-orange-700 ring-orange-200',
+// Kumo badge colours for each semantic variant.
+const kumoVariant: Record<Variant, BadgeVariant> = {
+  blue: 'blue',
+  green: 'green',
+  yellow: 'warning',
+  red: 'red',
+  gray: 'neutral',
+  purple: 'purple',
+  orange: 'orange',
 };
 
 type Props = {
@@ -57,15 +59,10 @@ type Props = {
 export function StatusBadge({ status, className }: Props) {
   if (!status) return null;
   const variant = statusMap[status] ?? 'gray';
+  const label = status.replace(/_/g, ' ').toLowerCase();
   return (
-    <span
-      className={cn(
-        'inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium ring-1 ring-inset',
-        variantStyles[variant],
-        className
-      )}
-    >
-      {status.replace(/_/g, ' ')}
-    </span>
+    <Badge variant={kumoVariant[variant]} className={cn('capitalize', className)}>
+      {label}
+    </Badge>
   );
 }

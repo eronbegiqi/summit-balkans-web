@@ -1,12 +1,10 @@
 import { headers } from 'next/headers';
+import { Button, LinkButton, Sidebar } from '@cloudflare/kumo';
+import { ArrowSquareOutIcon, SignOutIcon } from '@phosphor-icons/react/ssr';
 import { logout } from '@/lib/auth/actions';
-import { SignOutIcon } from '@phosphor-icons/react/ssr';
+import { AdminBreadcrumbs } from './breadcrumbs';
 
-type Props = {
-  breadcrumbs?: { label: string; href?: string }[];
-};
-
-export async function AdminTopbar({ breadcrumbs = [] }: Props) {
+export async function AdminTopbar() {
   const h = await headers();
   const adminName = h.get('x-admin-name') ?? 'Admin';
   const initials = adminName
@@ -17,41 +15,26 @@ export async function AdminTopbar({ breadcrumbs = [] }: Props) {
     .slice(0, 2);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-30 flex h-[60px] items-center justify-between border-b border-gray-100 bg-white pl-16 pr-4 lg:ml-[250px] lg:px-8">
-      {/* Breadcrumbs */}
-      <nav className="flex items-center gap-2 text-sm">
-        <span className="text-gray-400">Admin</span>
-        {breadcrumbs.map((crumb, i) => (
-          <span key={i} className="flex items-center gap-2">
-            <span className="text-gray-300">/</span>
-            {crumb.href ? (
-              <a href={crumb.href} className="text-gray-500 hover:text-gray-800 transition-colors">
-                {crumb.label}
-              </a>
-            ) : (
-              <span className="font-medium text-gray-800">{crumb.label}</span>
-            )}
-          </span>
-        ))}
-      </nav>
+    <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-kumo-line bg-kumo-base/90 px-4 backdrop-blur lg:px-6">
+      <Sidebar.Trigger />
+      <AdminBreadcrumbs />
 
-      {/* User */}
-      <div className="flex items-center gap-3">
+      <div className="ml-auto flex items-center gap-2">
+        <LinkButton href="/" external variant="ghost" size="sm" icon={<ArrowSquareOutIcon />} className="hidden sm:inline-flex">
+          View site
+        </LinkButton>
+        <div className="mx-1 hidden h-5 w-px bg-kumo-line sm:block" />
         <div
-          className="flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold text-white"
-          style={{ backgroundColor: '#2e8a57' }}
+          className="flex h-7 w-7 items-center justify-center rounded-full bg-kumo-brand text-[11px] font-semibold text-white"
+          aria-hidden
         >
           {initials}
         </div>
-        <span className="text-sm font-medium text-gray-700 hidden sm:block">{adminName}</span>
+        <span className="hidden text-sm font-medium text-kumo-default md:block">{adminName}</span>
         <form action={logout}>
-          <button
-            type="submit"
-            className="flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-800"
-          >
-            <SignOutIcon className="h-3.5 w-3.5" />
+          <Button type="submit" variant="ghost" size="sm" icon={<SignOutIcon />}>
             Sign out
-          </button>
+          </Button>
         </form>
       </div>
     </header>

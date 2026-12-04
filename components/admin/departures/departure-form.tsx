@@ -14,16 +14,18 @@ type Props = {
   departure: DepartureWithTour | null;
   tours: TourListItem[];
   guides: GuideListItem[];
+  /** Preselected tour for a new departure. */
+  initialTourId?: number;
 };
 
 const STATUSES = ['AVAILABLE', 'LIMITED', 'SOLD_OUT', 'CANCELLED'] as const;
 
-export function DepartureForm({ departure, tours, guides }: Props) {
+export function DepartureForm({ departure, tours, guides, initialTourId }: Props) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const [deleteOpen, setDeleteOpen] = useState(false);
 
-  const [tourId, setTourId] = useState(String(departure?.tourId ?? tours[0]?.id ?? ''));
+  const [tourId, setTourId] = useState(String(departure?.tourId ?? initialTourId ?? tours[0]?.id ?? ''));
   const [startDate, setStartDate] = useState(toDateInputValue(departure?.startDate));
   const [endDate, setEndDate] = useState(toDateInputValue(departure?.endDate));
   const [capacity, setCapacity] = useState(String(departure?.capacity ?? 12));

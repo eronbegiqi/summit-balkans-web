@@ -16,6 +16,11 @@ export type TourListItem = {
   displayOrder: number | null;
   departureCount: number;
   guideName: string | null;
+  featuredImageUrl: string | null;
+  tourType: 'GUIDED' | 'SELF_GUIDED' | null;
+  /** Departures that haven't ended yet and aren't cancelled. */
+  upcomingDepartureCount: number;
+  bookingCount: number;
 };
 
 export type TourWithGuide = typeof tours.$inferSelect & {
@@ -28,12 +33,14 @@ export async function getTours(): Promise<TourListItem[]> {
     SELECT
       t.id, t.slug, t.title, t.country, t.duration_days, t.difficulty,
       t.price_per_person_eur, t.is_flagship, t.published, t.display_order,
-      COUNT(d.id) AS departure_count,
+      t.featured_image_url, t.tour_type,
+      (SELECT COUNT(*) FROM departures d WHERE d.tour_id = t.id) AS departure_count,
+      (SELECT COUNT(*) FROM departures d
+        WHERE d.tour_id = t.id AND d.end_date >= CURDATE() AND d.status <> 'CANCELLED') AS upcoming_departure_count,
+      (SELECT COUNT(*) FROM bookings b WHERE b.tour_id = t.id) AS booking_count,
       g.name AS guide_name
     FROM tours t
-    LEFT JOIN departures d ON d.tour_id = t.id
     LEFT JOIN guides g ON g.id = t.assigned_guide_id
-    GROUP BY t.id
     ORDER BY t.display_order ASC, t.title ASC
   `);
   return (rows as unknown as Array<Record<string, unknown>>).map((r) => ({
@@ -49,6 +56,10 @@ export async function getTours(): Promise<TourListItem[]> {
     displayOrder: r.display_order ? Number(r.display_order) : null,
     departureCount: Number(r.departure_count),
     guideName: r.guide_name ? String(r.guide_name) : null,
+    featuredImageUrl: r.featured_image_url ? String(r.featured_image_url) : null,
+    tourType: r.tour_type === 'SELF_GUIDED' ? 'SELF_GUIDED' : r.tour_type === 'GUIDED' ? 'GUIDED' : null,
+    upcomingDepartureCount: Number(r.upcoming_departure_count ?? 0),
+    bookingCount: Number(r.booking_count ?? 0),
   }));
   }, []);
 }

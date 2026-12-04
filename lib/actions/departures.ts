@@ -50,9 +50,9 @@ export async function saveDeparture(id: number | null, data: DeparturePayload): 
   return { ok: true, id: newId };
 }
 
-export async function deleteDeparture(id: number) {
+export async function deleteDeparture(id: number, options: { redirect?: boolean } = {}) {
   await requireAdmin();
   await db.delete(departures).where(eq(departures.id, id));
   revalidatePath('/admin/departures');
-  redirect('/admin/departures');
+  if (options.redirect !== false) redirect('/admin/departures');
 }

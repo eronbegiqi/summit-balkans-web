@@ -29,7 +29,9 @@
 }
 
 @layer base {
-  .kumo-admin {
+  /* body:has() also covers Kumo popovers, menus and dialogs, which portal to <body>. */
+  .kumo-admin,
+  body:has(.kumo-admin) {
     --text-xs: 12px;
     --text-xs--line-height: 16px;
     --text-sm: 13px;
@@ -43,6 +45,8 @@
     --color-kumo-brand: #2e8a57;
     --color-kumo-brand-hover: #1f6741;
     --text-color-kumo-brand: #2e8a57;
+    --color-kumo-focus: #2e8a57;
+    --text-color-kumo-link: #1f6741;
   }
 }
 
