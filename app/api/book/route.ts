@@ -5,14 +5,19 @@ import { Resend } from "resend";
 import { render } from "@react-email/render";
 import { z } from "zod";
 import { db } from "@/lib/db/client";
-import { bookings, customers } from "@/lib/db/schema";
-import { eq } from "drizzle-orm";
+import { bookings, customers, departures, tours } from "@/lib/db/schema";
+import { and, eq, sql } from "drizzle-orm";
 import { recordNewsletterOptIn } from "@/lib/newsletter";
 import { BookingConfirmation } from "@/emails/BookingConfirmation";
 import { AdminBookingAlert } from "@/emails/AdminBookingAlert";
 
 const bookingSchema = z.object({
-  departureId: z.string(),
+  // Slug of the tour the visitor is booking. Optional only so a page cached from
+  // before this field existed can still submit; the departure then decides the tour.
+  tourSlug: z.string().min(1).optional(),
+  // The wizard sends the DB id as a string. Its offline fallback list uses ids like
+  // "dep-002", which are not real departures and are rejected below.
+  departureId: z.union([z.string(), z.number()]),
   departureDate: z.string(),
   returnDate: z.string(),
   guide: z.string(),
@@ -41,6 +46,12 @@ function generateRef(): string {
   return ref;
 }
 
+class BookingError extends Error {
+  constructor(message: string, public status: number) {
+    super(message);
+  }
+}
+
 const getResend = () => new Resend(process.env.RESEND_API_KEY ?? '');
 const FROM = process.env.RESEND_FROM ?? "Summit Balkans <info@summitbalkans.com>";
 const ADMIN = process.env.ADMIN_EMAIL ?? "info@summitbalkans.com";
@@ -54,6 +65,27 @@ export async function POST(req: NextRequest) {
     }
 
     const data = result.data;
+    const departureId = Number(data.departureId);
+    if (!Number.isInteger(departureId) || departureId <= 0) {
+      return NextResponse.json({ error: "Please pick one of the listed departure dates." }, { status: 400 });
+    }
+    const seats = data.adults + data.children;
+
+    const [departure] = await db.select().from(departures).where(eq(departures.id, departureId)).limit(1);
+    if (!departure || departure.status === "CANCELLED") {
+      return NextResponse.json({ error: "This departure is no longer available." }, { status: 404 });
+    }
+    if (data.tourSlug) {
+      const [tour] = await db.select({ id: tours.id }).from(tours).where(eq(tours.slug, data.tourSlug)).limit(1);
+      if (!tour) return NextResponse.json({ error: "Tour not found." }, { status: 404 });
+      if (tour.id !== departure.tourId) {
+        return NextResponse.json({ error: "This departure does not belong to the selected tour." }, { status: 400 });
+      }
+    }
+    if (departure.capacity - (departure.bookedCount ?? 0) < seats) {
+      return NextResponse.json({ error: "Not enough spots left on this departure." }, { status: 409 });
+    }
+
     const bookingRef = generateRef();
     const fullName = `${data.firstName} ${data.lastName}`;
 
@@ -72,25 +104,39 @@ export async function POST(req: NextRequest) {
       [customer] = await db.select().from(customers).where(eq(customers.email, data.email)).limit(1);
     }
 
-    // Save booking to DB — tourId 1 as placeholder (wizard doesn't pass DB tour ID yet)
-    await db.insert(bookings).values({
-      bookingReference: bookingRef,
-      customerId: customer.id,
-      tourId: 1,
-      numAdults: data.adults,
-      numChildren: data.children,
-      travelersData: [{ firstName: data.firstName, lastName: data.lastName, email: data.email, phone: data.phone }],
-      basePriceEur: String(data.totalPrice),
-      totalEur: String(data.totalPrice),
-      paymentType: data.paymentOption === "full" ? "FULL" : "DEPOSIT",
-      depositAmountEur: String(Math.ceil(data.totalPrice * 0.2)),
-      paidAmountEur: "0",
-      paymentStatus: "PENDING",
-      paymentMethod: "BANK_TRANSFER",
-      bookingSource: "DIRECT",
-      status: "NEW",
-      internalNotes: `Payment: ${data.paymentOption} (€${data.paymentAmount}) | Add-ons: ${data.addOns.join(", ")} | Dep: ${data.departureId} | Guide: ${data.guide}`,
-      termsAcceptedAt: new Date(),
+    // Hold the seats and save the booking together. The seat update only succeeds
+    // while enough spots remain, so two visitors can't both take the last spots.
+    // A NEW booking holds seats, same rule as adjustSeats in lib/actions/bookings.ts.
+    await db.transaction(async (tx) => {
+      const [held] = await tx
+        .update(departures)
+        .set({ bookedCount: sql`COALESCE(${departures.bookedCount}, 0) + ${seats}` })
+        .where(and(
+          eq(departures.id, departure.id),
+          sql`${departures.capacity} - COALESCE(${departures.bookedCount}, 0) >= ${seats}`,
+        ));
+      if (held.affectedRows !== 1) throw new BookingError("Not enough spots left on this departure.", 409);
+
+      await tx.insert(bookings).values({
+        bookingReference: bookingRef,
+        customerId: customer.id,
+        tourId: departure.tourId,
+        departureId: departure.id,
+        numAdults: data.adults,
+        numChildren: data.children,
+        travelersData: [{ firstName: data.firstName, lastName: data.lastName, email: data.email, phone: data.phone }],
+        basePriceEur: String(data.totalPrice),
+        totalEur: String(data.totalPrice),
+        paymentType: data.paymentOption === "full" ? "FULL" : "DEPOSIT",
+        depositAmountEur: String(Math.ceil(data.totalPrice * 0.2)),
+        paidAmountEur: "0",
+        paymentStatus: "PENDING",
+        paymentMethod: "BANK_TRANSFER",
+        bookingSource: "DIRECT",
+        status: "NEW",
+        internalNotes: `Payment: ${data.paymentOption} (€${data.paymentAmount}) | Add-ons: ${data.addOns.join(", ")} | Guide: ${data.guide}`,
+        termsAcceptedAt: new Date(),
+      });
     });
 
     await Promise.all([
@@ -147,6 +193,9 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({ ok: true, bookingRef });
   } catch (err) {
+    if (err instanceof BookingError) {
+      return NextResponse.json({ error: err.message }, { status: err.status });
+    }
     console.error("[api/book]", err);
     return NextResponse.json({ error: "Server error" }, { status: 500 });
   }
