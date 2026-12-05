@@ -3,8 +3,8 @@
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { db } from '@/lib/db/client';
-import { destinations, guides, blogPosts, reviews, departures, gearItems } from '@/lib/db/schema';
-import { eq } from 'drizzle-orm';
+import { destinations, guides, blogPosts, reviews, departures, gearItems, gearUnits, gearRentals, tours } from '@/lib/db/schema';
+import { count, eq, inArray } from 'drizzle-orm';
 import { getSession } from '@/lib/auth/session';
 
 async function requireAdmin() {
@@ -31,6 +31,13 @@ export async function toggleDestinationPublished(id: number, published: boolean)
   revalidatePath('/admin/destinations');
 }
 
+export async function deleteDestination(id: number) {
+  await requireAdmin();
+  await db.delete(destinations).where(eq(destinations.id, id));
+  revalidatePath('/admin/destinations');
+  revalidatePath('/destinations');
+}
+
 // ─── Guides ──────────────────────────────────────────────────────────────────
 
 export async function saveGuide(id: number | null, data: Omit<typeof guides.$inferInsert, 'id' | 'createdAt' | 'updatedAt'>) {
@@ -51,12 +58,16 @@ export async function toggleGuidePublished(id: number, published: boolean) {
   revalidatePath('/about');
 }
 
-export async function deleteGuide(id: number) {
+export async function deleteGuide(id: number, options: { redirect?: boolean } = {}) {
   await requireAdmin();
+  // Clear the guide from tours and departures first so nothing points at a missing guide.
+  await db.update(tours).set({ assignedGuideId: null }).where(eq(tours.assignedGuideId, id));
+  await db.update(departures).set({ guideId: null }).where(eq(departures.guideId, id));
   await db.delete(guides).where(eq(guides.id, id));
   revalidatePath('/admin/guides');
+  revalidatePath('/admin/departures');
   revalidatePath('/about');
-  redirect('/admin/guides');
+  if (options.redirect !== false) redirect('/admin/guides');
 }
 
 // ─── Departures ──────────────────────────────────────────────────────────────
@@ -149,6 +160,13 @@ export async function toggleReviewPublished(id: number, published: boolean) {
   revalidatePath('/admin/reviews');
 }
 
+export async function deleteReview(id: number) {
+  await requireAdmin();
+  await db.delete(reviews).where(eq(reviews.id, id));
+  revalidatePath('/admin/reviews');
+  revalidatePath('/');
+}
+
 // ─── Gear Items ───────────────────────────────────────────────────────────────
 
 export async function saveGearItem(id: number | null, data: Omit<typeof gearItems.$inferInsert, 'id' | 'createdAt' | 'updatedAt'>) {
@@ -159,4 +177,27 @@ export async function saveGearItem(id: number | null, data: Omit<typeof gearItem
     await db.insert(gearItems).values(data);
   }
   revalidatePath('/admin/gear');
+}
+
+export async function toggleGearPublished(id: number, published: boolean) {
+  await requireAdmin();
+  await db.update(gearItems).set({ published }).where(eq(gearItems.id, id));
+  revalidatePath('/admin/gear');
+  revalidatePath('/gear');
+}
+
+/** Gear that has ever been rented can't be deleted: the rentals would lose their item. */
+export async function deleteGearItem(id: number): Promise<{ ok: true } | { ok: false; error: string }> {
+  await requireAdmin();
+  const units = await db.select({ id: gearUnits.id }).from(gearUnits).where(eq(gearUnits.gearItemId, id));
+  const unitIds = units.map((u) => u.id);
+  if (unitIds.length) {
+    const [{ n }] = await db.select({ n: count() }).from(gearRentals).where(inArray(gearRentals.gearUnitId, unitIds));
+    if (n > 0) return { ok: false, error: `This item has ${n} rental${n === 1 ? '' : 's'} on record. Hide it instead.` };
+    await db.delete(gearUnits).where(inArray(gearUnits.id, unitIds));
+  }
+  await db.delete(gearItems).where(eq(gearItems.id, id));
+  revalidatePath('/admin/gear');
+  revalidatePath('/gear');
+  return { ok: true };
 }
