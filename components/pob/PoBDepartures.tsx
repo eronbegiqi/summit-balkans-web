@@ -95,10 +95,10 @@ export function PoBDepartures({ fromPriceEur }: { fromPriceEur: number }) {
                 key={index}
                 className="flex flex-col md:grid md:grid-cols-[1fr_130px_100px_80px_140px] gap-3 md:gap-4 px-6 py-5 items-start md:items-center border-b border-divider last:border-b-0"
               >
-                <div className="h-4 w-3/4 rounded bg-ink/8" />
-                <div className="h-4 w-20 rounded bg-ink/8" />
-                <div className="h-4 w-16 rounded bg-ink/8" />
-                <div className="h-4 w-16 rounded bg-ink/8" />
+                <div className="h-4 w-3/4 rounded-sm bg-ink/8" />
+                <div className="h-4 w-20 rounded-sm bg-ink/8" />
+                <div className="h-4 w-16 rounded-sm bg-ink/8" />
+                <div className="h-4 w-16 rounded-sm bg-ink/8" />
                 <div className="h-9 w-24 rounded-lg bg-ink/8" />
               </div>
             ))

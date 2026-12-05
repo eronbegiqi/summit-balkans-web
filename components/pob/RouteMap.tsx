@@ -205,10 +205,10 @@ export function RouteMap() {
           {Object.entries(TYPE_COLORS).map(([type, color]) => (
             <div key={type} className="flex items-center gap-2">
               <div
-                className="w-3 h-3 rounded-full border-2 border-white shadow-sm"
+                className="w-3 h-3 rounded-full border-2 border-white shadow-xs"
                 style={{ background: color }}
               />
-              <span className="text-[11px] text-ink/50 uppercase tracking-wider capitalize">
+              <span className="text-[11px] text-ink/50 tracking-wider capitalize">
                 {type}
               </span>
             </div>

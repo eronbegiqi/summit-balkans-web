@@ -61,7 +61,7 @@ export function LakesGallery() {
           {slides.map((slide) => (
             <div
               key={slide.caption}
-              className="flex-shrink-0 w-[80vw] md:w-[560px] h-[380px] md:h-[440px] relative rounded-card-hero overflow-hidden"
+              className="shrink-0 w-[80vw] md:w-[560px] h-[380px] md:h-[440px] relative rounded-card-hero overflow-hidden"
             >
               <Image
                 src={slide.src}
@@ -70,7 +70,7 @@ export function LakesGallery() {
                 sizes="(min-width: 768px) 560px, 80vw"
                 className="object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink/60 to-transparent pointer-events-none" />
+              <div className="absolute inset-0 bg-linear-to-t from-ink/60 to-transparent pointer-events-none" />
               <div className="absolute bottom-5 left-5">
                 <div className="text-[10px] uppercase tracking-[0.14em] text-white/55 mb-1">
                   {slide.country}
@@ -79,7 +79,7 @@ export function LakesGallery() {
               </div>
             </div>
           ))}
-          <div className="flex-shrink-0 w-5 md:w-10" />
+          <div className="shrink-0 w-5 md:w-10" />
         </div>
       </div>
     </section>

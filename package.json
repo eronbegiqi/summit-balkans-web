@@ -23,9 +23,11 @@
   "dependencies": {
     "@anthropic-ai/sdk": "^0.125.0",
     "@aws-sdk/client-s3": "^3.1044.0",
+    "@cloudflare/kumo": "^2.19.1",
     "@fal-ai/client": "^1.10.1",
     "@gsap/react": "^2.1.2",
     "@hookform/resolvers": "^3.10.0",
+    "@phosphor-icons/react": "^2.1.10",
     "@radix-ui/react-accordion": "^1.2.7",
     "@radix-ui/react-checkbox": "^1.1.5",
     "@radix-ui/react-dialog": "^1.1.7",
@@ -81,17 +83,22 @@
   "devDependencies": {
     "@graphql-codegen/cli": "^5.0.5",
     "@graphql-codegen/client-preset": "^4.5.2",
+    "@tailwindcss/postcss": "^4.3.5",
     "@tailwindcss/typography": "^0.5.16",
     "@types/bcryptjs": "^2.4.6",
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
-    "autoprefixer": "^10.4.21",
     "drizzle-kit": "^0.31.10",
     "eslint": "^9.0.0",
     "eslint-config-next": "16.2.4",
     "postcss": "^8.5.3",
-    "tailwindcss": "^3.4.17",
+    "tailwindcss": "^4.3.5",
     "typescript": "^5.8.3"
+  },
+  "overrides": {
+    "@cloudflare/kumo": {
+      "zod": "$zod"
+    }
   }
 }

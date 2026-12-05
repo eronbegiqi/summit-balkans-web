@@ -130,7 +130,7 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
       {/* Hero */}
       <section className="relative h-[50vh] min-h-[380px] bg-dark overflow-hidden pt-[72px]">
         <Image src={d.heroImageUrl || FALLBACK_IMAGE} alt={d.name} fill priority sizes="100vw" className="object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-t from-dark/90 via-dark/30 to-dark/10" />
+        <div className="absolute inset-0 bg-linear-to-t from-dark/90 via-dark/30 to-dark/10" />
         <div className="absolute bottom-0 left-0 right-0 max-w-content mx-auto px-6 md:px-10 pb-10">
           <nav aria-label="Breadcrumb" className="text-[13px] text-white/60 mb-3 flex flex-wrap gap-1.5">
             <Link href="/destinations" className="text-white/60 no-underline hover:text-white">Destinations</Link>
@@ -141,7 +141,7 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
               </>
             )}
           </nav>
-          <span className="inline-block text-[11px] font-semibold px-2 py-1 rounded tracking-[0.06em] uppercase bg-brand text-white mb-3">
+          <span className="inline-block text-[11px] font-semibold px-2 py-1 rounded-sm tracking-[0.06em] uppercase bg-brand text-white mb-3">
             {TYPE_LABEL[d.destinationType ?? "TRAIL_STOP"]}
           </span>
           <h1 className="font-fraunces text-4xl md:text-6xl font-bold text-white tracking-tight max-w-[760px]">
@@ -155,7 +155,7 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
         <div className="max-w-content mx-auto px-6 md:px-10 flex flex-wrap gap-6 md:gap-10 text-sm">
           {facts.map((f) => (
             <div key={f.label}>
-              <div className="text-[11px] uppercase tracking-[0.1em] text-white/40">{f.label}</div>
+              <div className="text-[11px] uppercase tracking-widest text-white/40">{f.label}</div>
               <div className="font-medium">{f.value}</div>
             </div>
           ))}

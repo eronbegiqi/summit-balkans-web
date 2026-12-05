@@ -18,7 +18,7 @@ function TestiCard({ review }: { review: Review }) {
         &ldquo;{review.quote}&rdquo;
       </p>
       <div className="flex items-center gap-3">
-        <div className="w-9 h-9 rounded-full bg-forest flex items-center justify-center font-fraunces text-base font-bold text-white flex-shrink-0">
+        <div className="w-9 h-9 rounded-full bg-forest flex items-center justify-center font-fraunces text-base font-bold text-white shrink-0">
           {review.avatarInitial}
         </div>
         <div>

@@ -65,7 +65,7 @@ export function ContactForm() {
             id="contact-name"
             type="text"
             autoComplete="name"
-            className="w-full px-3.5 py-[11px] border-2 border-divider rounded-lg font-inter text-[15px] bg-white outline-none focus:border-forest transition-colors"
+            className="w-full px-3.5 py-[11px] border-2 border-divider rounded-lg font-inter text-[15px] bg-white outline-hidden focus:border-forest transition-colors"
           />
           {errors.name && <p className="text-xs text-red-600 mt-1">{errors.name.message}</p>}
         </div>
@@ -76,7 +76,7 @@ export function ContactForm() {
             id="contact-email"
             type="email"
             autoComplete="email"
-            className="w-full px-3.5 py-[11px] border-2 border-divider rounded-lg font-inter text-[15px] bg-white outline-none focus:border-forest transition-colors"
+            className="w-full px-3.5 py-[11px] border-2 border-divider rounded-lg font-inter text-[15px] bg-white outline-hidden focus:border-forest transition-colors"
           />
           {errors.email && <p className="text-xs text-red-600 mt-1">{errors.email.message}</p>}
         </div>
@@ -89,7 +89,7 @@ export function ContactForm() {
           id="contact-phone"
           type="tel"
           autoComplete="tel"
-          className="w-full px-3.5 py-[11px] border-2 border-divider rounded-lg font-inter text-[15px] bg-white outline-none focus:border-forest transition-colors"
+          className="w-full px-3.5 py-[11px] border-2 border-divider rounded-lg font-inter text-[15px] bg-white outline-hidden focus:border-forest transition-colors"
         />
       </div>
 
@@ -98,7 +98,7 @@ export function ContactForm() {
         <select
           {...register("subject")}
           id="contact-subject"
-          className="w-full px-3.5 py-[11px] border-2 border-divider rounded-lg font-inter text-[15px] bg-white outline-none focus:border-forest transition-colors appearance-none"
+          className="w-full px-3.5 py-[11px] border-2 border-divider rounded-lg font-inter text-[15px] bg-white outline-hidden focus:border-forest transition-colors appearance-none"
           defaultValue=""
         >
           <option value="" disabled>Select a subject…</option>
@@ -115,7 +115,7 @@ export function ContactForm() {
           {...register("message")}
           id="contact-message"
           rows={5}
-          className="w-full px-3.5 py-[11px] border-2 border-divider rounded-lg font-inter text-[15px] bg-white resize-y outline-none focus:border-forest transition-colors"
+          className="w-full px-3.5 py-[11px] border-2 border-divider rounded-lg font-inter text-[15px] bg-white resize-y outline-hidden focus:border-forest transition-colors"
           placeholder="Tell us what you'd like to know…"
         />
         {errors.message && <p className="text-xs text-red-600 mt-1">{errors.message.message}</p>}
@@ -127,7 +127,7 @@ export function ContactForm() {
           required
           checked={agreePrivacy}
           onChange={(e) => setAgreePrivacy(e.target.checked)}
-          className="mt-1 w-4 h-4 accent-brand flex-shrink-0"
+          className="mt-1 w-4 h-4 accent-brand shrink-0"
         />
         <span className="text-sm text-ink">
           I agree to the{" "}

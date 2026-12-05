@@ -41,15 +41,15 @@ export default async function BookingConfirmationPage({ params }: Props) {
   const isDeposit = booking.paymentType === 'DEPOSIT';
 
   return (
-    <div className="min-h-screen bg-[#F5F2EC]">
+    <div className="min-h-screen bg-bone">
       {/* Header */}
-      <header className="border-b-2 border-[#C9CFC8] bg-[#F5F2EC]">
+      <header className="border-b-2 border-divider bg-bone">
         <div className="mx-auto max-w-3xl px-6 py-4">
           <Link href="/" className="flex items-center gap-2 no-underline">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#2e8a57]">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand">
               <Mountain className="h-4 w-4 text-white" strokeWidth={1.5} />
             </div>
-            <span className="font-bold text-[#0E1310]" style={{ fontFamily: 'Georgia, serif' }}>
+            <span className="font-bold text-ink" style={{ fontFamily: 'Georgia, serif' }}>
               Summit Balkans
             </span>
           </Link>
@@ -61,7 +61,7 @@ export default async function BookingConfirmationPage({ params }: Props) {
         <div className="mb-8 flex items-center gap-3">
           <CheckCircle className="h-8 w-8 text-[#2e8a57]" />
           <div>
-            <h1 className="text-3xl font-bold text-[#0E1310]" style={{ fontFamily: 'Georgia, serif' }}>
+            <h1 className="text-3xl font-bold text-ink" style={{ fontFamily: 'Georgia, serif' }}>
               You&apos;re confirmed.
             </h1>
             <p className="text-[#0E1310]/60">
@@ -71,7 +71,7 @@ export default async function BookingConfirmationPage({ params }: Props) {
         </div>
 
         {/* Booking reference */}
-        <div className="mb-6 rounded-2xl bg-[#0E1310] p-6">
+        <div className="mb-6 rounded-2xl bg-dark p-6">
           <p className="mb-1 text-xs uppercase tracking-widest text-amber-400">
             Booking Reference
           </p>
@@ -82,38 +82,38 @@ export default async function BookingConfirmationPage({ params }: Props) {
         {/* Details grid */}
         <div className="mb-6 grid gap-4 sm:grid-cols-2">
           {tour && (
-            <div className="rounded-2xl border-2 border-[#C9CFC8] bg-white p-5">
+            <div className="rounded-2xl border-2 border-divider bg-white p-5">
               <div className="mb-3 flex items-center gap-2 text-xs uppercase tracking-wider text-[#2e8a57]">
                 <Mountain className="h-3.5 w-3.5" /> Tour
               </div>
-              <p className="font-bold text-[#0E1310]">{tour.title}</p>
+              <p className="font-bold text-ink">{tour.title}</p>
               <p className="text-sm text-[#0E1310]/50">{tour.durationDays} days</p>
             </div>
           )}
 
           {departure && (
-            <div className="rounded-2xl border-2 border-[#C9CFC8] bg-white p-5">
+            <div className="rounded-2xl border-2 border-divider bg-white p-5">
               <div className="mb-3 flex items-center gap-2 text-xs uppercase tracking-wider text-[#2e8a57]">
                 <Calendar className="h-3.5 w-3.5" /> Dates
               </div>
-              <p className="font-bold text-[#0E1310]">{String(departure.startDate).split('T')[0]}</p>
+              <p className="font-bold text-ink">{String(departure.startDate).split('T')[0]}</p>
               <p className="text-sm text-[#0E1310]/50">to {String(departure.endDate).split('T')[0]}</p>
             </div>
           )}
 
-          <div className="rounded-2xl border-2 border-[#C9CFC8] bg-white p-5">
+          <div className="rounded-2xl border-2 border-divider bg-white p-5">
             <div className="mb-3 flex items-center gap-2 text-xs uppercase tracking-wider text-[#2e8a57]">
               <Users className="h-3.5 w-3.5" /> Travellers
             </div>
-            <p className="font-bold text-[#0E1310]">
+            <p className="font-bold text-ink">
               {booking.numAdults} adult{booking.numAdults !== 1 ? 's' : ''}
               {booking.numChildren ? ` + ${booking.numChildren} child${booking.numChildren !== 1 ? 'ren' : ''}` : ''}
             </p>
           </div>
 
-          <div className="rounded-2xl border-2 border-[#C9CFC8] bg-white p-5">
+          <div className="rounded-2xl border-2 border-divider bg-white p-5">
             <div className="mb-3 text-xs uppercase tracking-wider text-[#2e8a57]">Payment</div>
-            <p className="text-2xl font-bold text-[#0E1310]">
+            <p className="text-2xl font-bold text-ink">
               €{isDeposit ? depositEur.toLocaleString() : totalEur.toLocaleString()}
             </p>
             <p className="text-sm text-[#0E1310]/50">
@@ -123,8 +123,8 @@ export default async function BookingConfirmationPage({ params }: Props) {
         </div>
 
         {/* What happens next */}
-        <div className="mb-6 rounded-2xl border-2 border-[#C9CFC8] bg-white p-6">
-          <h2 className="mb-4 text-base font-bold text-[#0E1310]">What happens next</h2>
+        <div className="mb-6 rounded-2xl border-2 border-divider bg-white p-6">
+          <h2 className="mb-4 text-base font-bold text-ink">What happens next</h2>
           <ol className="space-y-3">
             {[
               "We'll send your full pre-trip information pack within 48 hours.",
@@ -146,7 +146,7 @@ export default async function BookingConfirmationPage({ params }: Props) {
         <div className="flex flex-wrap gap-3">
           <a
             href="mailto:info@summitbalkans.com"
-            className="flex items-center gap-2 rounded-xl border-2 border-[#C9CFC8] bg-white px-5 py-3 text-sm font-medium text-[#0E1310] no-underline hover:border-[#2e8a57] transition-colors"
+            className="flex items-center gap-2 rounded-xl border-2 border-divider bg-white px-5 py-3 text-sm font-medium text-ink no-underline hover:border-[#2e8a57] transition-colors"
           >
             <Mail className="h-4 w-4 text-[#2e8a57]" /> info@summitbalkans.com
           </a>
@@ -159,7 +159,7 @@ export default async function BookingConfirmationPage({ params }: Props) {
           </a>
           <Link
             href="/"
-            className="flex items-center gap-2 rounded-xl border-2 border-[#C9CFC8] bg-white px-5 py-3 text-sm font-medium text-[#0E1310] no-underline hover:border-[#2e8a57] transition-colors"
+            className="flex items-center gap-2 rounded-xl border-2 border-divider bg-white px-5 py-3 text-sm font-medium text-ink no-underline hover:border-[#2e8a57] transition-colors"
           >
             Back to homepage
           </Link>

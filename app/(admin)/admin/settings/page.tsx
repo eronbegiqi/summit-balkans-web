@@ -53,7 +53,7 @@ export default async function SettingsPage() {
                   {row.description && <p className="text-xs text-gray-400 mb-2">{row.description}</p>}
                   {row.settingType === 'BOOLEAN' ? (
                     <select name="value" defaultValue={row.settingValue ?? 'false'}
-                      className="rounded-lg border border-gray-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-emerald-500">
+                      className="rounded-lg border border-gray-200 px-3 py-2 text-sm outline-hidden focus:ring-2 focus:ring-emerald-500">
                       <option value="true">true</option>
                       <option value="false">false</option>
                     </select>
@@ -61,7 +61,7 @@ export default async function SettingsPage() {
                     <input
                       name="value"
                       defaultValue={row.settingValue ?? ''}
-                      className="w-full rounded-lg border border-gray-200 px-3.5 py-2 text-sm outline-none focus:ring-2 focus:ring-emerald-500"
+                      className="w-full rounded-lg border border-gray-200 px-3.5 py-2 text-sm outline-hidden focus:ring-2 focus:ring-emerald-500"
                     />
                   )}
                 </div>

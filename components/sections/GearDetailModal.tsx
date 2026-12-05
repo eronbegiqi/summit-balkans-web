@@ -48,10 +48,10 @@ export function GearDetailModal({ item }: { item: GearItem }) {
             €{item.dayRate}/day
           </span>
           <div className="font-fraunces text-lg font-bold mb-1 tracking-tight">{item.name}</div>
-          <p className="text-[13px] text-ink/55 leading-[1.5] mb-3.5">{item.description.slice(0, 60)}…</p>
+          <p className="text-[13px] text-ink/55 leading-normal mb-3.5">{item.description.slice(0, 60)}…</p>
           <div className="flex gap-2 flex-wrap mb-4">
             {item.tags.map((tag) => (
-              <span key={tag} className="text-[10px] px-2 py-0.5 rounded border border-divider text-ink/45 tracking-[0.05em] uppercase">
+              <span key={tag} className="text-[10px] px-2 py-0.5 rounded-sm border border-divider text-ink/45 tracking-wider uppercase">
                 {tag}
               </span>
             ))}
@@ -69,7 +69,7 @@ export function GearDetailModal({ item }: { item: GearItem }) {
       {/* Modal overlay */}
       {open && (
         <div
-          className="fixed inset-0 z-[300] flex items-stretch sm:items-center justify-center sm:p-5 bg-dark/65 backdrop-blur-sm"
+          className="fixed inset-0 z-300 flex items-stretch sm:items-center justify-center sm:p-5 bg-dark/65 backdrop-blur-xs"
           onClick={(e) => { if (e.target === e.currentTarget) handleClose(); }}
         >
           <div
@@ -105,7 +105,7 @@ export function GearDetailModal({ item }: { item: GearItem }) {
                   <div className="flex gap-2 flex-wrap mt-4">
                     <span className="text-sm text-ink/50 mr-1">Sizes:</span>
                     {item.sizes.map((s) => (
-                      <span key={s} className="font-mono text-xs px-2 py-0.5 border border-divider rounded">{s}</span>
+                      <span key={s} className="font-mono text-xs px-2 py-0.5 border border-divider rounded-sm">{s}</span>
                     ))}
                   </div>
                 )}
@@ -123,7 +123,7 @@ export function GearDetailModal({ item }: { item: GearItem }) {
 
                 {/* Specs */}
                 <div className="mb-5">
-                  <div className="text-[11px] text-ink/40 tracking-[0.1em] uppercase mb-2.5">Specs</div>
+                  <div className="text-[11px] text-ink/40 tracking-widest uppercase mb-2.5">Specs</div>
                   {Object.entries(item.specs).map(([k, v]) => (
                     <div key={k} className="flex justify-between py-2 border-b border-divider last:border-0 text-[13px]">
                       <span className="text-ink/50">{k}</span>
@@ -134,7 +134,7 @@ export function GearDetailModal({ item }: { item: GearItem }) {
 
                 {/* Day rate calculator */}
                 <div className="bg-white border-2 border-divider rounded-xl p-4 sm:p-5 mt-5">
-                  <div className="text-[11px] text-ink/40 tracking-[0.1em] uppercase mb-3.5">Day Rate Calculator</div>
+                  <div className="text-[11px] text-ink/40 tracking-widest uppercase mb-3.5">Day Rate Calculator</div>
                   <div className="flex items-center gap-3 mb-3.5">
                     <span className="text-sm flex-1">Number of days</span>
                     <div className="flex items-center border-2 border-divider rounded-lg overflow-hidden">

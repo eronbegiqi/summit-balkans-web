@@ -89,7 +89,7 @@ export default async function BlogPostPage({
             sizes="100vw"
             className="object-cover opacity-75"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/20 to-transparent" />
+          <div className="absolute inset-0 bg-linear-to-t from-ink/80 via-ink/20 to-transparent" />
         </div>
       )}
 
@@ -105,7 +105,7 @@ export default async function BlogPostPage({
           </Link>
 
           <div className="flex items-center gap-3 mb-4">
-            <span className="text-[10px] px-2 py-0.5 rounded border border-divider text-terra tracking-[0.06em] uppercase">
+            <span className="text-[10px] px-2 py-0.5 rounded-sm border border-divider text-terra tracking-[0.06em] uppercase">
               {CATEGORY_LABELS[post.category] ?? post.category}
             </span>
             {post.readingTimeMinutes && (
@@ -148,7 +148,7 @@ export default async function BlogPostPage({
       {post.content ? (
         <div className="max-w-[760px] mx-auto px-5 md:px-10 py-12">
           <div
-            className="prose prose-md max-w-none prose-headings:font-fraunces prose-headings:tracking-tight prose-a:text-terra prose-a:no-underline hover:prose-a:underline"
+            className="prose prose-md max-w-none prose-headings:font-fraunces prose-headings:tracking-tight prose-a:text-terra prose-a:no-underline prose-a:hover:underline"
             dangerouslySetInnerHTML={{ __html: post.content }}
           />
         </div>

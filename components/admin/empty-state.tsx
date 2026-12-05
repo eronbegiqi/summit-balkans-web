@@ -1,5 +1,5 @@
 import { cn } from '@/lib/utils';
-import { Inbox } from 'lucide-react';
+import { TrayIcon } from '@phosphor-icons/react/ssr';
 
 type Props = {
   title?: string;
@@ -13,7 +13,7 @@ export function EmptyState({
   title = 'Nothing here yet',
   description = 'Items will appear here once they are created.',
   action,
-  icon: Icon = Inbox,
+  icon: Icon = TrayIcon,
   className,
 }: Props) {
   return (

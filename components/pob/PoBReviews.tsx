@@ -49,7 +49,7 @@ export async function PoBReviews() {
 
               {/* Author */}
               <div className="flex items-center gap-3 pt-4 border-t border-divider">
-                <div className="w-9 h-9 rounded-full bg-forest/10 flex items-center justify-center flex-shrink-0">
+                <div className="w-9 h-9 rounded-full bg-forest/10 flex items-center justify-center shrink-0">
                   <span className="text-[13px] font-bold text-forest">
                     {r.avatarInitial}
                   </span>

@@ -24,6 +24,8 @@ export interface PaymentReminderProps {
   paidAmount: number;
   remainingAmount: number;
   adminWhatsApp?: string;
+  /** Days until departure; the automatic reminder goes out at 37. */
+  daysUntilDeparture?: number;
 }
 
 export function PaymentReminder({
@@ -36,8 +38,9 @@ export function PaymentReminder({
   paidAmount,
   remainingAmount,
   adminWhatsApp = "38348300155",
+  daysUntilDeparture = 37,
 }: PaymentReminderProps) {
-  const previewText = `Action required — final payment of €${remainingAmount.toLocaleString()} due in 7 days · ${bookingRef}`;
+  const previewText = `Action required — final payment of €${remainingAmount.toLocaleString()} due by ${dueDate} · ${bookingRef}`;
 
   return (
     <Html>
@@ -62,7 +65,7 @@ export function PaymentReminder({
               Final payment due soon, {firstName}.
             </Heading>
             <Text style={{ color: `${brand.ink}99`, fontSize: "16px", lineHeight: "1.6", margin: "0 0 32px" }}>
-              Your trip is coming up in 37 days. Full payment is required 30 days before departure — please settle your remaining balance by <strong style={{ color: brand.ink }}>{dueDate}</strong>.
+              Your trip is coming up in {daysUntilDeparture} days. Full payment is required 30 days before departure — please settle your remaining balance by <strong style={{ color: brand.ink }}>{dueDate}</strong>.
             </Text>
           </Section>
 

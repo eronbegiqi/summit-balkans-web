@@ -1,6 +1,6 @@
 'use client';
 
-import { Plus, Trash2, GripVertical } from 'lucide-react';
+import { PlusIcon, TrashIcon, DotsSixVerticalIcon } from '@phosphor-icons/react';
 
 type RepeaterFieldProps<T extends Record<string, string>> = {
   label: string;
@@ -40,7 +40,7 @@ export function RepeaterField<T extends Record<string, string>>({
           onClick={add}
           className="flex items-center gap-1.5 rounded-lg border border-dashed border-gray-300 px-3 py-1.5 text-xs font-medium text-gray-500 transition-colors hover:border-gray-400 hover:text-gray-700"
         >
-          <Plus className="h-3.5 w-3.5" /> {addLabel}
+          <PlusIcon className="h-3.5 w-3.5" /> {addLabel}
         </button>
       </div>
 
@@ -57,7 +57,7 @@ export function RepeaterField<T extends Record<string, string>>({
                 onClick={() => remove(index)}
                 className="absolute right-3 top-3 hidden rounded-lg p-1 text-gray-400 transition-colors hover:bg-red-50 hover:text-red-500 group-hover:flex"
               >
-                <Trash2 className="h-3.5 w-3.5" />
+                <TrashIcon className="h-3.5 w-3.5" />
               </button>
 
               <div className="grid gap-3" style={{ gridTemplateColumns: fields.length > 1 ? '1fr 1fr' : '1fr' }}>
@@ -70,14 +70,14 @@ export function RepeaterField<T extends Record<string, string>>({
                         onChange={(e) => update(index, key, e.target.value)}
                         placeholder={placeholder}
                         rows={3}
-                        className="w-full resize-none rounded-lg border border-gray-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-emerald-500"
+                        className="w-full resize-none rounded-lg border border-gray-200 px-3 py-2 text-sm outline-hidden focus:ring-2 focus:ring-emerald-500"
                       />
                     ) : (
                       <input
                         value={item[key] ?? ''}
                         onChange={(e) => update(index, key, e.target.value)}
                         placeholder={placeholder}
-                        className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-emerald-500"
+                        className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm outline-hidden focus:ring-2 focus:ring-emerald-500"
                       />
                     )}
                   </div>
@@ -112,7 +112,7 @@ export function StringListField({
           onClick={() => onChange([...value, ''])}
           className="flex items-center gap-1.5 rounded-lg border border-dashed border-gray-300 px-3 py-1.5 text-xs font-medium text-gray-500 hover:border-gray-400"
         >
-          <Plus className="h-3.5 w-3.5" /> Add
+          <PlusIcon className="h-3.5 w-3.5" /> Add
         </button>
       </div>
       {value.length === 0 ? (
@@ -125,14 +125,14 @@ export function StringListField({
                 value={item}
                 onChange={(e) => onChange(value.map((v, j) => (j === i ? e.target.value : v)))}
                 placeholder={placeholder}
-                className="flex-1 rounded-lg border border-gray-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-emerald-500"
+                className="flex-1 rounded-lg border border-gray-200 px-3 py-2 text-sm outline-hidden focus:ring-2 focus:ring-emerald-500"
               />
               <button
                 type="button"
                 onClick={() => onChange(value.filter((_, j) => j !== i))}
                 className="rounded-lg p-2 text-gray-400 hover:bg-red-50 hover:text-red-500"
               >
-                <Trash2 className="h-3.5 w-3.5" />
+                <TrashIcon className="h-3.5 w-3.5" />
               </button>
             </div>
           ))}

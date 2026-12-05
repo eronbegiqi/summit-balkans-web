@@ -13,9 +13,9 @@ export function CrossBorderSection() {
               sizes="(min-width: 1024px) 50vw, 100vw"
               className="object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-ink/40 to-transparent" />
+            <div className="absolute inset-0 bg-linear-to-t from-ink/40 to-transparent" />
             <div className="absolute bottom-5 left-5 right-5">
-              <div className="bg-white/15 backdrop-blur-sm border border-white/25 rounded-xl px-4 py-3">
+              <div className="bg-white/15 backdrop-blur-xs border border-white/25 rounded-xl px-4 py-3">
                 <p className="text-[11px] text-white/80 leading-snug">
                   Čakor Pass, 1,849 m — Kosovo / Montenegro border
                 </p>
@@ -47,7 +47,7 @@ export function CrossBorderSection() {
             {/* Highlight box */}
             <div className="border-2 border-terra/30 bg-terra/5 rounded-card p-5">
               <div className="flex items-start gap-3">
-                <div className="w-6 h-6 rounded-full bg-terra/15 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <div className="w-6 h-6 rounded-full bg-terra/15 flex items-center justify-center shrink-0 mt-0.5">
                   <span className="text-terra text-xs font-bold">✓</span>
                 </div>
                 <div>
@@ -67,7 +67,7 @@ export function CrossBorderSection() {
               {["Kosovo", "Albania", "Montenegro"].map((c) => (
                 <span
                   key={c}
-                  className="text-[11px] uppercase tracking-[0.1em] bg-white border-2 border-divider text-ink/70 px-3 py-1.5 rounded-full"
+                  className="text-[11px] uppercase tracking-widest bg-white border-2 border-divider text-ink/70 px-3 py-1.5 rounded-full"
                 >
                   {c}
                 </span>

@@ -3,7 +3,7 @@
 import { useState, useTransition } from 'react';
 import Link from 'next/link';
 import { toast } from 'sonner';
-import { Wand2, X } from 'lucide-react';
+import { MagicWandIcon, XIcon, ArrowLeftIcon } from '@phosphor-icons/react';
 import { saveBlogPost } from '@/lib/actions/content';
 import { RichTextEditor } from '@/components/admin/rich-text-editor';
 import { ImageUploader } from '@/components/admin/image-uploader';
@@ -43,7 +43,7 @@ export function BlogForm({ post }: Props) {
     setTagInput('');
   }
 
-  const inputCls = 'w-full rounded-lg border border-gray-200 px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-emerald-500';
+  const inputCls = 'w-full rounded-lg border border-gray-200 px-3.5 py-2.5 text-sm outline-hidden focus:ring-2 focus:ring-emerald-500';
   const labelCls = 'mb-1.5 block text-sm font-medium text-gray-700';
 
   function save() {
@@ -68,12 +68,12 @@ export function BlogForm({ post }: Props) {
         <div className="space-y-2">
           {post && (
             <Link href="/admin/blog" className="inline-flex items-center text-sm font-medium text-gray-500 hover:text-gray-900">
-              ← Back to blog posts
+              <ArrowLeftIcon className="inline h-3 w-3 align-[-1px]" /> Back to blog posts
             </Link>
           )}
           <h1 className="text-2xl font-bold tracking-tight text-gray-900">{post ? `Edit: ${post.title}` : 'New Post'}</h1>
         </div>
-        <button onClick={save} disabled={pending} className="rounded-lg px-5 py-2 text-sm font-semibold text-white disabled:opacity-60" style={{ backgroundColor: '#2e8a57' }}>
+        <button onClick={save} disabled={pending} className="rounded-lg px-5 py-2 text-sm font-semibold text-white disabled:opacity-60" style={{ backgroundColor: 'var(--color-kumo-brand)' }}>
           {pending ? 'Saving…' : 'Save post'}
         </button>
       </div>
@@ -122,7 +122,7 @@ export function BlogForm({ post }: Props) {
                   <span key={t} className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700">
                     {t}
                     <button type="button" onClick={() => setTags((prev) => prev.filter((x) => x !== t))} aria-label={`Remove tag ${t}`}>
-                      <X className="h-3 w-3" />
+                      <XIcon className="h-3 w-3" />
                     </button>
                   </span>
                 ))}
@@ -154,12 +154,12 @@ export function BlogForm({ post }: Props) {
                   title="Estimate from content"
                   className="flex shrink-0 items-center justify-center rounded-lg border border-gray-200 px-3 text-gray-500 hover:bg-gray-50"
                 >
-                  <Wand2 className="h-4 w-4" />
+                  <MagicWandIcon className="h-4 w-4" />
                 </button>
               </div>
             </div>
             <label className="flex items-center gap-3 cursor-pointer">
-              <input type="checkbox" checked={published} onChange={(e) => setPublished(e.target.checked)} className="rounded" />
+              <input type="checkbox" checked={published} onChange={(e) => setPublished(e.target.checked)} className="rounded-sm" />
               <span className="text-sm text-gray-700">{published ? 'Published' : 'Draft'}</span>
             </label>
           </div>
@@ -171,7 +171,7 @@ export function BlogForm({ post }: Props) {
               folder="blog"
             />
           </div>
-          <button onClick={save} disabled={pending} className="w-full rounded-lg py-3 text-sm font-semibold text-white disabled:opacity-60" style={{ backgroundColor: '#2e8a57' }}>
+          <button onClick={save} disabled={pending} className="w-full rounded-lg py-3 text-sm font-semibold text-white disabled:opacity-60" style={{ backgroundColor: 'var(--color-kumo-brand)' }}>
             {pending ? 'Saving…' : 'Save post'}
           </button>
           {post && (

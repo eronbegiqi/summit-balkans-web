@@ -47,7 +47,7 @@ export default function ContactPage() {
               {/* WhatsApp card */}
               <div className="bg-[#25D366]/8 border-2 border-[#25D366]/30 rounded-card-hero p-6">
                 <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-[#25D366] flex items-center justify-center flex-shrink-0">
+                  <div className="w-12 h-12 rounded-xl bg-[#25D366] flex items-center justify-center shrink-0">
                     <MessageCircle className="w-6 h-6 text-white" strokeWidth={1.5} />
                   </div>
                   <div className="flex-1">
@@ -99,7 +99,7 @@ export default function ContactPage() {
                 const Icon = item.icon;
                 const inner = (
                   <div className="flex items-start gap-4 p-5 border-2 border-divider rounded-card bg-white hover:border-brand transition-colors group">
-                    <div className="w-10 h-10 rounded-lg bg-bone border-2 border-divider flex items-center justify-center flex-shrink-0 group-hover:border-brand/40 transition-colors">
+                    <div className="w-10 h-10 rounded-lg bg-bone border-2 border-divider flex items-center justify-center shrink-0 group-hover:border-brand/40 transition-colors">
                       <Icon className="w-4 h-4 text-brand" strokeWidth={1.5} />
                     </div>
                     <div>

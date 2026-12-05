@@ -65,7 +65,7 @@ export function CulturalSection() {
             <div className="space-y-8">
               {pillars.map(({ icon: Icon, title, desc }) => (
                 <div key={title} className="flex items-start gap-5">
-                  <div className="w-10 h-10 rounded-xl border-2 border-divider flex items-center justify-center flex-shrink-0 mt-0.5 bg-bone">
+                  <div className="w-10 h-10 rounded-xl border-2 border-divider flex items-center justify-center shrink-0 mt-0.5 bg-bone">
                     <Icon className="w-5 h-5 text-forest" strokeWidth={1.5} />
                   </div>
                   <div>

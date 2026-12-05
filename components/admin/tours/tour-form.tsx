@@ -134,7 +134,7 @@ export function TourForm({ tour, guides }: Props) {
     });
   }
 
-  const inputCls = 'w-full rounded-lg border border-gray-200 px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-emerald-500';
+  const inputCls = 'w-full rounded-lg border border-gray-200 px-3.5 py-2.5 text-sm outline-hidden focus:ring-2 focus:ring-emerald-500';
   const labelCls = 'mb-1.5 block text-sm font-medium text-gray-700';
 
   return (
@@ -159,7 +159,7 @@ export function TourForm({ tour, guides }: Props) {
             onClick={save}
             disabled={pending}
             className="rounded-lg px-5 py-2 text-sm font-semibold text-white disabled:opacity-60"
-            style={{ backgroundColor: '#2e8a57' }}
+            style={{ backgroundColor: 'var(--color-kumo-brand)' }}
           >
             {pending ? 'Saving…' : 'Save tour'}
           </button>
@@ -175,7 +175,7 @@ export function TourForm({ tour, guides }: Props) {
                 <Tabs.Trigger
                   key={tab}
                   value={tab}
-                  className="rounded-lg px-3 py-1.5 text-sm font-medium text-gray-500 transition-colors data-[state=active]:bg-white data-[state=active]:text-gray-900 data-[state=active]:shadow-sm"
+                  className="rounded-lg px-3 py-1.5 text-sm font-medium text-gray-500 transition-colors data-[state=active]:bg-white data-[state=active]:text-gray-900 data-[state=active]:shadow-xs"
                 >
                   {tab}
                 </Tabs.Trigger>
@@ -292,7 +292,7 @@ export function TourForm({ tour, guides }: Props) {
                 </div>
               </div>
               <label className="flex items-center gap-3 rounded-xl border border-gray-200 p-4 cursor-pointer">
-                <input type="checkbox" checked={isFlagship} onChange={(e) => setIsFlagship(e.target.checked)} className="rounded" />
+                <input type="checkbox" checked={isFlagship} onChange={(e) => setIsFlagship(e.target.checked)} className="rounded-sm" />
                 <div>
                   <p className="text-sm font-medium text-gray-900">Flagship tour</p>
                   <p className="text-xs text-gray-400">Highlights this tour on the homepage and in navigation</p>
@@ -396,7 +396,7 @@ export function TourForm({ tour, guides }: Props) {
                 type="checkbox"
                 checked={published}
                 onChange={(e) => setPublished(e.target.checked)}
-                className="rounded border-gray-300"
+                className="rounded-sm border-gray-300"
               />
               <span className="text-sm text-gray-700">{published ? 'Published (live)' : 'Draft (hidden)'}</span>
             </label>
@@ -406,7 +406,7 @@ export function TourForm({ tour, guides }: Props) {
             onClick={save}
             disabled={pending}
             className="w-full rounded-lg py-3 text-sm font-semibold text-white disabled:opacity-60"
-            style={{ backgroundColor: '#2e8a57' }}
+            style={{ backgroundColor: 'var(--color-kumo-brand)' }}
           >
             {pending ? 'Saving…' : 'Save tour'}
           </button>

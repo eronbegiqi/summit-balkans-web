@@ -6,10 +6,7 @@ import StarterKit from '@tiptap/starter-kit';
 import Image from '@tiptap/extension-image';
 import Link from '@tiptap/extension-link';
 import Placeholder from '@tiptap/extension-placeholder';
-import {
-  Bold, Italic, List, ListOrdered, Heading2, Heading3,
-  Link2, Minus, Undo, Redo, ImageIcon, Loader2,
-} from 'lucide-react';
+import { TextBIcon, TextItalicIcon, ListBulletsIcon, ListNumbersIcon, TextHTwoIcon, TextHThreeIcon, LinkSimpleIcon, MinusIcon, ArrowCounterClockwiseIcon, ArrowClockwiseIcon, ImageIcon, SpinnerGapIcon } from '@phosphor-icons/react';
 import { cn } from '@/lib/utils';
 
 type Props = {
@@ -36,7 +33,7 @@ export function RichTextEditor({ value, onChange, placeholder = 'Start writingâ€
     },
     editorProps: {
       attributes: {
-        class: 'prose prose-sm max-w-none min-h-[200px] px-4 py-3 focus:outline-none',
+        class: 'prose prose-sm max-w-none min-h-[200px] px-4 py-3 focus:outline-hidden',
       },
     },
   });
@@ -94,28 +91,28 @@ export function RichTextEditor({ value, onChange, placeholder = 'Start writingâ€
       {/* Toolbar */}
       <div className="flex flex-wrap items-center gap-0.5 border-b border-gray-100 px-3 py-2">
         <ToolbarButton onClick={() => editor.chain().focus().toggleBold().run()} active={editor.isActive('bold')} title="Bold">
-          <Bold className="h-4 w-4" />
+          <TextBIcon className="h-4 w-4" />
         </ToolbarButton>
         <ToolbarButton onClick={() => editor.chain().focus().toggleItalic().run()} active={editor.isActive('italic')} title="Italic">
-          <Italic className="h-4 w-4" />
+          <TextItalicIcon className="h-4 w-4" />
         </ToolbarButton>
         <div className="mx-1 h-5 w-px bg-gray-200" />
         <ToolbarButton onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()} active={editor.isActive('heading', { level: 2 })} title="Heading 2">
-          <Heading2 className="h-4 w-4" />
+          <TextHTwoIcon className="h-4 w-4" />
         </ToolbarButton>
         <ToolbarButton onClick={() => editor.chain().focus().toggleHeading({ level: 3 }).run()} active={editor.isActive('heading', { level: 3 })} title="Heading 3">
-          <Heading3 className="h-4 w-4" />
+          <TextHThreeIcon className="h-4 w-4" />
         </ToolbarButton>
         <div className="mx-1 h-5 w-px bg-gray-200" />
         <ToolbarButton onClick={() => editor.chain().focus().toggleBulletList().run()} active={editor.isActive('bulletList')} title="Bullet list">
-          <List className="h-4 w-4" />
+          <ListBulletsIcon className="h-4 w-4" />
         </ToolbarButton>
         <ToolbarButton onClick={() => editor.chain().focus().toggleOrderedList().run()} active={editor.isActive('orderedList')} title="Ordered list">
-          <ListOrdered className="h-4 w-4" />
+          <ListNumbersIcon className="h-4 w-4" />
         </ToolbarButton>
         <div className="mx-1 h-5 w-px bg-gray-200" />
         <ToolbarButton onClick={() => editor.chain().focus().setHorizontalRule().run()} title="Divider">
-          <Minus className="h-4 w-4" />
+          <MinusIcon className="h-4 w-4" />
         </ToolbarButton>
         <ToolbarButton
           onClick={() => {
@@ -125,13 +122,13 @@ export function RichTextEditor({ value, onChange, placeholder = 'Start writingâ€
           active={editor.isActive('link')}
           title="Link"
         >
-          <Link2 className="h-4 w-4" />
+          <LinkSimpleIcon className="h-4 w-4" />
         </ToolbarButton>
         <ToolbarButton
           onClick={() => imageInputRef.current?.click()}
           title="Insert image"
         >
-          {uploadingImage ? <Loader2 className="h-4 w-4 animate-spin" /> : <ImageIcon className="h-4 w-4" />}
+          {uploadingImage ? <SpinnerGapIcon className="h-4 w-4 animate-spin" /> : <ImageIcon className="h-4 w-4" />}
         </ToolbarButton>
         <input
           ref={imageInputRef}
@@ -142,10 +139,10 @@ export function RichTextEditor({ value, onChange, placeholder = 'Start writingâ€
         />
         <div className="ml-auto flex gap-0.5">
           <ToolbarButton onClick={() => editor.chain().focus().undo().run()} title="Undo">
-            <Undo className="h-4 w-4" />
+            <ArrowCounterClockwiseIcon className="h-4 w-4" />
           </ToolbarButton>
           <ToolbarButton onClick={() => editor.chain().focus().redo().run()} title="Redo">
-            <Redo className="h-4 w-4" />
+            <ArrowClockwiseIcon className="h-4 w-4" />
           </ToolbarButton>
         </div>
       </div>

@@ -104,13 +104,13 @@ function StatCounter({ value, suffix, label, decimals }: typeof stats[0]) {
   return (
     <div ref={ref} className="text-center py-6 md:py-0 md:px-10 border-b md:border-b-0 md:border-r border-white/10 last:border-0">
       <div
-        className="font-fraunces font-bold text-white leading-[1] mb-2 tracking-[-0.03em]"
+        className="font-fraunces font-bold text-white leading-none mb-2 tracking-[-0.03em]"
         style={{ fontSize: "clamp(48px, 8vw, 64px)", fontVariationSettings: "'opsz' 60" }}
       >
         {count.toFixed(decimals)}
         <sup className="text-[0.4em] ml-3">{suffix}</sup>
       </div>
-      <div className="text-xs text-white/40 tracking-[0.1em] uppercase">{label}</div>
+      <div className="text-xs text-white/40 tracking-widest uppercase">{label}</div>
     </div>
   );
 }

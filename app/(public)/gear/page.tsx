@@ -55,7 +55,7 @@ export default function GearPage() {
             >
               Rent quality gear, travel light.
             </h1>
-            <p className="text-base sm:text-lg text-white/60 leading-[1.65] mb-8 sm:mb-9 max-w-[640px]">
+            <p className="text-base sm:text-lg text-white/60 leading-[1.65] sm:leading-7 mb-8 sm:mb-9 max-w-[640px]">
               No need to haul heavy kit from home. Rent what you need in Prishtina and pick it up ready to go.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 flex-wrap">
@@ -79,7 +79,7 @@ export default function GearPage() {
             <div className="grid gap-3 sm:flex sm:gap-6 mt-7 sm:flex-wrap">
               {["Free sanitisation between rentals", "Deposit refunded on return", "Available for non-tour hikers"].map((item) => (
                 <div key={item} className="flex items-center gap-2 text-[13px] text-white/50">
-                  <Check className="w-3.5 h-3.5 text-gold flex-shrink-0" strokeWidth={2} />
+                  <Check className="w-3.5 h-3.5 text-gold shrink-0" strokeWidth={2} />
                   {item}
                 </div>
               ))}
@@ -96,7 +96,7 @@ export default function GearPage() {
                 <div className="text-gold mb-2.5">
                   <Mountain className="w-6 h-6 mx-auto" strokeWidth={1.5} />
                 </div>
-                <div className="text-[13px] font-semibold text-white mb-0.5 break-words">{item.name}</div>
+                <div className="text-[13px] font-semibold text-white mb-0.5 wrap-break-word">{item.name}</div>
                 <div className="font-fraunces text-xs text-white/40">€{item.dayRate}/day</div>
               </div>
             ))}
@@ -115,7 +115,7 @@ export default function GearPage() {
             "Deposit refunded same day",
           ].map((step, i) => (
             <div key={i} className="flex items-center gap-2.5 text-white text-sm font-medium py-2 px-4">
-              <span className="font-mono text-[11px] text-gold font-medium w-5 text-center flex-shrink-0">
+              <span className="font-mono text-[11px] text-gold font-medium w-5 text-center shrink-0">
                 {String(i + 1).padStart(2, "0")}
               </span>
               {step}
@@ -165,7 +165,7 @@ export default function GearPage() {
             ].map((step) => (
               <div key={step.num}>
                 <div
-                  className="font-fraunces font-bold text-white/10 leading-[1] mb-3.5 tracking-[-0.04em]"
+                  className="font-fraunces font-bold text-white/10 leading-none mb-3.5 tracking-[-0.04em]"
                   style={{ fontSize: "44px", fontVariationSettings: "'opsz' 60" }}
                 >
                   {step.num}

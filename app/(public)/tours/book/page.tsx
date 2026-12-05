@@ -78,7 +78,7 @@ export default async function BookPage({ searchParams }: { searchParams: Promise
   return (
     <div className="min-h-screen bg-bone">
       {/* Booking nav */}
-      <header className="fixed top-0 left-0 right-0 z-[100] h-16 px-6 md:px-10 flex items-center justify-between bg-bone border-b-2 border-divider">
+      <header className="fixed top-0 left-0 right-0 z-100 h-16 px-6 md:px-10 flex items-center justify-between bg-bone border-b-2 border-divider">
         <Link href="/" className="flex items-center no-underline md:mr-5">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/logo.svg" alt="Summit Balkans" width={148} height={36} className="h-8 w-auto" />

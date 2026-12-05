@@ -26,7 +26,7 @@ function ToggleRow({ label, description, checked, onChange, locked }: ToggleRowP
         aria-checked={checked}
         disabled={locked}
         onClick={() => onChange?.(!checked)}
-        className={`flex-shrink-0 w-10 h-6 rounded-full transition-colors duration-200 relative mt-0.5 border-none cursor-pointer overflow-hidden ${
+        className={`shrink-0 w-10 h-6 rounded-full transition-colors duration-200 relative mt-0.5 border-none cursor-pointer overflow-hidden ${
           checked ? "bg-brand" : "bg-white/15"
         } ${locked ? "opacity-50 cursor-not-allowed" : ""}`}
       >
@@ -75,7 +75,7 @@ export function CookieBanner() {
   };
 
   return (
-    <div className="cookie-banner fixed bottom-0 left-0 right-0 z-[300] bg-black backdrop-blur-sm border-t border-zinc-700">
+    <div className="cookie-banner fixed bottom-0 left-0 right-0 z-300 bg-black backdrop-blur-xs border-t border-zinc-700">
       {!showCustomize ? (
         /* Default banner */
         <div className="max-w-content mx-auto px-5 md:px-10 py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
@@ -85,7 +85,7 @@ export function CookieBanner() {
               Read our cookie policy
             </Link>
           </p>
-          <div className="flex gap-2.5 flex-shrink-0 flex-wrap">
+          <div className="flex gap-2.5 shrink-0 flex-wrap">
             <button
               onClick={() => setShowCustomize(true)}
               className="text-sm text-white/45 hover:text-white transition-colors bg-transparent border border-white/15 px-4 py-2 rounded-lg cursor-pointer"

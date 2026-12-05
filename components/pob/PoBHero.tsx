@@ -39,7 +39,7 @@ export function PoBHero({ facts }: { facts: PoBFacts }) {
       />
 
       {/* Gradient overlay — dark bottom-up */}
-      <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/55 to-ink/15 pointer-events-none" />
+      <div className="absolute inset-0 bg-linear-to-t from-ink via-ink/55 to-ink/15 pointer-events-none" />
 
       {/* Content */}
       <div className="relative z-10 max-w-content mx-auto px-5 md:px-10 w-full flex flex-col items-center text-center">
@@ -56,7 +56,7 @@ export function PoBHero({ facts }: { facts: PoBFacts }) {
         </h1>
 
         {/* Subhead */}
-        <p className="text-white/75 text-lg md:text-xl max-w-xl leading-relaxed mb-8">
+        <p className="text-white/75 text-lg md:text-xl max-w-xl leading-relaxed md:leading-7 mb-8">
           A cross-border journey through Europe's last wild mountains.
         </p>
 
@@ -69,7 +69,7 @@ export function PoBHero({ facts }: { facts: PoBFacts }) {
           ].map(({ value, label }) => (
             <div
               key={value}
-              className="flex flex-col items-center bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl px-5 py-3"
+              className="flex flex-col items-center bg-white/10 backdrop-blur-xs border border-white/20 rounded-xl px-5 py-3"
             >
               <span className="font-mono text-sm font-semibold text-white tracking-wider">
                 {value}

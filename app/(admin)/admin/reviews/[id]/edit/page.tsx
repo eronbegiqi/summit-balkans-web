@@ -3,7 +3,7 @@ import { getReviewById } from '@/lib/db/queries/reviews';
 import { getTours } from '@/lib/db/queries/tours';
 import { saveReview } from '@/lib/actions/content';
 import Link from 'next/link';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeftIcon } from '@phosphor-icons/react/ssr';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -15,14 +15,14 @@ export default async function ReviewEditPage({ params }: Props) {
   const [review, tours] = await Promise.all([getReviewById(parseInt(id)), getTours()]);
   if (!review) notFound();
 
-  const inputCls = 'w-full rounded-lg border border-gray-200 px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-emerald-500';
+  const inputCls = 'w-full rounded-lg border border-gray-200 px-3.5 py-2.5 text-sm outline-hidden focus:ring-2 focus:ring-emerald-500';
   const labelCls = 'mb-1.5 block text-sm font-medium text-gray-700';
 
   return (
     <div className="space-y-6">
       <div>
         <Link href="/admin/reviews" className="mb-4 inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-gray-700">
-          <ArrowLeft className="h-3.5 w-3.5" /> Reviews
+          <ArrowLeftIcon className="h-3.5 w-3.5" /> Reviews
         </Link>
         <h1 className="text-2xl font-bold tracking-tight text-gray-900">Edit Review</h1>
       </div>
@@ -52,7 +52,7 @@ export default async function ReviewEditPage({ params }: Props) {
             <div>
               <label className={labelCls}>Rating</label>
               <select name="rating" defaultValue={review.rating} className={inputCls}>
-                {[5,4,3,2,1].map((r) => <option key={r} value={r}>{'★'.repeat(r)} ({r})</option>)}
+                {[5,4,3,2,1].map((r) => <option key={r} value={r}>{r} {r === 1 ? 'star' : 'stars'}</option>)}
               </select>
             </div>
             <div>
@@ -76,12 +76,12 @@ export default async function ReviewEditPage({ params }: Props) {
           <div><label className={labelCls}>Short quote (shown publicly)</label><textarea name="quote" defaultValue={review.quote} rows={2} required className={`${inputCls} resize-none`} /></div>
           <div><label className={labelCls}>Full review (optional)</label><textarea name="fullReview" defaultValue={review.fullReview ?? ''} rows={4} className={`${inputCls} resize-none`} /></div>
           <label className="flex items-center gap-3 cursor-pointer">
-            <input type="checkbox" name="verified" defaultChecked={review.verified ?? false} className="rounded" />
+            <input type="checkbox" name="verified" defaultChecked={review.verified ?? false} className="rounded-sm" />
             <span className="text-sm text-gray-700">Verified booking</span>
           </label>
         </div>
         <div>
-          <button type="submit" className="w-full rounded-lg py-3 text-sm font-semibold text-white" style={{ backgroundColor: '#2e8a57' }}>Save review</button>
+          <button type="submit" className="w-full rounded-lg py-3 text-sm font-semibold text-white" style={{ backgroundColor: 'var(--color-kumo-brand)' }}>Save review</button>
         </div>
       </form>
     </div>

@@ -19,7 +19,7 @@ export function FullGallery({ images }: { images: GalleryImageListItem[] }) {
 
   return (
     <>
-      <div className="grid grid-cols-2 sm:grid-cols-4 auto-rows-[140px] sm:auto-rows-[180px] gap-3 md:gap-4 [grid-auto-flow:dense]">
+      <div className="grid grid-cols-2 sm:grid-cols-4 auto-rows-[140px] sm:auto-rows-[180px] gap-3 md:gap-4 grid-flow-dense">
         {images.map((image, index) => (
           <RevealTile key={image.id} index={index} className={spanForIndex(index)}>
             <GalleryTile image={image} index={index} onOpen={setOpenIndex} />

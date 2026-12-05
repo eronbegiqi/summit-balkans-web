@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useRef, useState } from 'react';
-import { ImageIcon, Loader2, Upload } from 'lucide-react';
+import { ImageIcon, SpinnerGapIcon, UploadSimpleIcon } from '@phosphor-icons/react';
 import { cn } from '@/lib/utils';
 
 type UploadedImage = {
@@ -96,10 +96,10 @@ export function GalleryUploader({ onUploaded, className }: Props) {
         )}
       >
         {uploading ? (
-          <Loader2 className="h-7 w-7 animate-spin text-gray-400" />
+          <SpinnerGapIcon className="h-7 w-7 animate-spin text-gray-400" />
         ) : (
           <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gray-100">
-            {dragging ? <Upload className="h-5 w-5 text-emerald-600" /> : <ImageIcon className="h-5 w-5 text-gray-400" />}
+            {dragging ? <UploadSimpleIcon className="h-5 w-5 text-emerald-600" /> : <ImageIcon className="h-5 w-5 text-gray-400" />}
           </div>
         )}
         <div className="text-center">

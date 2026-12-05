@@ -33,7 +33,7 @@ export function HomeHero() {
         </div>
 
         <h1
-          className="font-fraunces font-bold text-white leading-[1.0] tracking-[-0.03em] mb-6 max-w-[820px]"
+          className="font-fraunces font-bold text-white leading-none tracking-[-0.03em] mb-6 max-w-[820px]"
           style={{ fontSize: "clamp(52px, 7vw, 96px)", fontVariationSettings: "'opsz' 72" }}
         >
           Your journey to the heart of the Balkans.

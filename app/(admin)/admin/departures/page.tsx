@@ -1,9 +1,8 @@
-import Link from 'next/link';
+import { LinkButton } from '@cloudflare/kumo';
+import { PlusIcon } from '@phosphor-icons/react/ssr';
 import { getDepartures } from '@/lib/db/queries/departures';
-import { StatusBadge } from '@/components/admin/status-badge';
-import { EmptyState } from '@/components/admin/empty-state';
 import { toDateInputValue } from '@/lib/db/utils';
-import { CalendarDays, Plus } from 'lucide-react';
+import { DeparturesList, type DepartureRow } from '@/components/admin/departures/departures-list';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -11,63 +10,46 @@ export const revalidate = 0;
 export default async function DeparturesPage() {
   const departures = await getDepartures();
   const today = toDateInputValue(new Date());
-  const upcoming = departures.filter((d) => d.status !== 'CANCELLED' && toDateInputValue(d.endDate) >= today);
+
+  // Normalise to plain, serialisable rows. Dates arrive as Date (live DB) or
+  // string (offline snapshot) — toDateInputValue handles both.
+  const rows: DepartureRow[] = departures.map((d) => {
+    const startDate = toDateInputValue(d.startDate);
+    const endDate = toDateInputValue(d.endDate) || startDate;
+    const booked = d.bookedCount ?? 0;
+    return {
+      id: d.id,
+      tourId: d.tourId,
+      tourTitle: d.tour?.title ?? `Tour #${d.tourId}`,
+      tourSlug: d.tour?.slug ?? null,
+      tourPublished: Boolean(d.tour?.published),
+      startDate,
+      endDate,
+      capacity: d.capacity,
+      booked,
+      spotsLeft: Math.max(0, d.capacity - booked),
+      guideId: d.guideId ?? null,
+      guideName: d.guide?.name ?? null,
+      status: d.status ?? 'AVAILABLE',
+      expired: endDate !== '' && endDate < today,
+      priceEur: d.pricePerPersonEur ?? null,
+      language: d.language ?? null,
+    };
+  });
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-gray-900">Departures</h1>
-          <p className="mt-1 text-sm text-gray-500">{upcoming.length} active departures</p>
+          <h1 className="text-2xl font-semibold tracking-tight text-kumo-strong">Departures</h1>
+          <p className="mt-1 text-kumo-subtle">Scheduled dates for every tour, with seats and guides.</p>
         </div>
-        <Link href="/admin/departures/new" className="flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold text-white" style={{ backgroundColor: '#2e8a57' }}>
-          <Plus className="h-4 w-4" /> New departure
-        </Link>
+        <LinkButton href="/admin/departures/new" variant="primary" icon={<PlusIcon weight="bold" />}>
+          New departure
+        </LinkButton>
       </div>
 
-      {departures.length === 0 ? (
-        <EmptyState icon={CalendarDays} title="No departures" description="Schedule your first tour departure." />
-      ) : (
-        <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white">
-          <table className="w-full min-w-[640px] text-sm">
-            <thead>
-              <tr className="border-b border-gray-100 bg-gray-50">
-                {['Tour', 'Dates', 'Capacity', 'Booked', 'Spots left', 'Guide', 'Status', ''].map((h) => (
-                  <th key={h} className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-400">{h}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-gray-50">
-              {departures.map((d) => {
-                const spotsLeft = d.capacity - (d.bookedCount ?? 0);
-                const expired = toDateInputValue(d.endDate) < today;
-                return (
-                  <tr key={d.id} className={`hover:bg-gray-50 ${expired ? 'opacity-60' : ''}`}>
-                    <td className="px-4 py-3 font-medium text-gray-900 max-w-[180px] truncate">{d.tour.title}</td>
-                    <td className="px-4 py-3 text-gray-600 whitespace-nowrap">
-                      {toDateInputValue(d.startDate)} → {toDateInputValue(d.endDate)}
-                    </td>
-                    <td className="px-4 py-3 text-gray-500">{d.capacity}</td>
-                    <td className="px-4 py-3 text-gray-500">{d.bookedCount ?? 0}</td>
-                    <td className="px-4 py-3">
-                      <span className={`font-semibold ${spotsLeft === 0 ? 'text-red-600' : spotsLeft <= 3 ? 'text-orange-500' : 'text-emerald-700'}`}>
-                        {spotsLeft}
-                      </span>
-                    </td>
-                    <td className="px-4 py-3 text-gray-500">{d.guide?.name ?? '—'}</td>
-                    <td className="px-4 py-3">
-                      <StatusBadge status={expired ? 'EXPIRED' : (d.status ?? 'AVAILABLE')} />
-                    </td>
-                    <td className="px-4 py-3">
-                      <Link href={`/admin/departures/${d.id}`} className="text-xs font-medium text-emerald-600 hover:underline">Edit →</Link>
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-      )}
+      <DeparturesList rows={rows} today={today} />
     </div>
   );
 }

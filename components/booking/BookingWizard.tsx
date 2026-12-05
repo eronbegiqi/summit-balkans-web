@@ -13,7 +13,7 @@ const STEP_LABELS = ["Select Departure", "Travellers", "Your Details", "Review &
 
 function BookingSteps({ step }: { step: number }) {
   return (
-    <div className="fixed top-16 left-0 right-0 z-[99] bg-bone border-b-1 border-divider px-6 md:px-10">
+    <div className="fixed top-16 left-0 right-0 z-99 bg-bone border-b border-divider px-6 md:px-10">
       <div className="max-w-[1100px] mx-auto flex">
         {STEP_LABELS.map((label, i) => {
           const done = i < step;
@@ -64,6 +64,8 @@ const FALLBACK_DATES = [
   { id: "dep-004", date: "2026-07-07", endDate: "2026-07-16", guide: "Dragan M.", spots: 12, total: 12, price: 1290, low: false },
   { id: "dep-005", date: "2026-08-04", endDate: "2026-08-13", guide: "Blerim H.", spots: 5, total: 12, price: 1290, low: false },
 ];
+
+const GENERIC_BOOKING_ERROR = "Something went wrong processing your booking. Please try again or message us on WhatsApp.";
 
 type Departure = { id: string; date: string; endDate: string; guide: string; spots: number; total: number; price: number; low: boolean };
 
@@ -122,7 +124,7 @@ export function BookingWizard({
   // "Book This Tour" CTA omits the departure and starts at step 0.
   const [step, setStep] = useState(preselectedDepartureId ? 1 : 0);
   const [confirmed, setConfirmed] = useState(false);
-  const [bookingError, setBookingError] = useState(false);
+  const [bookingError, setBookingError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [availableDates, setAvailableDates] = useState<Departure[]>(serverData?.departures ?? FALLBACK_DATES);
 
@@ -207,12 +209,13 @@ export function BookingWizard({
   const submitBooking = async () => {
     if (!state.agreeTerms || !selectedDep || !detailsValid) return;
     setIsSubmitting(true);
-    setBookingError(false);
+    setBookingError(null);
     try {
       const res = await fetch("/api/book", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          tourSlug,
           departureId: selectedDep.id,
           departureDate: formatShortDate(selectedDep.date),
           returnDate: formatShortDate(selectedDep.endDate),
@@ -240,10 +243,13 @@ export function BookingWizard({
         setBookingRef(data.bookingRef);
         setConfirmed(true);
       } else {
-        setBookingError(true);
+        // Show the API's reason for availability problems (sold out, wrong date); keep
+        // the generic text for validation and server errors.
+        const readable = typeof data.error === "string" && !data.issues && res.status < 500;
+        setBookingError(readable ? data.error : GENERIC_BOOKING_ERROR);
       }
     } catch {
-      setBookingError(true);
+      setBookingError(GENERIC_BOOKING_ERROR);
     } finally {
       setIsSubmitting(false);
     }
@@ -364,9 +370,9 @@ export function BookingWizard({
                         Guide: {dep.guide} · {dep.spots}/{dep.total} spots left
                       </div>
                     </div>
-                    <div className="flex items-center gap-3 flex-shrink-0">
+                    <div className="flex items-center gap-3 shrink-0">
                       {dep.low && (
-                        <span className="text-[10px] bg-gold text-ink px-2 py-0.5 rounded font-medium">Low</span>
+                        <span className="text-[10px] bg-gold text-ink px-2 py-0.5 rounded-sm font-medium">Low</span>
                       )}
                       <div className="font-fraunces text-base font-bold">{PRICE_ON_REQUEST}</div>
                     </div>
@@ -445,13 +451,13 @@ export function BookingWizard({
                       selected ? "border-forest bg-forest/4" : "border-divider bg-white hover:border-forest/40"
                     }`}
                   >
-                    <div className={`w-5.5 h-5.5 rounded-md border-2 flex items-center justify-center flex-shrink-0 mt-0.5 transition-all ${selected ? "bg-forest border-forest" : "border-divider"}`}>
+                    <div className={`w-5.5 h-5.5 rounded-md border-2 flex items-center justify-center shrink-0 mt-0.5 transition-all ${selected ? "bg-forest border-forest" : "border-divider"}`}>
                       {selected && <Check className="w-3 h-3 text-white" strokeWidth={3} />}
                     </div>
-                    <Icon className="w-5 h-5 text-forest flex-shrink-0 mt-0.5" strokeWidth={1.5} />
+                    <Icon className="w-5 h-5 text-forest shrink-0 mt-0.5" strokeWidth={1.5} />
                     <div className="flex-1">
                       <div className="text-[15px] font-semibold mb-0.5">{addon.name}</div>
-                      <div className="text-[13px] text-ink/55 leading-[1.5]">{addon.description}</div>
+                      <div className="text-[13px] text-ink/55 leading-normal">{addon.description}</div>
                     </div>
                     <div className="font-fraunces text-xl font-bold whitespace-nowrap">
                       {formatPrice(addon.price)}<small className="font-inter text-xs font-normal text-ink/45">{unit}</small>
@@ -488,7 +494,7 @@ export function BookingWizard({
                     required={f.required}
                     value={state[f.key as keyof BookingState] as string}
                     onChange={(e) => setState((p) => ({ ...p, [f.key]: e.target.value }))}
-                    className="w-full px-3.5 py-[11px] border-2 border-divider rounded-lg font-inter text-[15px] bg-white text-ink outline-none focus:border-forest transition-colors"
+                    className="w-full px-3.5 py-[11px] border-2 border-divider rounded-lg font-inter text-[15px] bg-white text-ink outline-hidden focus:border-forest transition-colors"
                   />
                 </div>
               ))}
@@ -509,7 +515,7 @@ export function BookingWizard({
                     required
                     value={state[f.key as keyof BookingState] as string}
                     onChange={(e) => setState((p) => ({ ...p, [f.key]: e.target.value }))}
-                    className="w-full px-3.5 py-[11px] border-2 border-divider rounded-lg font-inter text-[15px] bg-white text-ink outline-none focus:border-forest transition-colors"
+                    className="w-full px-3.5 py-[11px] border-2 border-divider rounded-lg font-inter text-[15px] bg-white text-ink outline-hidden focus:border-forest transition-colors"
                   />
                 </div>
               ))}
@@ -537,7 +543,7 @@ export function BookingWizard({
                     value={opt.value}
                     checked={state.fitness === opt.value}
                     onChange={() => setState((p) => ({ ...p, fitness: opt.value }))}
-                    className="mt-0.5 accent-forest w-4 h-4 flex-shrink-0"
+                    className="mt-0.5 accent-forest w-4 h-4 shrink-0"
                   />
                   <div>
                     <div className="text-sm font-semibold mb-0.5">{opt.label}</div>
@@ -599,7 +605,7 @@ export function BookingWizard({
                   required
                   checked={state.agreeTerms}
                   onChange={(e) => setState((p) => ({ ...p, agreeTerms: e.target.checked }))}
-                  className="mt-1 w-5 h-5 accent-brand flex-shrink-0"
+                  className="mt-1 w-5 h-5 accent-brand shrink-0"
                 />
                 <span className="text-sm text-ink leading-relaxed">
                   I have read and agree to the{" "}
@@ -619,7 +625,7 @@ export function BookingWizard({
                   type="checkbox"
                   checked={state.agreeHealth}
                   onChange={(e) => setState((p) => ({ ...p, agreeHealth: e.target.checked }))}
-                  className="mt-1 w-5 h-5 accent-brand flex-shrink-0"
+                  className="mt-1 w-5 h-5 accent-brand shrink-0"
                 />
                 <span className="text-sm text-ink leading-relaxed">
                   I confirm I am physically and medically fit to participate, and I have disclosed any
@@ -643,7 +649,7 @@ export function BookingWizard({
 
             {bookingError && (
               <p className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg px-4 py-3 mb-4">
-                Something went wrong processing your booking. Please try again or message us on WhatsApp.
+                {bookingError}
               </p>
             )}
             <button
@@ -693,7 +699,7 @@ export function BookingWizard({
       {/* Sidebar summary */}
       <div className="lg:sticky lg:top-[148px] bg-white border-2 border-divider rounded-2xl overflow-hidden">
         <div className="px-6 py-5 border-b border-divider">
-          <div className="text-[11px] text-terra tracking-[0.1em] uppercase mb-1">Your booking</div>
+          <div className="text-[11px] text-terra tracking-widest uppercase mb-1">Your booking</div>
           <div className="font-fraunces text-xl font-bold">Peaks of the Balkans</div>
         </div>
         <div className="px-6 py-5 text-[13px] space-y-2">
@@ -718,7 +724,7 @@ export function BookingWizard({
             </div>
           )} */}
         </div>
-        <div className="px-6 py-4 bg-ink/[0.02] border-t border-divider">
+        <div className="px-6 py-4 bg-ink/2 border-t border-divider">
           <div className="flex justify-between font-fraunces text-xl font-bold">
             <span>Price</span>
             <span>{PRICE_ON_REQUEST}</span>
@@ -752,7 +758,7 @@ function BankRow({
   };
 
   return (
-    <div className={`flex items-center justify-between px-6 py-3.5 border-b border-divider last:border-b-0 ${highlight ? "bg-brand/[0.04]" : ""}`}>
+    <div className={`flex items-center justify-between px-6 py-3.5 border-b border-divider last:border-b-0 ${highlight ? "bg-brand/4" : ""}`}>
       <div>
         <div className="font-mono text-[10px] uppercase tracking-wider text-ink/40 mb-0.5">{label}</div>
         <div className={`font-mono text-sm font-semibold ${highlight ? "text-brand" : "text-ink"}`}>{value}</div>
@@ -761,7 +767,7 @@ function BankRow({
         <button
           onClick={copy}
           type="button"
-          className="flex items-center gap-1 text-xs text-ink/40 hover:text-brand transition-colors cursor-pointer bg-transparent border-none p-1 rounded"
+          className="flex items-center gap-1 text-xs text-ink/40 hover:text-brand transition-colors cursor-pointer bg-transparent border-none p-1 rounded-sm"
           aria-label={`Copy ${label}`}
         >
           {copied ? (

@@ -3,7 +3,7 @@
 import { useActionState, useState } from 'react';
 import { login } from '@/lib/auth/actions';
 import Image from 'next/image';
-import { Eye, EyeOff } from 'lucide-react';
+import { EyeIcon, EyeSlashIcon } from '@phosphor-icons/react';
 
 export default function LoginPage() {
   const [state, action, pending] = useActionState(
@@ -23,7 +23,7 @@ export default function LoginPage() {
         </div>
 
         {/* Card */}
-        <div className="rounded-2xl border border-gray-200 bg-white p-8 shadow-sm">
+        <div className="rounded-2xl border border-gray-200 bg-white p-8 shadow-xs">
           <h2 className="mb-6 text-lg font-semibold text-gray-900">Sign in</h2>
 
           <form action={action} className="space-y-4">
@@ -37,7 +37,7 @@ export default function LoginPage() {
                 type="email"
                 autoComplete="email"
                 required
-                className="w-full rounded-lg border border-gray-200 px-3.5 py-2.5 text-sm text-gray-900 outline-none transition-colors placeholder:text-gray-400 focus:border-transparent focus:ring-2"
+                className="w-full rounded-lg border border-gray-200 px-3.5 py-2.5 text-sm text-gray-900 outline-hidden transition-colors placeholder:text-gray-400 focus:border-transparent focus:ring-2"
                 style={{ '--tw-ring-color': '#2e8a57' } as React.CSSProperties}
                 placeholder="you@summitbalkans.com"
               />
@@ -54,7 +54,7 @@ export default function LoginPage() {
                   type={showPassword ? 'text' : 'password'}
                   autoComplete="current-password"
                   required
-                  className="w-full rounded-lg border border-gray-200 px-3.5 py-2.5 pr-10 text-sm text-gray-900 outline-none transition-colors placeholder:text-gray-400 focus:border-transparent focus:ring-2"
+                  className="w-full rounded-lg border border-gray-200 px-3.5 py-2.5 pr-10 text-sm text-gray-900 outline-hidden transition-colors placeholder:text-gray-400 focus:border-transparent focus:ring-2"
                   style={{ '--tw-ring-color': '#2e8a57' } as React.CSSProperties}
                   placeholder="••••••••"
                 />
@@ -65,7 +65,7 @@ export default function LoginPage() {
                   aria-pressed={showPassword}
                   className="absolute inset-y-0 right-0 flex w-10 items-center justify-center text-gray-400 hover:text-gray-600"
                 >
-                  {showPassword ? <EyeOff className="h-4 w-4" strokeWidth={1.5} /> : <Eye className="h-4 w-4" strokeWidth={1.5} />}
+                  {showPassword ? <EyeSlashIcon className="h-4 w-4" /> : <EyeIcon className="h-4 w-4" />}
                 </button>
               </div>
             </div>

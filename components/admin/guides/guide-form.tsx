@@ -34,7 +34,7 @@ export function GuideForm({ guide }: Props) {
   const [photoUrl, setPhotoUrl] = useState<string | null>(guide?.photoUrl ?? null);
   const [published, setPublished] = useState(guide?.published ?? false);
 
-  const inputCls = 'w-full rounded-lg border border-gray-200 px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-emerald-500';
+  const inputCls = 'w-full rounded-lg border border-gray-200 px-3.5 py-2.5 text-sm outline-hidden focus:ring-2 focus:ring-emerald-500';
   const labelCls = 'mb-1.5 block text-sm font-medium text-gray-700';
 
   function slugify(s: string) {
@@ -202,7 +202,7 @@ export function GuideForm({ guide }: Props) {
           onClick={save}
           disabled={pending}
           className="w-full rounded-lg py-3 text-sm font-semibold text-white disabled:opacity-60"
-          style={{ backgroundColor: '#2e8a57' }}
+          style={{ backgroundColor: 'var(--color-kumo-brand)' }}
         >
           {pending ? 'Saving…' : guide ? 'Save guide' : 'Create guide'}
         </button>

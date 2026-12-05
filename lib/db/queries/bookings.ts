@@ -135,3 +135,117 @@ export async function getNewBookingCount(): Promise<number> {
     return Number(row?.count ?? 0);
   }, 0);
 }
+
+// ─── Admin list (client-side search/sort/filter) ─────────────────────────────
+
+export type BookingRowRaw = {
+  id: number;
+  bookingReference: string;
+  customerId: number;
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string | null;
+  tourId: number;
+  tourTitle: string;
+  departureId: number | null;
+  departureStart: unknown;
+  departureEnd: unknown;
+  customStart: unknown;
+  numAdults: number | null;
+  numChildren: number | null;
+  totalEur: string;
+  paidAmountEur: string | null;
+  depositAmountEur: string | null;
+  paymentStatus: string | null;
+  status: string | null;
+  bookingSource: string | null;
+  createdAt: unknown;
+};
+
+/** Every booking with customer, tour and departure, for the admin list. */
+export async function getBookingRows(): Promise<BookingRowRaw[]> {
+  return cachedQuery('bookings:rows', async () => {
+    const [rows] = await db.execute(sql`
+      SELECT
+        b.id, b.booking_reference AS bookingReference, b.customer_id AS customerId,
+        c.first_name AS firstName, c.last_name AS lastName, c.email, c.phone,
+        b.tour_id AS tourId, t.title AS tourTitle,
+        b.departure_id AS departureId, d.start_date AS departureStart, d.end_date AS departureEnd,
+        b.custom_start_date AS customStart,
+        b.num_adults AS numAdults, b.num_children AS numChildren,
+        b.total_eur AS totalEur, b.paid_amount_eur AS paidAmountEur, b.deposit_amount_eur AS depositAmountEur,
+        b.payment_status AS paymentStatus, b.status, b.booking_source AS bookingSource,
+        b.created_at AS createdAt
+      FROM bookings b
+      JOIN customers c ON c.id = b.customer_id
+      LEFT JOIN tours t ON t.id = b.tour_id
+      LEFT JOIN departures d ON d.id = b.departure_id
+      ORDER BY b.created_at DESC
+    `);
+    return rows as unknown as BookingRowRaw[];
+  }, []);
+}
+
+export type TimelineEntry = {
+  id: number;
+  action: string;
+  changes: Record<string, { from: unknown; to: unknown }> | null;
+  adminName: string | null;
+  createdAt: unknown;
+};
+
+/** Activity log for one booking (status changes, emails, payments, edits), newest first. */
+export async function getBookingTimeline(bookingId: number): Promise<TimelineEntry[]> {
+  return cachedQuery(`bookings:timeline:${bookingId}`, async () => {
+    const [rows] = await db.execute(sql`
+      SELECT a.id, a.action, a.changes, u.name AS adminName, a.created_at AS createdAt
+      FROM activity_log a
+      LEFT JOIN admin_users u ON u.id = a.admin_user_id
+      WHERE a.entity_type = 'booking' AND a.entity_id = ${bookingId}
+      ORDER BY a.created_at DESC, a.id DESC
+      LIMIT 200
+    `);
+    return (rows as unknown as Array<TimelineEntry & { changes: unknown }>).map((r) => ({
+      ...r,
+      changes: typeof r.changes === 'string' ? safeParse(r.changes) : (r.changes as TimelineEntry['changes']),
+    }));
+  }, []);
+}
+
+function safeParse(s: string) {
+  try {
+    return JSON.parse(s);
+  } catch {
+    return null;
+  }
+}
+
+export type DepartureOption = {
+  id: number;
+  tourId: number;
+  tourTitle: string;
+  startDate: unknown;
+  endDate: unknown;
+  capacity: number;
+  bookedCount: number;
+  pricePerPersonEur: string | null;
+  tourPriceEur: string | null;
+  status: string;
+};
+
+/** Departures from 60 days ago onwards, for linking and creating bookings. */
+export async function getDepartureOptions(): Promise<DepartureOption[]> {
+  return cachedQuery('bookings:departureOptions', async () => {
+    const [rows] = await db.execute(sql`
+      SELECT d.id, d.tour_id AS tourId, t.title AS tourTitle, d.start_date AS startDate, d.end_date AS endDate,
+             d.capacity, COALESCE(d.booked_count, 0) AS bookedCount, d.price_per_person_eur AS pricePerPersonEur,
+             t.price_per_person_eur AS tourPriceEur, d.status
+      FROM departures d
+      JOIN tours t ON t.id = d.tour_id
+      WHERE d.start_date >= DATE_SUB(CURDATE(), INTERVAL 60 DAY)
+      ORDER BY d.start_date ASC
+    `);
+    return rows as unknown as DepartureOption[];
+  }, []);
+}

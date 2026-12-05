@@ -203,14 +203,14 @@ export default async function TourDetailPage({ params }: { params: Promise<{ slu
           sizes="100vw"
           className="object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-dark/90 via-dark/30 to-dark/10" />
+        <div className="absolute inset-0 bg-linear-to-t from-dark/90 via-dark/30 to-dark/10" />
         <div className="absolute bottom-0 left-0 right-0 max-w-content mx-auto px-6 md:px-10 pb-10">
           <div className="flex gap-2 mb-3">
-            <span className="text-[11px] font-semibold px-2 py-1 rounded tracking-[0.06em] uppercase bg-brand text-white">
+            <span className="text-[11px] font-semibold px-2 py-1 rounded-sm tracking-[0.06em] uppercase bg-brand text-white">
               {typeLabel}
             </span>
             {variantLabel && (
-              <span className="text-[11px] font-medium px-2 py-1 rounded tracking-[0.06em] uppercase bg-white/15 text-white">
+              <span className="text-[11px] font-medium px-2 py-1 rounded-sm tracking-[0.06em] uppercase bg-white/15 text-white">
                 {variantLabel}
               </span>
             )}
@@ -303,11 +303,11 @@ export default async function TourDetailPage({ params }: { params: Promise<{ slu
                           </td>
                           <td className="py-4 pr-6 whitespace-nowrap">
                             <div className="flex flex-wrap gap-1">
-                              <span className="text-[10px] font-semibold px-2 py-0.5 rounded tracking-[0.06em] uppercase bg-brand/10 text-brand">
+                              <span className="text-[10px] font-semibold px-2 py-0.5 rounded-sm tracking-[0.06em] uppercase bg-brand/10 text-brand">
                                 {typeLabel}
                               </span>
                               {variantLabel && (
-                                <span className="text-[10px] px-2 py-0.5 rounded tracking-[0.06em] uppercase bg-ink/8 text-ink/60">
+                                <span className="text-[10px] px-2 py-0.5 rounded-sm tracking-[0.06em] uppercase bg-ink/8 text-ink/60">
                                   {variantLabel}
                                 </span>
                               )}
@@ -321,7 +321,7 @@ export default async function TourDetailPage({ params }: { params: Promise<{ slu
                               <span className={`font-mono text-[11px] font-medium ${low ? "text-amber-600" : "text-forest"}`}>
                                 {spots}/{dep.capacity} spots
                                 {low && (
-                                  <span className="ml-1.5 bg-gold text-ink text-[10px] px-1.5 py-0.5 rounded font-semibold">Low</span>
+                                  <span className="ml-1.5 bg-gold text-ink text-[10px] px-1.5 py-0.5 rounded-sm font-semibold">Low</span>
                                 )}
                               </span>
                             )}
@@ -548,7 +548,7 @@ function KitList({ title, items }: { title: string; items: string[] }) {
       <ul className="list-none flex flex-col gap-2">
         {items.map((item) => (
           <li key={item} className="flex items-start gap-2 text-sm text-ink/70">
-            <span className="w-1.5 h-1.5 rounded-full bg-forest flex-shrink-0 mt-1.5" />
+            <span className="w-1.5 h-1.5 rounded-full bg-forest shrink-0 mt-1.5" />
             {item}
           </li>
         ))}
