@@ -4,6 +4,7 @@ import { SidebarTrigger } from '@/components/admin/kumo-parts';
 import { ArrowSquareOutIcon, SignOutIcon } from '@phosphor-icons/react/ssr';
 import { logout } from '@/lib/auth/actions';
 import { AdminBreadcrumbs } from './breadcrumbs';
+import { CommandMenu } from './command-menu';
 
 export async function AdminTopbar() {
   const h = await headers();
@@ -21,6 +22,7 @@ export async function AdminTopbar() {
       <AdminBreadcrumbs />
 
       <div className="ml-auto flex items-center gap-2">
+        <CommandMenu />
         <LinkButton href="/" external variant="ghost" size="sm" icon={<ArrowSquareOutIcon />} className="hidden sm:inline-flex">
           View site
         </LinkButton>

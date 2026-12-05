@@ -4,7 +4,8 @@ import { getInquiryById } from '@/lib/db/queries/inquiries';
 import { StatusBadge } from '@/components/admin/status-badge';
 import { InquiryControls } from '@/components/admin/inquiry/reply-modal';
 import { DeleteInquiryButton } from '@/components/admin/inquiry/delete-inquiry-button';
-import { ArrowLeftIcon } from '@phosphor-icons/react/ssr';
+import { ArrowLeftIcon, TicketIcon } from '@phosphor-icons/react/ssr';
+import { LinkButton } from '@cloudflare/kumo';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -68,7 +69,12 @@ export default async function InquiryDetailPage({ params }: Props) {
             </div>
             <p className="mt-1 text-sm text-gray-500">{TYPE_LABELS[inquiry.type] ?? inquiry.type} from {inquiry.name}</p>
           </div>
-          <DeleteInquiryButton inquiryId={inquiry.id} title={inquiry.subject ?? inquiry.name} redirectTo="/admin/inquiries" />
+          <div className="flex flex-wrap gap-2">
+            <LinkButton href={`/admin/bookings/new?fromInquiry=${inquiry.id}`} variant="primary" icon={<TicketIcon />}>
+              Create booking
+            </LinkButton>
+            <DeleteInquiryButton inquiryId={inquiry.id} title={inquiry.subject ?? inquiry.name} redirectTo="/admin/inquiries" />
+          </div>
         </div>
       </div>
 

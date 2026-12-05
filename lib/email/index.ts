@@ -46,11 +46,12 @@ export async function sendBookingNotificationToAdmin(
 }
 
 export async function sendBookingConfirmationToCustomer(
+  to: string,
   props: React.ComponentProps<typeof import('@/emails/BookingConfirmation').BookingConfirmation>
 ) {
   const { BookingConfirmation } = await import('@/emails/BookingConfirmation');
   return send({
-    to: props.bookingRef, // caller passes customer email explicitly
+    to,
     subject: `You're confirmed — ${props.tourName} · Ref ${props.bookingRef}`,
     react: BookingConfirmation(props) as React.ReactElement,
   });

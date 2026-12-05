@@ -48,8 +48,8 @@
     --text-color-kumo-brand: #1f6741;
     --color-kumo-focus: #2e8a57;
     --text-color-kumo-link: #1f6741;
-    /* Page canvas: a soft green-grey so white cards stand out */
-    --color-kumo-recessed: #e3e8e4;
+    /* Page canvas: a neutral light grey so white cards stand out */
+    --color-kumo-recessed: #eef0f2;
 
     /* Contrast (WCAG AA, 4.5:1 for body text) on white, striped rows and the canvas.
        Kumo's defaults for these sit at 2.6–4.5:1. Dark values are Kumo's, for the sidebar. */
@@ -86,6 +86,19 @@
     --color-kumo-line: rgb(255 255 255 / 0.14);
     --color-kumo-hairline: rgb(255 255 255 / 0.14);
   }
+}
+
+/*
+  Native selects in the admin: hide the browser arrow (it sits flush against the
+  edge) and draw a padded chevron. Unlayered so it wins over px-* utilities.
+*/
+.kumo-admin select:not([multiple], [size]) {
+  appearance: none;
+  padding-right: 2.25rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='%23525252'%3E%3Cpath d='M213.66 101.66l-80 80a8 8 0 0 1-11.32 0l-80-80a8 8 0 0 1 11.32-11.32L128 164.69l74.34-74.35a8 8 0 0 1 11.32 11.32Z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 0.875rem;
 }
 
 /*

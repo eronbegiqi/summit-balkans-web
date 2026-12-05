@@ -17,6 +17,7 @@ import {
   WarningIcon,
 } from '@phosphor-icons/react';
 import { deleteDeparture } from '@/lib/actions/departures';
+import { dotVariant } from '@/components/admin/booking/booking-meta';
 import { ConfirmDialog } from '@/components/admin/confirm-dialog';
 import { useUrlState } from '@/components/admin/list/use-url-state';
 import { clampPage, matchesSearch, sortRows, type SortDir, type SortValue } from '@/components/admin/list/sorting';
@@ -312,7 +313,7 @@ export function DeparturesList({ rows, today }: { rows: DepartureRow[]; today: s
                         {d.guideName ?? <span className="text-kumo-subtle italic">Unassigned</span>}
                       </Table.Cell>
                       <Table.Cell>
-                        <Badge variant={meta.variant} appearance="dot">
+                        <Badge variant={dotVariant(meta.variant)} appearance="dot">
                           {meta.label}
                         </Badge>
                       </Table.Cell>
