@@ -65,6 +65,8 @@ const FALLBACK_DATES = [
   { id: "dep-005", date: "2026-08-04", endDate: "2026-08-13", guide: "Blerim H.", spots: 5, total: 12, price: 1290, low: false },
 ];
 
+const GENERIC_BOOKING_ERROR = "Something went wrong processing your booking. Please try again or message us on WhatsApp.";
+
 type Departure = { id: string; date: string; endDate: string; guide: string; spots: number; total: number; price: number; low: boolean };
 
 export type BookingWizardServerData = {
@@ -122,7 +124,7 @@ export function BookingWizard({
   // "Book This Tour" CTA omits the departure and starts at step 0.
   const [step, setStep] = useState(preselectedDepartureId ? 1 : 0);
   const [confirmed, setConfirmed] = useState(false);
-  const [bookingError, setBookingError] = useState(false);
+  const [bookingError, setBookingError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [availableDates, setAvailableDates] = useState<Departure[]>(serverData?.departures ?? FALLBACK_DATES);
 
@@ -207,12 +209,13 @@ export function BookingWizard({
   const submitBooking = async () => {
     if (!state.agreeTerms || !selectedDep || !detailsValid) return;
     setIsSubmitting(true);
-    setBookingError(false);
+    setBookingError(null);
     try {
       const res = await fetch("/api/book", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          tourSlug,
           departureId: selectedDep.id,
           departureDate: formatShortDate(selectedDep.date),
           returnDate: formatShortDate(selectedDep.endDate),
@@ -240,10 +243,13 @@ export function BookingWizard({
         setBookingRef(data.bookingRef);
         setConfirmed(true);
       } else {
-        setBookingError(true);
+        // Show the API's reason for availability problems (sold out, wrong date); keep
+        // the generic text for validation and server errors.
+        const readable = typeof data.error === "string" && !data.issues && res.status < 500;
+        setBookingError(readable ? data.error : GENERIC_BOOKING_ERROR);
       }
     } catch {
-      setBookingError(true);
+      setBookingError(GENERIC_BOOKING_ERROR);
     } finally {
       setIsSubmitting(false);
     }
@@ -643,7 +649,7 @@ export function BookingWizard({
 
             {bookingError && (
               <p className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg px-4 py-3 mb-4">
-                Something went wrong processing your booking. Please try again or message us on WhatsApp.
+                {bookingError}
               </p>
             )}
             <button
