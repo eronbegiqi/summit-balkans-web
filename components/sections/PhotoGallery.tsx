@@ -35,7 +35,7 @@ export function PhotoGallery({ images }: { images: GalleryImageListItem[] }) {
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 auto-rows-[140px] sm:auto-rows-[170px] gap-3 md:gap-4 [grid-auto-flow:dense]">
+        <div className="grid grid-cols-2 sm:grid-cols-4 auto-rows-[140px] sm:auto-rows-[170px] gap-3 md:gap-4 grid-flow-dense">
           {images.map((image, index) => (
             <RevealTile key={image.id} index={index} className={spanForIndex(index)}>
               <GalleryTile image={image} index={index} onOpen={setOpenIndex} />

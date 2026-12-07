@@ -8,7 +8,7 @@ export function NewsletterOptIn({ checked, onChange }: { checked: boolean; onCha
         type="checkbox"
         checked={checked}
         onChange={(e) => onChange(e.target.checked)}
-        className="mt-1 w-4 h-4 accent-brand flex-shrink-0"
+        className="mt-1 w-4 h-4 accent-brand shrink-0"
       />
       <span className="text-sm text-ink/70">
         (Optional) Send me occasional trip news and new dates by email. You can unsubscribe at any time.

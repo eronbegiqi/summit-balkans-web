@@ -1,20 +1,10 @@
 import { db } from '@/lib/db/client';
 import { cachedQuery } from '@/lib/db/cache';
 import { inquiries, adminUsers } from '@/lib/db/schema';
-import { and, desc, eq, sql } from 'drizzle-orm';
-import type { SQL } from 'drizzle-orm';
-
-export type InquiryListItem = typeof inquiries.$inferSelect;
+import { eq, sql } from 'drizzle-orm';
 
 export type InquiryDetail = typeof inquiries.$inferSelect & {
   assignedTo: typeof adminUsers.$inferSelect | null;
-};
-
-export type InquiryFilters = {
-  type?: string;
-  status?: string;
-  page?: number;
-  pageSize?: number;
 };
 
 export type InquiryLookupResult = {
@@ -23,25 +13,33 @@ export type InquiryLookupResult = {
   error: string | null;
 };
 
-export async function getInquiries(filters: InquiryFilters = {}) {
-  const { type, status, page = 1, pageSize = 25 } = filters;
-  const offset = (page - 1) * pageSize;
+export type InquiryRowRaw = {
+  id: number;
+  type: string;
+  status: string | null;
+  name: string;
+  email: string;
+  phone: string | null;
+  subject: string | null;
+  message: string | null;
+  groupSize: number | null;
+  preferredDatesStart: unknown;
+  repliedAt: unknown;
+  createdAt: unknown;
+};
 
-  const conditions: SQL[] = [];
-  if (type) conditions.push(eq(inquiries.type, type as typeof inquiries.$inferSelect['type']));
-  if (status) conditions.push(eq(inquiries.status, status as NonNullable<typeof inquiries.$inferSelect['status']>));
-
-  const whereClause = conditions.length ? and(...conditions) : undefined;
-
-  return cachedQuery(`inquiries:list:${JSON.stringify({ type, status, page, pageSize })}`, async () => {
-    const [items, countRows] = await Promise.all([
-      db.select().from(inquiries).where(whereClause).orderBy(desc(inquiries.createdAt)).limit(pageSize).offset(offset),
-      db.select({ count: sql<number>`count(*)` }).from(inquiries).where(whereClause),
-    ]);
-
-    const total = Number(countRows[0]?.count ?? 0);
-    return { items, total, page, pageSize, totalPages: Math.ceil(total / pageSize) };
-  }, { items: [], total: 0, page, pageSize, totalPages: 0 });
+/** Every inquiry for the admin list (no IP address or user agent). */
+export async function getInquiryRows(): Promise<InquiryRowRaw[]> {
+  return cachedQuery('inquiries:rows', async () => {
+    const [rows] = await db.execute(sql`
+      SELECT id, type, status, name, email, phone, subject, LEFT(message, 400) AS message,
+             group_size AS groupSize, preferred_dates_start AS preferredDatesStart,
+             replied_at AS repliedAt, created_at AS createdAt
+      FROM inquiries
+      ORDER BY created_at DESC
+    `);
+    return rows as unknown as InquiryRowRaw[];
+  }, []);
 }
 
 export async function getInquiryById(id: number): Promise<InquiryLookupResult> {

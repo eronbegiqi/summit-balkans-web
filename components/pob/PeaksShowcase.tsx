@@ -59,9 +59,9 @@ export function PeaksShowcase() {
                   sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-ink/70 to-transparent" />
+                <div className="absolute inset-0 bg-linear-to-t from-ink/70 to-transparent" />
                 {/* Elevation badge */}
-                <div className="absolute bottom-3 right-3 bg-white/15 backdrop-blur-sm border border-white/25 rounded-lg px-2.5 py-1">
+                <div className="absolute bottom-3 right-3 bg-white/15 backdrop-blur-xs border border-white/25 rounded-lg px-2.5 py-1">
                   <span className="font-mono text-[11px] font-semibold text-white">
                     {peak.elevation}
                   </span>

@@ -217,7 +217,7 @@ export function PrivateTripsForm() {
                       type="date"
                       value={form.customFrom}
                       onChange={(e) => setForm((p) => ({ ...p, customFrom: e.target.value }))}
-                      className="w-full px-3.5 py-[11px] border-2 border-divider rounded-lg font-inter text-sm bg-white outline-none focus:border-forest transition-colors"
+                      className="w-full px-3.5 py-[11px] border-2 border-divider rounded-lg font-inter text-sm bg-white outline-hidden focus:border-forest transition-colors"
                       aria-label="From date"
                     />
                   </div>
@@ -228,7 +228,7 @@ export function PrivateTripsForm() {
                       type="date"
                       value={form.customTo}
                       onChange={(e) => setForm((p) => ({ ...p, customTo: e.target.value }))}
-                      className="w-full px-3.5 py-[11px] border-2 border-divider rounded-lg font-inter text-sm bg-white outline-none focus:border-forest transition-colors"
+                      className="w-full px-3.5 py-[11px] border-2 border-divider rounded-lg font-inter text-sm bg-white outline-hidden focus:border-forest transition-colors"
                       aria-label="To date"
                     />
                   </div>
@@ -245,7 +245,7 @@ export function PrivateTripsForm() {
                 </h3>
                 <p className="text-[15px] text-ink/50 mb-8">Private trips from 1 to 12 people.</p>
                 <div
-                  className="font-fraunces font-bold text-ink leading-[1] mb-1 tracking-[-0.04em]"
+                  className="font-fraunces font-bold text-ink leading-none mb-1 tracking-[-0.04em]"
                   style={{ fontSize: "72px", fontVariationSettings: "'opsz' 72" }}
                 >
                   {form.groupSize} <span className="text-2xl font-normal text-ink/40 font-inter">people</span>
@@ -259,7 +259,7 @@ export function PrivateTripsForm() {
                   max={12}
                   value={form.groupSize}
                   onChange={(e) => setForm((p) => ({ ...p, groupSize: parseInt(e.target.value) }))}
-                  className="w-full h-1 rounded bg-divider appearance-none accent-brand cursor-pointer"
+                  className="w-full h-1 rounded-sm bg-divider appearance-none accent-brand cursor-pointer"
                   aria-valuetext={`${form.groupSize} people`}
                 />
                 <div className="flex justify-between font-mono text-[11px] text-ink/35 mt-2">
@@ -290,7 +290,7 @@ export function PrivateTripsForm() {
                       </span>
                       <div className="px-3.5 py-3 bg-white flex items-center justify-between text-sm font-semibold">
                         {exp.label}
-                        <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-[border-color,background-color] flex-shrink-0 ${
+                        <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-[border-color,background-color] shrink-0 ${
                           form.experiences.includes(exp.id) ? "bg-forest border-forest" : "border-divider"
                         }`}>
                           {form.experiences.includes(exp.id) && (
@@ -326,7 +326,7 @@ export function PrivateTripsForm() {
                         autoComplete={f.autoComplete}
                         value={form[f.key as keyof FormState] as string}
                         onChange={(e) => { setStepError(null); setForm((p) => ({ ...p, [f.key]: e.target.value })); }}
-                        className="w-full px-3.5 py-3 border-2 border-divider rounded-lg font-inter text-[15px] bg-white outline-none focus:border-forest transition-colors"
+                        className="w-full px-3.5 py-3 border-2 border-divider rounded-lg font-inter text-[15px] bg-white outline-hidden focus:border-forest transition-colors"
                       />
                     </div>
                   ))}
@@ -337,7 +337,7 @@ export function PrivateTripsForm() {
                       value={form.notes}
                       onChange={(e) => setForm((p) => ({ ...p, notes: e.target.value }))}
                       rows={3}
-                      className="w-full px-3.5 py-3 border-2 border-divider rounded-lg font-inter text-[15px] bg-white resize-y outline-none focus:border-forest transition-colors"
+                      className="w-full px-3.5 py-3 border-2 border-divider rounded-lg font-inter text-[15px] bg-white resize-y outline-hidden focus:border-forest transition-colors"
                     />
                   </div>
                 </div>
@@ -348,7 +348,7 @@ export function PrivateTripsForm() {
                     required
                     checked={form.agreePrivacy}
                     onChange={(e) => setForm((p) => ({ ...p, agreePrivacy: e.target.checked }))}
-                    className="mt-1 w-4 h-4 accent-brand flex-shrink-0"
+                    className="mt-1 w-4 h-4 accent-brand shrink-0"
                   />
                   <span className="text-sm text-ink">
                     I agree to the{" "}
@@ -420,7 +420,7 @@ export function PrivateTripsForm() {
 
           {/* Sidebar */}
           <div className="relative lg:sticky lg:top-24 bg-dark rounded-2xl p-8 text-white">
-            <div className="text-[11px] text-white/35 tracking-[0.1em] uppercase mb-4">
+            <div className="text-[11px] text-white/35 tracking-widest uppercase mb-4">
               What&apos;s included
             </div>
             <ul className="list-none flex flex-col gap-2.5 text-sm text-white/65 mb-8">
@@ -433,14 +433,14 @@ export function PrivateTripsForm() {
                 "24-hour guide support",
               ].map((item) => (
                 <li key={item} className="flex items-center gap-2">
-                  <Check className="w-3.5 h-3.5 text-gold flex-shrink-0" strokeWidth={2} />
+                  <Check className="w-3.5 h-3.5 text-gold shrink-0" strokeWidth={2} />
                   {item}
                 </li>
               ))}
             </ul>
 
             <div className="border-t border-white/10 pt-6">
-              <div className="text-[11px] text-white/35 tracking-[0.1em] uppercase mb-3">
+              <div className="text-[11px] text-white/35 tracking-widest uppercase mb-3">
                 Indicative pricing
               </div>
               <div className="flex flex-col gap-2 text-sm text-white/50">

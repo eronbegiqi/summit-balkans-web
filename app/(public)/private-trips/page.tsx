@@ -99,7 +99,7 @@ export default function PrivateTripsPage() {
 
           {/* Process grid */}
           <div className="grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-0 relative">
-            <div className="hidden md:block absolute top-7 left-[48px] right-[calc(25%_-_48px)] h-0.5 bg-divider z-0 gap-x-10" />
+            <div className="hidden md:block absolute top-7 left-[48px] right-[calc(25%-48px)] h-0.5 bg-divider z-0 gap-x-10" />
             {steps.map((s) => (
               <div key={s.num} className="text-center relative z-10">
                 <div className="w-14 h-14 rounded-full bg-white border-2 border-divider mb-5 flex items-center justify-center font-fraunces text-[22px] font-bold hover:bg-brand hover:border-brand hover:text-white transition-all cursor-default group">
@@ -134,7 +134,7 @@ export default function PrivateTripsPage() {
                   <p className="text-[13px] text-white/50 leading-[1.55] mb-3.5">{ex.desc}</p>
                   <div className="flex gap-2 flex-wrap">
                     {ex.tags.map((tag) => (
-                      <span key={tag} className="text-[10px] px-2 py-0.5 rounded border border-white/15 text-white/50 tracking-[0.06em] uppercase">
+                      <span key={tag} className="text-[10px] px-2 py-0.5 rounded-sm border border-white/15 text-white/50 tracking-[0.06em] uppercase">
                         {tag}
                       </span>
                     ))}
@@ -156,7 +156,7 @@ export default function PrivateTripsPage() {
                 &ldquo;{r.quote}&rdquo;
               </p>
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-full bg-forest flex items-center justify-center font-fraunces text-sm font-bold text-white flex-shrink-0">
+                <div className="w-9 h-9 rounded-full bg-forest flex items-center justify-center font-fraunces text-sm font-bold text-white shrink-0">
                   {r.initial}
                 </div>
                 <div>

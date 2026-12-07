@@ -70,7 +70,7 @@ export function PoBMiniNav() {
       ref={navRef}
       aria-label="Page sections"
       className={cn(
-        "fixed left-0 right-0 z-[90] bg-bone/95 backdrop-blur-md border-b border-mist/60 transition-all duration-300",
+        "fixed left-0 right-0 z-90 bg-bone/95 backdrop-blur-md border-b border-mist/60 transition-all duration-300",
         "top-16",
         visible ? "translate-y-0 opacity-100 pointer-events-auto" : "-translate-y-full opacity-0 pointer-events-none"
       )}

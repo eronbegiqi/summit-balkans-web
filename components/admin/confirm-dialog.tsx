@@ -1,7 +1,7 @@
 'use client';
 
-import * as Dialog from '@radix-ui/react-dialog';
-import { AlertTriangle } from 'lucide-react';
+import { Button, Dialog } from '@cloudflare/kumo';
+import { WarningIcon } from '@phosphor-icons/react';
 
 type Props = {
   open: boolean;
@@ -27,48 +27,34 @@ export function ConfirmDialog({
   loading = false,
 }: Props) {
   return (
-    <Dialog.Root open={open} onOpenChange={onOpenChange}>
-      <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
-        <Dialog.Content className="fixed left-1/2 top-1/2 z-50 w-full max-w-md -translate-x-1/2 -translate-y-1/2 rounded-2xl bg-white p-6 shadow-xl data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95">
-          <div className="flex items-start gap-4">
-            {variant === 'danger' && (
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-red-100">
-                <AlertTriangle className="h-5 w-5 text-red-600" />
-              </div>
-            )}
-            <div className="flex-1">
-              <Dialog.Title className="text-base font-semibold text-gray-900">
-                {title}
-              </Dialog.Title>
-              <Dialog.Description className="mt-1.5 text-sm text-gray-500">
-                {description}
-              </Dialog.Description>
+    <Dialog.Root role="alertdialog" open={open} onOpenChange={(next) => !loading && onOpenChange(next)}>
+      <Dialog size="base" className="p-6">
+        <div className="flex items-start gap-4">
+          {variant === 'danger' && (
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-kumo-danger-tint">
+              <WarningIcon className="h-5 w-5 text-kumo-danger" weight="bold" />
             </div>
+          )}
+          <div className="flex-1">
+            <Dialog.Title className="text-lg font-semibold text-kumo-strong">{title}</Dialog.Title>
+            <Dialog.Description className="mt-1.5 text-kumo-subtle">{description}</Dialog.Description>
           </div>
+        </div>
 
-          <div className="mt-6 flex justify-end gap-3">
-            <Dialog.Close asChild>
-              <button
-                className="rounded-lg border border-gray-200 px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50"
-                disabled={loading}
-              >
+        <div className="mt-6 flex justify-end gap-2">
+          <Dialog.Close
+            disabled={loading}
+            render={(props) => (
+              <Button {...props} variant="secondary">
                 {cancelLabel}
-              </button>
-            </Dialog.Close>
-            <button
-              onClick={onConfirm}
-              disabled={loading}
-              className={`rounded-lg px-4 py-2 text-sm font-semibold text-white transition-opacity disabled:opacity-60 ${
-                variant === 'danger' ? 'bg-red-600 hover:bg-red-700' : ''
-              }`}
-              style={variant !== 'danger' ? { backgroundColor: '#2e8a57' } : undefined}
-            >
-              {loading ? 'Working…' : confirmLabel}
-            </button>
-          </div>
-        </Dialog.Content>
-      </Dialog.Portal>
+              </Button>
+            )}
+          />
+          <Button variant={variant === 'danger' ? 'destructive' : 'primary'} loading={loading} onClick={() => onConfirm()}>
+            {confirmLabel}
+          </Button>
+        </div>
+      </Dialog>
     </Dialog.Root>
   );
 }

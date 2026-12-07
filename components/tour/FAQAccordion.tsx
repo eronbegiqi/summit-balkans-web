@@ -143,7 +143,7 @@ export function FAQAccordion() {
             <span className="text-base font-medium flex-1">{item.q}</span>
             <ChevronDown
               className={cn(
-                "w-[18px] h-[18px] text-ink/35 flex-shrink-0 transition-transform duration-200",
+                "w-[18px] h-[18px] text-ink/35 shrink-0 transition-transform duration-200",
                 open === i && "rotate-180"
               )}
               strokeWidth={1.5}

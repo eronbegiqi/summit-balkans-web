@@ -9,7 +9,7 @@ export function WhatsAppFAB() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with us on WhatsApp"
-      className="wa-fab-link fixed z-50 w-14 h-14 md:w-16 md:h-16 rounded-full bg-[#25D366] text-white flex items-center justify-center hover:scale-110 active:scale-95 transition-transform duration-200 focus:outline-none focus-visible:ring-4 focus-visible:ring-[#25D366]/40"
+      className="wa-fab-link fixed z-50 w-14 h-14 md:w-16 md:h-16 rounded-full bg-[#25D366] text-white flex items-center justify-center hover:scale-110 active:scale-95 transition-transform duration-200 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-[#25D366]/40"
       style={{
         bottom: "max(1rem, env(safe-area-inset-bottom, 1rem))",
         right: "1rem",

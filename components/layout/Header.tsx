@@ -212,7 +212,7 @@ export function Header() {
     <>
       <header
         className={cn(
-          "fixed top-0 left-0 right-0 z-[100] flex items-center justify-between px-5 md:px-10",
+          "fixed top-0 left-0 right-0 z-100 flex items-center justify-between px-5 md:px-10",
           "transition-[height,background-color,border-color] duration-300 ease-out",
           // Height collapses on scroll; hero pages start taller (96px → 64px),
           // other pages are a constant 64px. Animated by CSS, not JS.
@@ -331,7 +331,7 @@ export function Header() {
         aria-modal="true"
         aria-label="Navigation menu"
         className={cn(
-          "fixed inset-0 z-[500] bg-ink flex flex-col",
+          "fixed inset-0 z-500 bg-ink flex flex-col",
           "transition-opacity duration-300",
           mobileOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         )}
@@ -383,7 +383,7 @@ export function Header() {
                   {hasSubmenu && (
                     <button
                       onClick={() => setMobileExpanded(isExpanded ? null : item.label)}
-                      className="w-9 h-9 flex items-center justify-center text-white/35 hover:text-white bg-transparent border-none cursor-pointer flex-shrink-0"
+                      className="w-9 h-9 flex items-center justify-center text-white/35 hover:text-white bg-transparent border-none cursor-pointer shrink-0"
                       aria-label={`${isExpanded ? "Collapse" : "Expand"} ${item.label} submenu`}
                     >
                       <ChevronDown

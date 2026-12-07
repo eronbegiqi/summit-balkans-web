@@ -4,10 +4,10 @@ import {
   getRecentBookings, getRecentInquiries, getUpcomingDepartures,
   getNewBookingsCount, getNewInquiriesCount,
 } from './queries/dashboard';
-import { getBookings } from './queries/bookings';
+import { getBookingRows, getDepartureOptions } from './queries/bookings';
 import { getDepartures } from './queries/departures';
-import { getCustomers } from './queries/customers';
-import { getInquiries, getInquiryCountsByType } from './queries/inquiries';
+import { getCustomerRows } from './queries/customers';
+import { getInquiryRows } from './queries/inquiries';
 import { getTours } from './queries/tours';
 import { getGearItemsWithStats, getGearUnitsWithRentals, getRentalsForCalendar, getLateRentals } from './queries/inventory';
 import { getReviews } from './queries/reviews';
@@ -34,11 +34,11 @@ export async function warmAdminCache(): Promise<void> {
     getUpcomingDepartures(),
     getNewBookingsCount(),
     getNewInquiriesCount(),
-    getBookings({}),
+    getBookingRows(),
+    getDepartureOptions(),
     getDepartures(),
-    getCustomers({}),
-    getInquiries({}),
-    getInquiryCountsByType(),
+    getCustomerRows(),
+    getInquiryRows(),
     getTours(),
     getGearItemsWithStats(),
     getGearUnitsWithRentals(),

@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { getGearUnitById } from '@/lib/db/queries/inventory';
 import { StatusBadge } from '@/components/admin/status-badge';
 import { UnitStatusSelect } from '@/components/admin/inventory/unit-status-select';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeftIcon } from '@phosphor-icons/react/ssr';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -33,7 +33,7 @@ export default async function GearUnitDetailPage({ params }: Props) {
     <div className="space-y-6">
       <div>
         <Link href="/admin/gear/inventory?view=units" className="mb-4 inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-gray-700">
-          <ArrowLeft className="h-3.5 w-3.5" /> Back to inventory
+          <ArrowLeftIcon className="h-3.5 w-3.5" /> Back to inventory
         </Link>
         <div className="flex items-center gap-3">
           <h1 className="font-mono text-2xl font-bold text-gray-900">{unit.unitCode}</h1>

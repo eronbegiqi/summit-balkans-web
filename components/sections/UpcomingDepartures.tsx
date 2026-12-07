@@ -110,7 +110,7 @@ export function UpcomingDepartures() {
             disabled={!canScrollLeft}
             aria-label="Scroll left"
             className={cn(
-              "w-12 h-12 rounded-full bg-bone/90 backdrop-blur-sm border-2 border-mist flex items-center justify-center transition-[border-color,color]",
+              "w-12 h-12 rounded-full bg-bone/90 backdrop-blur-xs border-2 border-mist flex items-center justify-center transition-[border-color,color]",
               canScrollLeft ? "text-ink hover:border-ink cursor-pointer" : "text-mist cursor-not-allowed opacity-40"
             )}
           >
@@ -121,7 +121,7 @@ export function UpcomingDepartures() {
             disabled={!canScrollRight}
             aria-label="Scroll right"
             className={cn(
-              "w-12 h-12 rounded-full bg-bone/90 backdrop-blur-sm border-2 border-mist flex items-center justify-center transition-[border-color,color]",
+              "w-12 h-12 rounded-full bg-bone/90 backdrop-blur-xs border-2 border-mist flex items-center justify-center transition-[border-color,color]",
               canScrollRight ? "text-ink hover:border-ink cursor-pointer" : "text-mist cursor-not-allowed opacity-40"
             )}
           >
@@ -134,7 +134,7 @@ export function UpcomingDepartures() {
         ref={scrollRef}
         // Inset is padding (not a spacer div) so the first card already sits on
         // its snap point: a load-time snap scroll makes Chrome drop LCP (NO_LCP).
-        className="flex gap-4 md:gap-5 overflow-x-auto pb-4 pl-4 md:pl-[max(2.5rem,_calc((100vw_-_1320px)_/_2_+_2.5rem))] snap-x snap-mandatory scroll-smooth scroll-pl-4 md:scroll-pl-[max(2.5rem,_calc((100vw_-_1320px)_/_2_+_2.5rem))]"
+        className="flex gap-4 md:gap-5 overflow-x-auto pb-4 pl-4 md:pl-[max(2.5rem,calc((100vw-1320px)/2+2.5rem))] snap-x snap-mandatory scroll-smooth scroll-pl-4 md:scroll-pl-[max(2.5rem,calc((100vw-1320px)/2+2.5rem))]"
         style={{ scrollbarWidth: "none" }}
         role="list"
         aria-label="Upcoming tour departures"
@@ -148,9 +148,9 @@ export function UpcomingDepartures() {
             >
               <div className="w-full h-[160px] md:h-[168px] bg-ink/8" />
               <div className="px-4 py-4 space-y-2">
-                <div className="h-3 bg-ink/8 rounded w-3/4" />
-                <div className="h-4 bg-ink/8 rounded w-full" />
-                <div className="h-3 bg-ink/8 rounded w-1/2" />
+                <div className="h-3 bg-ink/8 rounded-sm w-3/4" />
+                <div className="h-4 bg-ink/8 rounded-sm w-full" />
+                <div className="h-3 bg-ink/8 rounded-sm w-1/2" />
               </div>
             </div>
           ))
@@ -187,14 +187,14 @@ export function UpcomingDepartures() {
                     {countries.map((c) => (
                       <span
                         key={c}
-                        className="text-[10px] md:text-xs font-medium px-2 py-0.5 rounded border border-mist tracking-[0.06em] uppercase"
+                        className="text-[10px] md:text-xs font-medium px-2 py-0.5 rounded-sm border border-mist tracking-[0.06em] uppercase"
                       >
                         {countryFlags[c] ?? ""} {c.slice(0, 3).toUpperCase()}
                       </span>
                     ))}
                     <span
                       className={cn(
-                        "font-mono text-[10px] md:text-xs font-medium px-2 py-0.5 rounded ml-auto tracking-[0.04em]",
+                        "font-mono text-[10px] md:text-xs font-medium px-2 py-0.5 rounded-sm ml-auto tracking-[0.04em]",
                         urgent ? "bg-warning text-ink" : "bg-ink/7 text-ink"
                       )}
                     >

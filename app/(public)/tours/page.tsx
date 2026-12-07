@@ -107,7 +107,7 @@ export default function ToursPage() {
       </section>
 
       {/* Filters */}
-      <section className="sticky top-16 z-30 bg-bone/95 backdrop-blur border-b-2 border-divider">
+      <section className="sticky top-16 z-30 bg-bone/95 backdrop-blur-sm border-b-2 border-divider">
         <div className="max-w-content mx-auto px-6 md:px-10 py-3 flex flex-wrap items-center gap-3">
           {/* Type toggle */}
           <div className="flex items-center gap-1 bg-ink/5 rounded-xl p-1">
@@ -118,7 +118,7 @@ export default function ToursPage() {
                 className={cn(
                   "px-4 py-1.5 rounded-lg text-sm font-medium transition-all",
                   typeFilter === t
-                    ? "bg-white text-ink shadow-sm font-semibold"
+                    ? "bg-white text-ink shadow-xs font-semibold"
                     : "text-ink/50 hover:text-ink"
                 )}
               >
@@ -225,7 +225,7 @@ function TourCard({ tour, priority = false }: { tour: Tour; priority?: boolean }
       href={`/tours/${tour.slug}`}
       className="grid grid-cols-1 md:grid-cols-[420px_1fr] border-2 border-divider rounded-card-hero overflow-hidden bg-white no-underline hover:border-brand hover:-translate-y-0.5 transition-all duration-200 group"
     >
-      <div className="relative aspect-[16/10] md:aspect-auto md:min-h-[260px]">
+      <div className="relative aspect-16/10 md:aspect-auto md:min-h-[260px]">
         <Image
           src={getTourImage(tour)}
           alt={tour.title}
@@ -237,18 +237,18 @@ function TourCard({ tour, priority = false }: { tour: Tour; priority?: boolean }
         {/* Badges */}
         <div className="absolute top-3 left-3 flex gap-1.5">
           <span className={cn(
-            "text-[10px] font-semibold px-2 py-1 rounded tracking-[0.06em] uppercase",
+            "text-[10px] font-semibold px-2 py-1 rounded-sm tracking-[0.06em] uppercase",
             isGuided ? "bg-brand text-white" : "bg-terra text-white"
           )}>
             {isGuided ? "Guided" : "Self-Guided"}
           </span>
           {variant && (
-            <span className="text-[10px] font-medium px-2 py-1 rounded tracking-[0.06em] uppercase bg-ink/70 text-white">
+            <span className="text-[10px] font-medium px-2 py-1 rounded-sm tracking-[0.06em] uppercase bg-ink/70 text-white">
               {variant}
             </span>
           )}
           {tour.isFlagship && (
-            <span className="text-[10px] font-medium px-2 py-1 rounded tracking-[0.06em] uppercase bg-gold text-ink">
+            <span className="text-[10px] font-medium px-2 py-1 rounded-sm tracking-[0.06em] uppercase bg-gold text-ink">
               Popular
             </span>
           )}
@@ -259,7 +259,7 @@ function TourCard({ tour, priority = false }: { tour: Tour; priority?: boolean }
         <DifficultyDots level={tour.difficulty as 1 | 2 | 3 | 4 | 5} className="mb-3" />
         <h2 className="font-fraunces text-2xl md:text-3xl font-bold tracking-tight mb-2">{tour.title}</h2>
         {tour.excerpt && (
-          <p className="text-sm md:text-base text-ink/60 leading-relaxed mb-5 line-clamp-2">{tour.excerpt}</p>
+          <p className="text-sm md:text-base text-ink/60 leading-relaxed md:leading-6 mb-5 line-clamp-2">{tour.excerpt}</p>
         )}
 
         <div className="flex flex-wrap gap-2 mb-5" role="list" aria-label="Tour details">

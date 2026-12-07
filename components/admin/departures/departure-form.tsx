@@ -14,16 +14,18 @@ type Props = {
   departure: DepartureWithTour | null;
   tours: TourListItem[];
   guides: GuideListItem[];
+  /** Preselected tour for a new departure. */
+  initialTourId?: number;
 };
 
 const STATUSES = ['AVAILABLE', 'LIMITED', 'SOLD_OUT', 'CANCELLED'] as const;
 
-export function DepartureForm({ departure, tours, guides }: Props) {
+export function DepartureForm({ departure, tours, guides, initialTourId }: Props) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const [deleteOpen, setDeleteOpen] = useState(false);
 
-  const [tourId, setTourId] = useState(String(departure?.tourId ?? tours[0]?.id ?? ''));
+  const [tourId, setTourId] = useState(String(departure?.tourId ?? initialTourId ?? tours[0]?.id ?? ''));
   const [startDate, setStartDate] = useState(toDateInputValue(departure?.startDate));
   const [endDate, setEndDate] = useState(toDateInputValue(departure?.endDate));
   const [capacity, setCapacity] = useState(String(departure?.capacity ?? 12));
@@ -92,7 +94,7 @@ export function DepartureForm({ departure, tours, guides }: Props) {
     });
   }
 
-  const inputCls = 'w-full rounded-lg border border-gray-200 px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-emerald-500';
+  const inputCls = 'w-full rounded-lg border border-gray-200 px-3.5 py-2.5 text-sm outline-hidden focus:ring-2 focus:ring-emerald-500';
   const labelCls = 'mb-1.5 block text-sm font-medium text-gray-700';
 
   return (
@@ -190,7 +192,7 @@ export function DepartureForm({ departure, tours, guides }: Props) {
             onClick={save}
             disabled={pending}
             className="rounded-lg px-5 py-2 text-sm font-semibold text-white disabled:opacity-60"
-            style={{ backgroundColor: '#2e8a57' }}
+            style={{ backgroundColor: 'var(--color-kumo-brand)' }}
           >
             {pending ? 'Saving…' : 'Save departure'}
           </button>

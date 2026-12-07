@@ -81,7 +81,7 @@ export function WhereWeGo() {
                 >
                   {c.name}
                 </div>
-                <div className="text-base md:text-lg text-white/85 leading-snug">{c.tag}</div>
+                <div className="text-base md:text-lg text-white/85 leading-snug md:leading-7">{c.tag}</div>
                 <div className="flex items-center gap-1.5 text-[13px] font-semibold text-white mt-3 opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-[opacity,transform] duration-200">
                   Explore {c.name}
                   <ArrowRight className="w-4 h-4" strokeWidth={1.5} />

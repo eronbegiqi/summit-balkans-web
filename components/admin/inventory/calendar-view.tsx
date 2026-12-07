@@ -106,7 +106,7 @@ export function GearCalendarView({ rentals }: Props) {
       <div className="mt-4 flex flex-wrap gap-4 text-xs text-gray-500">
         {Object.entries(STATUS_COLORS).map(([status, color]) => (
           <span key={status} className="flex items-center gap-1.5">
-            <span className={`inline-block h-3 w-3 rounded-sm ${color}`} />
+            <span className={`inline-block h-3 w-3 rounded-xs ${color}`} />
             {status}
           </span>
         ))}

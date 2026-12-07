@@ -30,7 +30,7 @@ export function TourPageNav() {
 
   return (
     <nav
-      className="sticky top-[68px] z-[100] bg-bone border-b-2 border-divider"
+      className="sticky top-[68px] z-100 bg-bone border-b-2 border-divider"
       aria-label="Tour sections"
     >
       <div
@@ -42,7 +42,7 @@ export function TourPageNav() {
             key={s.id}
             href={`#${s.id}`}
             className={cn(
-              "flex-none px-5 py-4 text-sm font-medium no-underline border-b-[2.5px] -mb-[2px] whitespace-nowrap transition-all duration-200",
+              "flex-none px-5 py-4 text-sm font-medium no-underline border-b-[2.5px] mb-[-2px] whitespace-nowrap transition-all duration-200",
               active === s.id
                 ? "text-terra border-terra"
                 : "text-ink/50 border-transparent hover:text-ink"

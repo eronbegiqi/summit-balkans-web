@@ -38,7 +38,7 @@ export async function RelatedTrips() {
                   sizes="(min-width: 768px) 33vw, 100vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-ink/60 to-transparent" />
+                <div className="absolute inset-0 bg-linear-to-t from-ink/60 to-transparent" />
                 <div className="absolute bottom-3 left-4">
                   <span className="text-[10px] text-white/70 uppercase tracking-wider">
                     {tour.durationDays} days · {tour.tourType === "SELF_GUIDED" ? "Self-guided" : "Guided"}

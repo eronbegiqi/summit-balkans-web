@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useRef, useState } from 'react';
-import { ImageIcon, Loader2, Trash2, Upload } from 'lucide-react';
+import { ImageIcon, SpinnerGapIcon, TrashIcon, UploadSimpleIcon } from '@phosphor-icons/react';
 import { cn } from '@/lib/utils';
 
 type UploadedImage = {
@@ -85,9 +85,9 @@ export function ImageUploader({ value, onChange, folder = 'general', className }
         <button
           type="button"
           onClick={() => onChange?.(null)}
-          className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-red-600 shadow-sm transition-colors hover:bg-white"
+          className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-red-600 shadow-xs transition-colors hover:bg-white"
         >
-          <Trash2 className="h-4 w-4" />
+          <TrashIcon className="h-4 w-4" />
         </button>
       </div>
     );
@@ -109,10 +109,10 @@ export function ImageUploader({ value, onChange, folder = 'general', className }
         )}
       >
         {uploading ? (
-          <Loader2 className="h-7 w-7 animate-spin text-gray-400" />
+          <SpinnerGapIcon className="h-7 w-7 animate-spin text-gray-400" />
         ) : (
           <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gray-100">
-            {dragging ? <Upload className="h-5 w-5 text-emerald-600" /> : <ImageIcon className="h-5 w-5 text-gray-400" />}
+            {dragging ? <UploadSimpleIcon className="h-5 w-5 text-emerald-600" /> : <ImageIcon className="h-5 w-5 text-gray-400" />}
           </div>
         )}
         <div className="text-center">

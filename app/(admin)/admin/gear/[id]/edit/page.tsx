@@ -4,7 +4,7 @@ import { gearItems, gearUnits } from '@/lib/db/schema';
 import { eq, sql } from 'drizzle-orm';
 import { saveGearItem } from '@/lib/actions/content';
 import Link from 'next/link';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeftIcon, ArrowRightIcon } from '@phosphor-icons/react/ssr';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -21,14 +21,14 @@ export default async function GearItemEditPage({ params }: Props) {
   const [unitCountRow] = await db.select({ count: sql<number>`count(*)` }).from(gearUnits).where(eq(gearUnits.gearItemId, item.id));
   const currentUnitCount = Number(unitCountRow?.count ?? 0);
 
-  const inputCls = 'w-full rounded-lg border border-gray-200 px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-emerald-500';
+  const inputCls = 'w-full rounded-lg border border-gray-200 px-3.5 py-2.5 text-sm outline-hidden focus:ring-2 focus:ring-emerald-500';
   const labelCls = 'mb-1.5 block text-sm font-medium text-gray-700';
 
   return (
     <div className="space-y-6">
       <div>
         <Link href="/admin/gear" className="mb-4 inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-gray-700">
-          <ArrowLeft className="h-3.5 w-3.5" /> Gear Catalog
+          <ArrowLeftIcon className="h-3.5 w-3.5" /> Gear Catalog
         </Link>
         <h1 className="text-2xl font-bold tracking-tight text-gray-900">Edit: {item.name}</h1>
         <p className="text-sm text-gray-500">{currentUnitCount} physical units exist</p>
@@ -102,13 +102,13 @@ export default async function GearItemEditPage({ params }: Props) {
           <div className="rounded-xl border border-gray-200 bg-white p-5">
             <h3 className="mb-3 text-sm font-semibold text-gray-900">Visibility</h3>
             <label className="flex items-center gap-3 cursor-pointer">
-              <input type="checkbox" name="published" defaultChecked={item.published ?? false} className="rounded" />
+              <input type="checkbox" name="published" defaultChecked={item.published ?? false} className="rounded-sm" />
               <span className="text-sm text-gray-700">{item.published ? 'Published (live)' : 'Draft (hidden)'}</span>
             </label>
           </div>
-          <button type="submit" className="w-full rounded-lg py-3 text-sm font-semibold text-white" style={{ backgroundColor: '#2e8a57' }}>Save item</button>
+          <button type="submit" className="w-full rounded-lg py-3 text-sm font-semibold text-white" style={{ backgroundColor: 'var(--color-kumo-brand)' }}>Save item</button>
           <Link href={`/admin/gear/inventory?view=units&item=${item.id}`} className="block w-full rounded-lg border border-gray-200 py-2.5 text-center text-sm text-gray-600 hover:bg-gray-50">
-            Manage {currentUnitCount} units →
+            Manage {currentUnitCount} units <ArrowRightIcon className="inline h-3 w-3 align-[-1px]" />
           </Link>
         </div>
       </form>

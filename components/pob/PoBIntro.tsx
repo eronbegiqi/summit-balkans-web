@@ -57,7 +57,7 @@ export function PoBIntro({ facts }: { facts: PoBFacts }) {
               <div className="divide-y divide-divider">
                 {stats.map(({ label, value }) => (
                   <div key={label} className="px-6 py-4 flex justify-between items-baseline gap-4">
-                    <span className="text-[11px] uppercase tracking-[0.1em] text-ink/45 shrink-0">
+                    <span className="text-[11px] uppercase tracking-widest text-ink/45 shrink-0">
                       {label}
                     </span>
                     <span className="font-mono text-sm font-semibold text-ink text-right">

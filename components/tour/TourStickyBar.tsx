@@ -27,7 +27,7 @@ export function TourStickyBar({ tour, nextDep }: TourStickyBarProps) {
 
   return (
     <div
-      className={`fixed bottom-0 left-0 right-0 z-[150] bg-dark border-t border-white/10 px-10 py-3.5 flex items-center justify-between gap-6 transition-transform duration-300 ${
+      className={`fixed bottom-0 left-0 right-0 z-150 bg-dark border-t border-white/10 px-10 py-3.5 flex items-center justify-between gap-6 transition-transform duration-300 ${
         visible ? "translate-y-0" : "translate-y-full"
       }`}
     >

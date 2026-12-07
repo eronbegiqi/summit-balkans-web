@@ -29,7 +29,7 @@ export function UnitStatusSelect({ unitId, currentStatus }: { unitId: number; cu
       value={currentStatus}
       onChange={onChange}
       disabled={pending}
-      className={`rounded-md border-0 px-2 py-1 text-xs font-medium outline-none focus:ring-2 focus:ring-emerald-500 disabled:opacity-60 ${STATUS_COLORS[currentStatus as Status] ?? 'text-gray-600 bg-gray-100'}`}
+      className={`rounded-md border-0 px-2 py-1 text-xs font-medium outline-hidden focus:ring-2 focus:ring-emerald-500 disabled:opacity-60 ${STATUS_COLORS[currentStatus as Status] ?? 'text-gray-600 bg-gray-100'}`}
     >
       <option value="AVAILABLE">AVAILABLE</option>
       <option value="RENTED">RENTED</option>

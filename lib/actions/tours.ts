@@ -38,9 +38,9 @@ export async function toggleTourPublished(id: number, published: boolean) {
   revalidatePath(`/admin/tours/${id}/edit`);
 }
 
-export async function deleteTour(id: number) {
+export async function deleteTour(id: number, options: { redirect?: boolean } = {}) {
   await requireAdmin();
   await db.delete(tours).where(eq(tours.id, id));
   revalidatePath('/admin/tours');
-  redirect('/admin/tours');
+  if (options.redirect !== false) redirect('/admin/tours');
 }

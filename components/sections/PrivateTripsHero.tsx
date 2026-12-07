@@ -20,7 +20,7 @@ export function PrivateTripsHero() {
         sizes="100vw"
         className="object-cover object-center"
       />
-      <div className="absolute inset-0 bg-gradient-to-br from-dark/80 via-dark/55 to-dark/75" />
+      <div className="absolute inset-0 bg-linear-to-br from-dark/80 via-dark/55 to-dark/75" />
 
       <div
         className="relative z-10 max-w-content mx-auto px-6 sm:px-8 lg:px-10 pt-[68px] w-full grid grid-cols-1 lg:grid-cols-[1fr_420px] items-center gap-20"
@@ -31,7 +31,7 @@ export function PrivateTripsHero() {
             Private &amp; Custom Trips
           </div>
           <h1
-            className="font-fraunces font-bold text-white leading-[1.0] tracking-[-0.03em] mb-6"
+            className="font-fraunces font-bold text-white leading-none tracking-[-0.03em] mb-6"
             style={{ fontSize: "clamp(48px, 6vw, 84px)", fontVariationSettings: "'opsz' 72" }}
           >
             Your group. Your route. Your pace.
@@ -67,7 +67,7 @@ export function PrivateTripsHero() {
               key={card.label}
               className="bg-dark/55 backdrop-blur-xl border border-white/10 rounded-xl p-5"
             >
-              <div className="text-[10px] text-white/40 tracking-[0.1em] uppercase mb-1.5">
+              <div className="text-[10px] text-white/40 tracking-widest uppercase mb-1.5">
                 {card.label}
               </div>
               <div className="font-fraunces text-lg font-bold text-white mb-0.5">{card.value}</div>

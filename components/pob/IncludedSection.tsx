@@ -16,7 +16,7 @@ function Lists({ included, notIncluded }: { included: string[]; notIncluded: str
             <ul className="space-y-3">
               {included.map((item) => (
                 <li key={item} className="flex items-start gap-3 text-sm text-ink/75">
-                  <Check className="w-4 h-4 text-brand flex-shrink-0 mt-0.5" strokeWidth={2} />
+                  <Check className="w-4 h-4 text-brand shrink-0 mt-0.5" strokeWidth={2} />
                   {item}
                 </li>
               ))}
@@ -34,7 +34,7 @@ function Lists({ included, notIncluded }: { included: string[]; notIncluded: str
             <ul className="space-y-3">
               {notIncluded.map((item) => (
                 <li key={item} className="flex items-start gap-3 text-sm text-ink/55">
-                  <X className="w-4 h-4 text-ink/30 flex-shrink-0 mt-0.5" strokeWidth={2} />
+                  <X className="w-4 h-4 text-ink/30 shrink-0 mt-0.5" strokeWidth={2} />
                   {item}
                 </li>
               ))}
