@@ -1,6 +1,7 @@
 "use client";
 
 import { PRICE_ON_REQUEST } from "@/lib/constants";
+import { differenceInCalendarDays, parseISO } from "date-fns";
 import { useEffect, useMemo, useState } from "react";
 import { BookingPolicySummary } from "@/components/booking/BookingPolicySummary";
 import { SpotsBadge } from "@/components/ui/SpotsBadge";
@@ -15,6 +16,7 @@ interface DepartureRow {
   bookedCount: number | null;
   pricePerPersonEur: string | null;
   tourSlug: string;
+  tourTitle: string;
   guideName: string | null;
   guidedPriceEur: string | null;
 }
@@ -27,7 +29,7 @@ export function PoBDepartures({ fromPriceEur }: { fromPriceEur: number }) {
     let mounted = true;
     const today = new Date().toISOString().split("T")[0];
 
-    fetch("/api/public/departures?limit=50")
+    fetch("/api/public/departures?limit=200")
       .then((response) => response.json())
       .then((data) => {
         const rows = Array.isArray(data) ? data : (data.departures ?? []);
@@ -123,9 +125,14 @@ export function PoBDepartures({ fromPriceEur }: { fromPriceEur: number }) {
                     <div className="font-fraunces text-base font-semibold">
                       {formatDateRange(dep.startDate, dep.endDate)}
                     </div>
-                    <div className="font-mono text-[11px] text-ink/40 mt-0.5">10 days</div>
+                    <div className="text-sm text-ink/70">{dep.tourTitle.replace(/^Peaks of the Balkans\s*–\s*/, "")}</div>
+                    <div className="font-mono text-[11px] text-ink/40 mt-0.5">
+                      {differenceInCalendarDays(parseISO(dep.endDate), parseISO(dep.startDate)) + 1} days
+                    </div>
                   </div>
-                  <div className="text-sm text-ink/70">{dep.guideName ?? "Local guide"}</div>
+                  <div className="text-sm text-ink/70">
+                    {dep.tourSlug.endsWith("self-guided") ? "Self-guided" : dep.guideName ?? "Local guide"}
+                  </div>
                   <div>
                     <SpotsBadge spotsLeft={spotsLeft} spotsTotal={dep.capacity} />
                   </div>
@@ -135,7 +142,7 @@ export function PoBDepartures({ fromPriceEur }: { fromPriceEur: number }) {
                       <span className="text-[11px] text-ink/35 uppercase tracking-wider">Sold Out</span>
                     ) : (
                       <Link
-                        href="/tours/book"
+                        href={`/tours/book?tour=${dep.tourSlug}&departure=${dep.id}`}
                         className="inline-block bg-brand text-white text-[13px] font-semibold px-5 py-2.5 rounded-lg no-underline hover:bg-brand/90 transition-colors whitespace-nowrap"
                       >
                         Reserve Spot
@@ -149,7 +156,7 @@ export function PoBDepartures({ fromPriceEur }: { fromPriceEur: number }) {
         </div>
 
         <p className="mt-4 text-[12px] text-ink/40 text-center">
-          Prices include guide, accommodation, daily breakfast & dinner, border permits, and all national park fees.
+          What&apos;s included differs between guided and self-guided tours. See the lists below.
         </p>
       </div>
     </section>
