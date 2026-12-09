@@ -15,6 +15,9 @@ import { parseJsonField } from "@/lib/db/utils";
 import { Clock, Mountain, Users, ArrowRight, MapPin, CheckCircle2, XCircle, Calendar, Backpack } from "lucide-react";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getPublishedTourCards } from "@/lib/db/queries/tours";
+import { getTrailByTourId } from "@/lib/db/queries/trails";
+import { hasTrack } from "@/lib/trails/geo";
+import { TrailExplorer } from "@/components/trails/TrailExplorer";
 import { SITE_URL, brandTitle, clampAtWord, breadcrumbJsonLd, faqJsonLd, ogBase, toISODate } from "@/lib/seo";
 
 export const revalidate = 300;
@@ -84,6 +87,8 @@ async function getTour(slug: string) {
     highlights: parseJsonField<string[]>(s.highlights, []),
   }));
 
+  const trail = await getTrailByTourId(tour.id);
+
   const tourReviews = await db
     .select({ rating: reviews.rating })
     .from(reviews)
@@ -97,7 +102,7 @@ async function getTour(slug: string) {
         }
       : null;
 
-  return { tour: { ...parsedTour, guide }, stages: parsedStages, departures: tourDepartures, rating };
+  return { tour: { ...parsedTour, guide }, stages: parsedStages, departures: tourDepartures, rating, trail: hasTrack(trail) ? trail : null };
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -127,7 +132,7 @@ export default async function TourDetailPage({ params }: { params: Promise<{ slu
   const data = await getTour(slug);
   if (!data) notFound();
 
-  const { tour, stages, departures: deps, rating } = data;
+  const { tour, stages, departures: deps, rating, trail } = data;
   const isGuided = tour.tourType !== "SELF_GUIDED";
   const includedList = isGuided ? GUIDED_INCLUDED : SELF_GUIDED_INCLUDED;
   const notIncludedList = isGuided ? GUIDED_NOT_INCLUDED : SELF_GUIDED_NOT_INCLUDED;
@@ -252,6 +257,9 @@ export default async function TourDetailPage({ params }: { params: Promise<{ slu
               />
             </section>
           )}
+
+          {/* Interactive 3D trail map */}
+          {trail && <TrailExplorer trail={trail} title={tour.title} slug={tour.slug} days={tour.durationDays} />}
 
           {/* Guided vs Self-Guided comparison
           {tour.selfGuidedPriceEur && (

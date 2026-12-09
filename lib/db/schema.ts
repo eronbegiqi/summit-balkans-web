@@ -16,6 +16,7 @@ import {
   varchar,
 } from 'drizzle-orm/mysql-core';
 import { relations } from 'drizzle-orm';
+import type { TourTrail } from '@/lib/trails/types';
 
 // ─── 1. ADMIN USERS ──────────────────────────────────────────────────────────
 
@@ -546,6 +547,16 @@ export const galleryImages = mysqlTable(
     index('idx_gallery_published').on(t.published),
   ]
 );
+
+// ─── 20. TOUR TRAILS (3D map: GPX track, stages, points of interest) ────────
+// One JSON document per tour (see lib/trails/types.ts → TourTrail). Kept out of
+// `tours` so the hot tour queries don't haul thousands of coordinates around.
+
+export const tourTrails = mysqlTable('tour_trails', {
+  tourId: bigint('tour_id', { mode: 'number' }).primaryKey().references(() => tours.id, { onDelete: 'cascade' }),
+  data: json('data').$type<TourTrail>().notNull(),
+  updatedAt: timestamp('updated_at').defaultNow().onUpdateNow().notNull(),
+});
 
 // ─── RELATIONS ────────────────────────────────────────────────────────────────
 
