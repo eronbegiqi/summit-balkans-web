@@ -1,9 +1,8 @@
 "use client";
 
-import { PRICE_ON_REQUEST } from "@/lib/constants";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { formatDateRange } from "@/lib/utils";
+import { formatPrice, formatDateRange } from "@/lib/utils";
 import type { Tour, Departure } from "@/lib/types";
 
 interface TourStickyBarProps {
@@ -45,12 +44,13 @@ export function TourStickyBar({ tour, nextDep }: TourStickyBarProps) {
       </div>
 
       <div className="font-fraunces text-[28px] font-bold text-white whitespace-nowrap">
-        {PRICE_ON_REQUEST}
+        {formatPrice(tour.priceFrom)}{" "}
+        <small className="font-inter text-sm font-normal text-white/40">/ person</small>
       </div>
 
       <div className="flex gap-2.5">
         <Link
-          href="/tours/book"
+          href="/tours"
           className="bg-terra text-white px-5 py-2.5 rounded-lg font-semibold text-[13px] no-underline hover:opacity-88 transition-opacity"
         >
           Book Now
