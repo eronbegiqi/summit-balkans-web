@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { pageSeo } from "@/lib/seo";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { ChevronLeft, Lock } from "lucide-react";
 import { BookingWizard, type BookingWizardServerData } from "@/components/booking/BookingWizard";
 import { db } from "@/lib/db/client";
@@ -74,6 +75,8 @@ export default async function BookPage({ searchParams }: { searchParams: Promise
   const slug = params.tour?.trim() || "peaks-of-the-balkans";
   const preselectedDepartureId = params.departure?.trim() || null;
   const serverData = await getBookingServerData(slug);
+  // Without a real tour the wizard would show placeholder dates and prices.
+  if (!serverData) redirect("/tours");
 
   return (
     <div className="min-h-screen bg-bone">
