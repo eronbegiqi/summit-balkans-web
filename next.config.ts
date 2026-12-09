@@ -9,9 +9,12 @@ const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://www.googletagmanager.com https://va.vercel-scripts.com https://vercel.live`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://images.unsplash.com https://pub-84f4670fd13a4a1e978382d986a3ecad.r2.dev https://media.summitbalkans.com https://summitbalkans.com https://picsum.photos https://fastly.picsum.photos https://*.basemaps.cartocdn.com https://unpkg.com https://*.google-analytics.com https://*.googletagmanager.com https://vercel.live https://vercel.com",
+  "img-src 'self' data: blob: https://images.unsplash.com https://pub-84f4670fd13a4a1e978382d986a3ecad.r2.dev https://media.summitbalkans.com https://summitbalkans.com https://picsum.photos https://fastly.picsum.photos https://*.basemaps.cartocdn.com https://unpkg.com https://server.arcgisonline.com https://*.tile.opentopomap.org https://tile.openstreetmap.org https://s3.amazonaws.com https://*.google-analytics.com https://*.googletagmanager.com https://vercel.live https://vercel.com",
   "font-src 'self' data:",
-  "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://va.vercel-scripts.com https://vercel.live",
+  // MapLibre runs its tile workers from blob: URLs.
+  "worker-src 'self' blob:",
+  // Trail maps: base-map tiles, terrain tiles (also read for elevations) and BRouter path snapping.
+  "connect-src 'self' https://server.arcgisonline.com https://*.tile.opentopomap.org https://tile.openstreetmap.org https://s3.amazonaws.com https://brouter.de https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://va.vercel-scripts.com https://vercel.live",
   "frame-src https://www.google.com https://vercel.live",
   "frame-ancestors 'self'",
   "object-src 'none'",

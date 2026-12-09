@@ -320,3 +320,21 @@
   /* Stroke 1.5 everywhere */
   svg { stroke-width: 1.5; }
 }
+
+/* Trail map popups (components/trails) */
+.trail-popup .maplibregl-popup-content {
+  padding: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(14, 19, 16, 0.3);
+}
+.trail-popup .maplibregl-popup-close-button {
+  width: 26px;
+  height: 26px;
+  right: 6px;
+  top: 6px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.9);
+  font-size: 18px;
+  line-height: 1;
+}

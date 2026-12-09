@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useTransition } from 'react';
+import dynamic from 'next/dynamic';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
 import * as Tabs from '@radix-ui/react-tabs';
@@ -12,14 +13,22 @@ import { ConfirmDialog } from '@/components/admin/confirm-dialog';
 import { parseJsonField } from '@/lib/db/utils';
 import type { TourWithGuide } from '@/lib/db/queries/tours';
 import type { GuideListItem } from '@/lib/db/queries/guides';
+import { EMPTY_TRAIL, type TourTrail } from '@/lib/trails/types';
+
+// The map editor pulls in maplibre-gl; load it only when the tab is opened.
+const TrailEditor = dynamic(() => import('@/components/trails/TrailEditor').then((m) => m.TrailEditor), {
+  ssr: false,
+  loading: () => <div className="grid h-[58vh] min-h-[340px] place-items-center rounded-xl border border-gray-200 text-sm text-gray-400">Loading map editor…</div>,
+});
 
 type Props = {
   tour: TourWithGuide | null;
   guides: GuideListItem[];
+  trail?: TourTrail | null;
 };
 
 const TABS = [
-  'Basics', 'Location', 'Logistics', 'Pricing', 'Itinerary',
+  'Basics', 'Location', 'Trail map', 'Logistics', 'Pricing', 'Itinerary',
   'What\'s Included', 'Kit Lists', 'Media', 'Guide', 'FAQ', 'SEO',
 ];
 
@@ -27,10 +36,15 @@ function slugify(str: string) {
   return str.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 }
 
-export function TourForm({ tour, guides }: Props) {
+export function TourForm({ tour, guides, trail: initialTrail }: Props) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const [deleteOpen, setDeleteOpen] = useState(false);
+  const [tab, setTab] = useState('Basics');
+  const [trailOpened, setTrailOpened] = useState(false);
+  const [trail, setTrail] = useState<TourTrail>(initialTrail ?? EMPTY_TRAIL);
+  // Only send the trail when it was edited, so a failed load can't wipe it.
+  const [trailDirty, setTrailDirty] = useState(false);
 
   // Form state
   const [title, setTitle] = useState(tour?.title ?? '');
@@ -122,8 +136,17 @@ export function TourForm({ tour, guides }: Props) {
       return;
     }
     startTransition(async () => {
-      await saveTour(tour?.id ?? null, buildPayload() as Parameters<typeof saveTour>[1]);
-      toast.success('Tour saved');
+      const result = await saveTour(
+        tour?.id ?? null,
+        buildPayload() as Parameters<typeof saveTour>[1],
+        trailDirty ? trail : undefined,
+      );
+      if (result?.trailError) {
+        toast.error(result.trailError);
+      } else {
+        setTrailDirty(false);
+        toast.success('Tour saved');
+      }
     });
   }
 
@@ -169,7 +192,7 @@ export function TourForm({ tour, guides }: Props) {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-4">
         {/* Main form */}
         <div className="lg:col-span-3">
-          <Tabs.Root defaultValue="Basics">
+          <Tabs.Root value={tab} onValueChange={(v) => { setTab(v); if (v === 'Trail map') setTrailOpened(true); }}>
             <Tabs.List className="flex flex-wrap gap-0.5 rounded-xl border border-gray-200 bg-gray-50 p-1 mb-6">
               {TABS.map((tab) => (
                 <Tabs.Trigger
@@ -178,6 +201,7 @@ export function TourForm({ tour, guides }: Props) {
                   className="rounded-lg px-3 py-1.5 text-sm font-medium text-gray-500 transition-colors data-[state=active]:bg-white data-[state=active]:text-gray-900 data-[state=active]:shadow-xs"
                 >
                   {tab}
+                  {tab === 'Trail map' && trailDirty && <span className="ml-1 inline-block h-1.5 w-1.5 rounded-full bg-amber-500 align-middle" aria-label="unsaved" />}
                 </Tabs.Trigger>
               ))}
             </Tabs.List>
@@ -225,6 +249,27 @@ export function TourForm({ tour, guides }: Props) {
                 <label className={labelCls}>End Point</label>
                 <input value={endPoint} onChange={(e) => setEndPoint(e.target.value)} className={inputCls} placeholder="e.g. Gjakova bus station" />
               </div>
+            </Tabs.Content>
+
+            {/* Trail map — kept mounted once opened so the map and undo history survive tab switches */}
+            <Tabs.Content value="Trail map" forceMount className="data-[state=inactive]:hidden">
+              {trailOpened && (
+                <>
+                  <p className="mb-3 text-sm text-gray-500">
+                    The route, days and points of interest shown on the tour page&apos;s interactive 3D map.
+                    Changes are saved with the tour.
+                  </p>
+                  <TrailEditor
+                    value={trail}
+                    onChange={(t) => { setTrail(t); setTrailDirty(true); }}
+                    tourDays={parseInt(durationDays) || undefined}
+                    onApplyStats={({ distanceKm, maxElevationM }) => {
+                      setTotalDistanceKm(String(distanceKm));
+                      if (maxElevationM != null) setMaxElevationM(String(maxElevationM));
+                    }}
+                  />
+                </>
+              )}
             </Tabs.Content>
 
             {/* Logistics */}
