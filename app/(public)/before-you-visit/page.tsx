@@ -80,8 +80,8 @@ const visaInfo = [
 const faqs = [
   { q: "Can I travel solo?", a: "Yes — around 40% of our group tour participants join solo. Small groups (max 12) mean you're never isolated, and most solo travellers leave with friends for life." },
   { q: "What's the group size?", a: "Our scheduled group tours have a maximum of 12 travellers. Private trips can be from 2 to 12." },
-  { q: "How do payments work?", a: "A 25% deposit secures your spot. The remaining 75% is due 60 days before departure. We accept bank transfer and card payments." },
-  { q: "What's the cancellation policy?", a: "60+ days before: full refund minus €75 admin fee. 30–60 days: 50% refund. Under 30 days: no refund. Travel insurance with cancellation cover is mandatory." },
+  { q: "How do payments work?", a: "A non-refundable 20% deposit secures your spot. The remaining 80% is due 30 days before departure. We accept bank transfer and card payments." },
+  { q: "What's the cancellation policy?", a: "Cancellation is not free. More than 45 days before departure: you lose the deposit. 44–30 days: 30% of the total price. 29–15 days: 60%. 14 days or less, or no-show: 100%." },
   { q: "Can you accommodate dietary needs?", a: "Vegetarian is well supported — Balkan guesthouse food is naturally plant-forward. Vegan and gluten-free diets are harder to guarantee in remote areas; contact us to discuss." },
   { q: "Are children welcome?", a: "Yes on appropriate trips. Difficulty 1–2 routes are very family-friendly. We don't recommend the Peaks of the Balkans (difficulty 4) for under-14s." },
   { q: "Photography / drones?", a: "Photography is welcome everywhere. Drone use requires permits in national parks — we can advise but recommend leaving drones at home on the Peaks trail." },

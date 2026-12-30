@@ -4,7 +4,6 @@ import { HomeHero } from "@/components/sections/HomeHero";
 import { UpcomingDepartures } from "@/components/sections/UpcomingDepartures";
 import { WhereWeGo } from "@/components/sections/WhereWeGo";
 import { HowYouTravel } from "@/components/sections/HowYouTravel";
-import { WhySummitBalkans } from "@/components/sections/WhySummitBalkans";
 import { PhotoGallery } from "@/components/sections/PhotoGallery";
 import { TestimonialsAsync } from "@/components/sections/TestimonialsAsync";
 import { CTABand } from "@/components/sections/CTABand";
@@ -27,7 +26,6 @@ export default async function HomePage() {
       <UpcomingDepartures />
       <WhereWeGo />
       <HowYouTravel />
-      <WhySummitBalkans />
       <PhotoGallery images={galleryImages.slice(0, 8)} />
       <Suspense>
         <TestimonialsAsync />

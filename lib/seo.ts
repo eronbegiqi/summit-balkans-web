@@ -55,7 +55,7 @@ export function organizationJsonLd() {
     logo: `${SITE_URL}/icon.png`,
     image: `${SITE_URL}/og-image.jpg`,
     description:
-      "Small group guided hiking tours in Albania, Montenegro & Kosovo. Local guides, real trails, no hidden costs.",
+      "Guided and self-guided hiking tours in Albania, Montenegro & Kosovo, including the Peaks of the Balkans.",
     address: {
       "@type": "PostalAddress",
       streetAddress: "Evlia Qelebia",

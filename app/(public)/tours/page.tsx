@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useState, useEffect } from "react";
+import { Suspense, useState, useEffect } from "react";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { Clock, Users, ArrowRight, Mountain } from "lucide-react";
 import { formatPrice } from "@/lib/utils";
@@ -68,20 +69,36 @@ const VARIANT_DESCRIPTIONS: Record<string, string> = {
   CLASSIC: "15 days",
 };
 
+// useSearchParams needs a Suspense boundary on a statically rendered page.
 export default function ToursPage() {
+  return (
+    <Suspense>
+      <ToursList />
+    </Suspense>
+  );
+}
+
+function ToursList() {
+  // The type filter lives in the URL so links such as /tours?type=SELF_GUIDED open filtered.
+  const typeParam = useSearchParams().get("type")?.toUpperCase();
+  const typeFilter: TourType = typeParam === "GUIDED" || typeParam === "SELF_GUIDED" ? typeParam : "ALL";
+  const setTypeFilter = (t: TourType) =>
+    window.history.replaceState(null, "", t === "ALL" ? "/tours" : `/tours?type=${t}`);
+
   const [tours, setTours] = useState<Tour[]>([]);
   const [loading, setLoading] = useState(true);
-  const [typeFilter, setTypeFilter] = useState<TourType>("ALL");
   const [variantFilter, setVariantFilter] = useState<TourVariant>("ALL");
 
   useEffect(() => {
+    let stale = false; // ignore a slow reply for a filter the visitor already left
     const params = new URLSearchParams();
     if (typeFilter !== "ALL") params.set("type", typeFilter);
     if (variantFilter !== "ALL") params.set("variant", variantFilter);
     fetch(`/api/public/tours?${params}`)
       .then((r) => r.json())
-      .then((data: Tour[]) => { setTours(data); setLoading(false); })
-      .catch(() => setLoading(false));
+      .then((data: Tour[]) => { if (!stale) { setTours(data); setLoading(false); } })
+      .catch(() => { if (!stale) setLoading(false); });
+    return () => { stale = true; };
   }, [typeFilter, variantFilter]);
 
   const guided = tours.filter((t) => t.tourType === "GUIDED" || !t.tourType);
@@ -101,7 +118,7 @@ export default function ToursPage() {
             Guided & self-guided tours across the Balkans.
           </h1>
           <p className="text-xl text-ink/55 mt-4 max-w-[650px]">
-            Small groups, local guides, fixed-departure schedules. Pick your trail and style.
+            Fixed departure dates, clear prices. Pick your trail and style.
           </p>
         </div>
       </section>

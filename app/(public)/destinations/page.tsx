@@ -90,7 +90,7 @@ export default async function DestinationsPage() {
                 </div>
                 <div className="flex flex-wrap items-center gap-4">
                   <Link href={published.has(country.id) ? `/destinations/${country.id}` : "/tours"} className="btn-primary">
-                    Hiking in {country.name}
+                    Read More<span className="sr-only"> about {country.name}</span>
                   </Link>
                   <Link href="/tours" className="text-sm font-semibold text-brand no-underline">
                     View tours →

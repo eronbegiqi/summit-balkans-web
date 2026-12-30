@@ -33,15 +33,11 @@ export function HomeHero() {
         </div>
 
         <h1
-          className="font-fraunces font-bold text-white leading-none tracking-[-0.03em] mb-6 max-w-[820px]"
+          className="font-fraunces font-bold text-white leading-none tracking-[-0.03em] mb-10 max-w-[820px]"
           style={{ fontSize: "clamp(52px, 7vw, 96px)", fontVariationSettings: "'opsz' 72" }}
         >
           Your journey to the heart of the Balkans.
         </h1>
-
-        <p className="text-xl text-white/80 mb-10 tracking-[0.01em]">
-          Small groups. Local guides. Real trails.
-        </p>
 
         <div className="flex gap-3.5 flex-wrap mb-10">
           <Link
@@ -61,16 +57,13 @@ export function HomeHero() {
 
         {/* Trust line */}
         <div className="flex items-center gap-5 text-[13px] text-white/65 flex-wrap">
-          <span className="text-gold text-sm tracking-[1px]">★★★★★ 5.0 ·</span>
+          <span className="text-gold text-sm tracking-[1px]">★★★★★ 5.0</span>
           <span className="w-[3px] h-[3px] rounded-full bg-white/35" />
-          <span>Local Guides</span>
-          <span className="w-[3px] h-[3px] rounded-full bg-white/35" />
-          <span>Small Groups</span>
           <a
             href="https://wa.me/38348300155"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1.5 text-white/55 hover:text-white transition-colors no-underline ml-2"
+            className="flex items-center gap-1.5 text-white/55 hover:text-white transition-colors no-underline"
           >
             <MessageCircle className="w-3.5 h-3.5" strokeWidth={1.5} />
             WhatsApp

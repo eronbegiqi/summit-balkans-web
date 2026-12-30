@@ -86,6 +86,20 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Not enough spots left on this departure." }, { status: 409 });
     }
 
+    // The price always comes from the database, never from the browser. A different
+    // total means the visitor's page is out of date, so they must see the new price first.
+    const [tourPrice] = await db.select({ price: tours.pricePerPersonEur }).from(tours).where(eq(tours.id, departure.tourId)).limit(1);
+    const pricePerPerson = Number(departure.pricePerPersonEur ?? tourPrice?.price ?? 0);
+    if (!(pricePerPerson > 0)) {
+      return NextResponse.json({ error: "This departure has no price yet. Please message us on WhatsApp to book." }, { status: 409 });
+    }
+    const totalPrice = pricePerPerson * seats;
+    if (Math.abs(totalPrice - data.totalPrice) > 0.01) {
+      return NextResponse.json({ error: "The price has changed. Please refresh the page and try again." }, { status: 409 });
+    }
+    const depositAmount = Math.ceil(totalPrice * 0.2);
+    const paymentAmount = data.paymentOption === "full" ? totalPrice : depositAmount;
+
     const bookingRef = generateRef();
     const fullName = `${data.firstName} ${data.lastName}`;
 
@@ -125,16 +139,16 @@ export async function POST(req: NextRequest) {
         numAdults: data.adults,
         numChildren: data.children,
         travelersData: [{ firstName: data.firstName, lastName: data.lastName, email: data.email, phone: data.phone }],
-        basePriceEur: String(data.totalPrice),
-        totalEur: String(data.totalPrice),
+        basePriceEur: String(totalPrice),
+        totalEur: String(totalPrice),
         paymentType: data.paymentOption === "full" ? "FULL" : "DEPOSIT",
-        depositAmountEur: String(Math.ceil(data.totalPrice * 0.2)),
+        depositAmountEur: String(depositAmount),
         paidAmountEur: "0",
         paymentStatus: "PENDING",
         paymentMethod: "BANK_TRANSFER",
         bookingSource: "DIRECT",
         status: "NEW",
-        internalNotes: `Payment: ${data.paymentOption} (€${data.paymentAmount}) | Add-ons: ${data.addOns.join(", ")} | Guide: ${data.guide}`,
+        internalNotes: `Payment: ${data.paymentOption} (€${paymentAmount}) | Add-ons: ${data.addOns.join(", ")} | Guide: ${data.guide}`,
         termsAcceptedAt: new Date(),
       });
     });
@@ -154,9 +168,9 @@ export async function POST(req: NextRequest) {
           adults: data.adults,
           children: data.children,
           addOns: data.addOns,
-          totalPrice: data.totalPrice,
+          totalPrice,
           paymentOption: data.paymentOption,
-          paymentAmount: data.paymentAmount,
+          paymentAmount,
         })),
       }),
       getResend().emails.send({
@@ -176,9 +190,9 @@ export async function POST(req: NextRequest) {
           adults: data.adults,
           children: data.children,
           addOns: data.addOns,
-          totalPrice: data.totalPrice,
+          totalPrice,
           paymentOption: data.paymentOption,
-          paymentAmount: data.paymentAmount,
+          paymentAmount,
           dietary: data.dietary,
           fitness: data.fitness,
           emergencyName: data.emergencyName,
