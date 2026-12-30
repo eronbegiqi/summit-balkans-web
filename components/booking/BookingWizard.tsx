@@ -176,7 +176,7 @@ export function BookingWizard({
   const selectedDep = availableDates.find((d) => d.id === state.departureId) ?? null;
   const basePrice = selectedDep?.price ?? serverData?.basePrice ?? 1290;
   const adultTotal = basePrice * state.adults;
-  const childTotal = Math.round(basePrice * 0.85) * state.children;
+  const childTotal = basePrice * state.children;
   // Add-ons disabled — see notes near the `AddOnId` type above.
   // const GEAR_RENTAL_DAYS = 10; // matches the standard itinerary length
   // const addOnsTotal = bookingAddOns
@@ -402,12 +402,12 @@ export function BookingWizard({
           <div>
             <div className="font-mono text-[11px] text-terra tracking-[0.12em] uppercase mb-2">Step 2</div>
             <h2 className="font-fraunces text-3xl font-bold tracking-tight mb-1.5">Travellers</h2>
-            <p className="text-[15px] text-ink/55 mb-9">Children under 16 receive a 15% discount.</p>
+            <p className="text-[15px] text-ink/55 mb-9">How many people are travelling?</p>
 
             <div className="border-t-2 border-divider">
               {[
                 { label: "Adults", sub: "16 and over", key: "adults" as const, min: 1 },
-                { label: "Children", sub: "Under 16 (15% off)", key: "children" as const, min: 0 },
+                { label: "Children", sub: "Under 16", key: "children" as const, min: 0 },
               ].map((row) => (
                 <div key={row.key} className="flex items-center justify-between py-5 border-b border-divider">
                   <div>
@@ -445,7 +445,7 @@ export function BookingWizard({
               )}
               {state.children > 0 && (
                 <div className="flex justify-between text-sm py-1.5 border-b border-divider">
-                  <span>{state.children}× Child @ {formatPrice(Math.round(basePrice * 0.85))}</span>
+                  <span>{state.children}× Child @ {formatPrice(basePrice)}</span>
                   <span>{formatPrice(childTotal)}</span>
                 </div>
               )}

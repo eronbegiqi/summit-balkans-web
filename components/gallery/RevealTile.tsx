@@ -3,9 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
-// Same IntersectionObserver + staggered-CSS-transition reveal pattern used
-// for the homepage differentiator rows (components/sections/WhySummitBalkans.tsx),
-// reused here so tiles scroll into view in sequence instead of popping in at once.
+// IntersectionObserver + staggered CSS transition, so tiles scroll into view in sequence instead of popping in at once.
 // The stagger cycles every 8 tiles so later rows don't inherit a long tail delay.
 export function RevealTile({
   index,

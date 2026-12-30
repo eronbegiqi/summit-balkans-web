@@ -4,13 +4,11 @@ const brand = { bone: "#F5F2EC", ink: "#0E1310", terra: "#2e8a57", forest: "#3B4
 
 interface PrivateTripAutoReplyProps {
   name: string;
-  destinations: string[];
   groupSize: number;
-  experiences: string[];
-  dateOption: string;
+  dates: string;
 }
 
-export function PrivateTripAutoReply({ name, destinations, groupSize, experiences, dateOption }: PrivateTripAutoReplyProps) {
+export function PrivateTripAutoReply({ name, groupSize, dates }: PrivateTripAutoReplyProps) {
   const firstName = name.split(" ")[0];
   return (
     <Html>
@@ -39,10 +37,8 @@ export function PrivateTripAutoReply({ name, destinations, groupSize, experience
             </Text>
             <div style={{ backgroundColor: "#fff", border: `2px solid ${brand.divider}`, borderRadius: "12px", overflow: "hidden" }}>
               {[
-                ["Destinations", destinations.join(", ") || "Flexible"],
                 ["Group size", `${groupSize} people`],
-                ["When", dateOption || "Flexible"],
-                ["Experience type", experiences.length ? experiences.join(", ") : "To discuss"],
+                ["Dates", dates],
               ].map(([k, v], i, arr) => (
                 <div key={k} style={{ padding: "12px 20px", borderBottom: i < arr.length - 1 ? `1px solid ${brand.divider}` : "none", display: "flex" }}>
                   <Text style={{ color: `${brand.ink}66`, fontSize: "11px", fontFamily: "monospace", letterSpacing: "0.08em", textTransform: "uppercase", margin: 0, width: "140px", flexShrink: 0 }}>{k}</Text>

@@ -17,7 +17,7 @@ const steps = [
   {
     num: "01",
     title: "Tell us about your trip",
-    desc: "Fill in our short enquiry form — destination, dates, group size, and what kind of experience you're after.",
+    desc: "Fill in our short enquiry form with your dates, the number of people, and what kind of trip you're after.",
   },
   {
     num: "02",
@@ -94,7 +94,7 @@ export default function PrivateTripsPage() {
             How a private trip works
           </h2>
           <p className="text-base text-ink/55 max-w-[650px] mb-14">
-            No forms, no queues. A short conversation turns into a custom itinerary within 24 hours.
+            A short conversation turns into a custom itinerary within 24 hours.
           </p>
 
           {/* Process grid */}
@@ -169,7 +169,7 @@ export default function PrivateTripsPage() {
         </div>
       </section>
 
-      {/* Conversational enquiry form */}
+      {/* Enquiry form */}
       <PrivateTripsForm />
 
       <CTABand />

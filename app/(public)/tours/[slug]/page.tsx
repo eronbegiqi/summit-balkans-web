@@ -278,6 +278,49 @@ export default async function TourDetailPage({ params }: { params: Promise<{ slu
             </section>
           )} */}
 
+          {/* Day-by-day itinerary */}
+          {stages.length > 0 && (
+            <section>
+              <SectionLabel>Day-by-Day Itinerary</SectionLabel>
+              <StagesAccordion stages={stages} />
+            </section>
+          )}
+
+          {/* Included / Not included */}
+          {(includedList.length || notIncludedList.length) ? (
+            <section>
+              <SectionLabel>What&apos;s included</SectionLabel>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-4">
+                {includedList.length > 0 && (
+                  <div>
+                    <h3 className="font-semibold mb-3 text-ink">Included</h3>
+                    <ul className="space-y-2">
+                      {includedList.map((item) => (
+                        <li key={item} className="flex items-start gap-2 text-sm text-ink/70">
+                          <CheckCircle2 className="w-4 h-4 text-brand mt-0.5 shrink-0" strokeWidth={1.5} />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {notIncludedList.length > 0 && (
+                  <div>
+                    <h3 className="font-semibold mb-3 text-ink">Not included</h3>
+                    <ul className="space-y-2">
+                      {notIncludedList.map((item) => (
+                        <li key={item} className="flex items-start gap-2 text-sm text-ink/70">
+                          <XCircle className="w-4 h-4 text-ink/30 mt-0.5 shrink-0" strokeWidth={1.5} />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+            </section>
+          ) : null}
+
           {/* Dates & Prices */}
           <section id="departures">
             <SectionLabel>Dates &amp; Prices</SectionLabel>
@@ -374,49 +417,6 @@ export default async function TourDetailPage({ params }: { params: Promise<{ slu
             )}
           </section>
 
-          {/* Day-by-day itinerary */}
-          {stages.length > 0 && (
-            <section>
-              <SectionLabel>Day-by-Day Itinerary</SectionLabel>
-              <StagesAccordion stages={stages} />
-            </section>
-          )}
-
-          {/* Included / Not included */}
-          {(includedList.length || notIncludedList.length) ? (
-            <section>
-              <SectionLabel>What&apos;s included</SectionLabel>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-4">
-                {includedList.length > 0 && (
-                  <div>
-                    <h3 className="font-semibold mb-3 text-ink">Included</h3>
-                    <ul className="space-y-2">
-                      {includedList.map((item) => (
-                        <li key={item} className="flex items-start gap-2 text-sm text-ink/70">
-                          <CheckCircle2 className="w-4 h-4 text-brand mt-0.5 shrink-0" strokeWidth={1.5} />
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-                {notIncludedList.length > 0 && (
-                  <div>
-                    <h3 className="font-semibold mb-3 text-ink">Not included</h3>
-                    <ul className="space-y-2">
-                      {notIncludedList.map((item) => (
-                        <li key={item} className="flex items-start gap-2 text-sm text-ink/70">
-                          <XCircle className="w-4 h-4 text-ink/30 mt-0.5 shrink-0" strokeWidth={1.5} />
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-              </div>
-            </section>
-          ) : null}
-
           {/* What to pack */}
           <section id="pack">
             <div className="flex items-center justify-between flex-wrap gap-4 mb-6">
@@ -501,7 +501,7 @@ export default async function TourDetailPage({ params }: { params: Promise<{ slu
             >
               Book This Tour
             </Link>
-            <p className="text-center text-xs text-ink/40 mt-2">Free cancellation · 20% deposit secures your spot</p>
+            <p className="text-center text-xs text-ink/40 mt-2">20% deposit secures your spot</p>
 
             <Link
               href="/before-you-visit#pack"

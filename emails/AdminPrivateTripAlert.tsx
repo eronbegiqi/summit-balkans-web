@@ -3,17 +3,15 @@ import { Body, Container, Head, Html, Preview, Row, Column, Section, Text, Hr } 
 const brand = { bone: "#F5F2EC", ink: "#0E1310", terra: "#2e8a57", forest: "#3B4A2E", divider: "#C9CFC8" };
 
 interface AdminPrivateTripAlertProps {
-  name: string; email: string; phone?: string; notes?: string;
-  destinations: string[]; groupSize: number; experiences: string[];
-  dateOption: string; customFrom?: string; customTo?: string;
+  name: string; email: string; phone?: string; message?: string;
+  groupSize: number; dates: string;
 }
 
-export function AdminPrivateTripAlert({ name, email, phone, notes, destinations, groupSize, experiences, dateOption, customFrom, customTo }: AdminPrivateTripAlertProps) {
-  const dateDisplay = customFrom ? `${customFrom}${customTo ? ` → ${customTo}` : ""}` : dateOption;
+export function AdminPrivateTripAlert({ name, email, phone, message, groupSize, dates }: AdminPrivateTripAlertProps) {
   return (
     <Html>
       <Head />
-      <Preview>{`New private trip enquiry — ${name} · ${groupSize} people · ${destinations.join(", ")}`}</Preview>
+      <Preview>{`New private trip enquiry — ${name} · ${groupSize} people · ${dates}`}</Preview>
       <Body style={{ backgroundColor: brand.bone, fontFamily: "Georgia, serif", margin: 0, padding: 0 }}>
         <Section style={{ backgroundColor: brand.forest }}>
           <Container style={{ maxWidth: "600px", margin: "0 auto", padding: "20px 40px" }}>
@@ -42,11 +40,9 @@ export function AdminPrivateTripAlert({ name, email, phone, notes, destinations,
           <Section style={{ padding: "24px 40px" }}>
             <Text style={{ color: brand.terra, fontSize: "11px", fontFamily: "monospace", letterSpacing: "0.12em", textTransform: "uppercase", margin: "0 0 16px" }}>Trip Details</Text>
             {[
-              ["Destinations", destinations.join(", ") || "Flexible"],
               ["Group size", `${groupSize} people`],
-              ["When", dateDisplay || "Flexible"],
-              ["Experience", experiences.length ? experiences.join(", ") : "To discuss"],
-              ["Notes", notes || "—"],
+              ["Dates", dates],
+              ["Message", message || "—"],
             ].map(([k, v]) => (
               <Row key={k}>
                 <Column style={{ width: "120px", padding: "6px 0", verticalAlign: "top" }}>

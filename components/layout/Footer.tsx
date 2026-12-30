@@ -54,10 +54,7 @@ export function Footer() {
             {/* Col 1 — Brand */}
             <div>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/logo-white.svg" alt="Summit Balkans" width={148} height={36} className="h-8 w-auto mb-4" loading="lazy" />
-              <p className="text-sm text-white/45 leading-relaxed max-w-[260px] mb-6">
-                Walk the Balkans with people who live here. Small groups, local guides, real trails.
-              </p>
+              <img src="/logo-white.svg" alt="Summit Balkans" width={148} height={36} className="h-8 w-auto mb-6" loading="lazy" />
               <div className="flex gap-3">
                 <a href={CONTACT.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram"
                   className="w-9 h-9 border border-white/15 rounded-lg flex items-center justify-center text-white/40 hover:text-white hover:border-white/35 transition-[color,border-color]">

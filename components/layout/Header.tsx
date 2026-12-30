@@ -33,11 +33,9 @@ const navItems: NavItem[] = [
         {
           heading: "Tour Types",
           links: [
-            { label: "Group Tours", href: "/tours" },
             { label: "Peaks of the Balkans", href: "/peaks-of-the-balkans", featured: true },
             { label: "Private Trips", href: "/private-trips" },
-            { label: "Day Hikes", href: "/tours" },
-            { label: "All Departures", href: "/tours" },
+            { label: "All Tours", href: "/tours" },
           ],
         },
       ],
@@ -66,7 +64,6 @@ const navItems: NavItem[] = [
             { label: "Albania", href: "/destinations" },
             { label: "Montenegro", href: "/destinations" },
             { label: "Kosovo", href: "/destinations" },
-            { label: "Compare Destinations", href: "/destinations" },
           ],
         },
       ],
@@ -82,7 +79,6 @@ const navItems: NavItem[] = [
           links: [
             { label: "Plan a Private Trip", href: "/private-trips" },
             // { label: "Gear Rental", href: "/gear" }, // hidden for now
-            { label: "Group Bookings (8+)", href: "/contact" },
           ],
         },
       ],
@@ -105,7 +101,7 @@ const navItems: NavItem[] = [
     },
   },
   {
-    label: "Resources",
+    label: "Explore",
     href: "/blog",
     submenu: {
       columns: [

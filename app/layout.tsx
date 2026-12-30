@@ -26,11 +26,11 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Summit Balkans — Walk the Balkans with people who live here",
+    default: "Summit Balkans — Hiking Tours in Albania, Kosovo & Montenegro",
     template: "%s — Summit Balkans",
   },
   description:
-    "Hike Albania, Montenegro & Kosovo with local guides. Small groups, real trails, no hidden costs — book your trek today.",
+    "Guided and self-guided hiking tours in Albania, Montenegro & Kosovo, including the Peaks of the Balkans. See dates and prices and book your trek.",
   robots: { index: true, follow: true, "max-image-preview": "large" },
   openGraph: ogBase,
   twitter: {
